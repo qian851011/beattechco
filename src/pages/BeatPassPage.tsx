@@ -232,8 +232,14 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
             </p>
           </div>
 
+          <p className="text-sm text-[#6C6C66] leading-relaxed mb-4">
+            {isEn
+              ? 'Current partner venues: conditioning, yoga, bouldering and Pilates. We are also recruiting boxing, swimming and other sports venues, plus dive shops, surf shops and other gear-rental businesses.'
+              : '目前合作場館：體能訓練、瑜伽、抱石、皮拉提斯。拳擊、游泳等運動場館，以及潛水店、衝浪店等器材租借店家，也在招募中。'}
+          </p>
+
           {/* Category Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
             {VENUE_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
@@ -250,7 +256,6 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     {getCategoryIcon(cat.icon)}
                   </div>
                   <div className="text-xs font-bold leading-tight">{isEn ? cat.nameEn : cat.name}</div>
-                  <div className="text-[10px] text-[#8C8C85] mt-1">{cat.count}</div>
                 </button>
               );
             })}
@@ -277,7 +282,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               </span>
               <button
                 onClick={() => onNavigate('contact')}
-                className="px-4 py-1.5 text-xs font-semibold text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
+                className="px-4 py-1.5 text-sm font-semibold text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
               >
                 {isEn ? 'Find Venues Near You' : '找附近的場館'}
               </button>
@@ -298,14 +303,14 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
             </h2>
             <p className="text-sm text-[#6C6C66] mt-2">
               {isEn
-                ? 'Your member card, class booking and notifications are all in the app.'
-                : '會員卡、線上預約、通知，都在 App 裡。'}
+                ? 'Your member card and class booking are both in the app.'
+                : '會員卡和線上預約，都在 App 裡。'}
             </p>
           </div>
 
           <HowItWorksFlow isEn={isEn} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Feature 1: Digital Membership */}
             <div className="p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
               <div>
@@ -313,7 +318,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   <Smartphone className="w-5 h-5" />
                 </div>
                 <div className="text-[11px] font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-1">
-                  04 / MEMBERSHIP
+                  05 / MEMBERSHIP
                 </div>
                 <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Digital Pass' : '數位會員憑證'}</h3>
                 <p className="text-xs text-[#6C6C66] leading-relaxed">
@@ -334,7 +339,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div className="text-[11px] font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-1">
-                  05 / INSTANT ENTRY
+                  06 / INSTANT ENTRY
                 </div>
                 <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Seamless QR Entry' : '即時 QR Code 入場'}</h3>
                 <p className="text-xs text-[#6C6C66] leading-relaxed">
@@ -355,7 +360,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   <CalendarCheck className="w-5 h-5" />
                 </div>
                 <div className="text-[11px] font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-1">
-                  06 / CLASS BOOKING
+                  07 / CLASS BOOKING
                 </div>
                 <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Class Booking' : '預約課程'}</h3>
                 <div className="text-xs font-semibold text-[#FF9F1C] mb-2">
@@ -369,30 +374,6 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               </div>
               <div className="mt-4 pt-4 border-t border-[#E5E5DF]/60 text-[11px] font-medium text-[#FF9F1C]">
                 {isEn ? '✓ Open spots & schedules' : '✓ 名額與課表'}
-              </div>
-            </div>
-
-            {/* Feature 4: Instant Messaging */}
-            <div className="p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-4 shadow-2xs">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div className="text-[11px] font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-1">
-                  07 / INSTANT UPDATES
-                </div>
-                <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Instant Messaging' : '即時訊息'}</h3>
-                <div className="text-xs font-semibold text-[#FF9F1C] mb-2">
-                  {isEn ? 'Notifications' : '通知'}
-                </div>
-                <p className="text-xs text-[#6C6C66] leading-relaxed">
-                  {isEn
-                    ? 'Booking confirmations, pre-class reminders and venue announcements.'
-                    : '預約成功、上課前提醒，以及場館公告。'}
-                </p>
-              </div>
-              <div className="mt-4 pt-4 border-t border-[#E5E5DF]/60 text-[11px] font-medium text-[#FF9F1C]">
-                {isEn ? '✓ Reminders & announcements' : '✓ 提醒與公告'}
               </div>
             </div>
           </div>
@@ -627,7 +608,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   href="https://beatpasstw.com/app/"
                   target="_blank"
                   rel="noopener"
-                  className="px-8 py-4 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25 flex items-center gap-2"
+                  className="px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25 flex items-center gap-2"
                 >
                   <span>{isEn ? 'Join & Claim Offer' : '加入並領取優惠'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -705,13 +686,13 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onNavigate('contact')}
-              className="px-8 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25"
+              className="px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25"
             >
               {isEn ? 'Get Started' : '立即預約洽詢'}
             </button>
             <button
               onClick={() => onNavigate('partners')}
-              className="px-8 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] transition-colors cursor-pointer shadow-2xs"
+              className="px-8 py-3.5 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] transition-colors cursor-pointer shadow-2xs"
             >
               {isEn ? 'Partner With Us' : '場館夥伴加入合作'}
             </button>

@@ -2,8 +2,23 @@
 // 瀏覽器實際載入的仍是 main.tsx，畫面與互動完全不變。
 import { renderToString } from 'react-dom/server';
 import App from './App.tsx';
-import type { NewsItem, PageId } from './types';
+import type { LegalDocType, NewsItem, PageId } from './types';
+import type { NotionLegalDoc } from './components/LegalModal';
 
-export function render(page: PageId, opts: { news?: NewsItem[]; articleId?: string | null } = {}): string {
-  return renderToString(<App initialPage={page} initialNews={opts.news} initialArticleId={opts.articleId ?? null} />);
+export function render(
+  page: PageId,
+  opts: { news?: NewsItem[]; articleId?: string | null; legal?: LegalDocType | null; legalDocs?: Record<string, NotionLegalDoc> } = {}
+): string {
+  return renderToString(
+    <App
+      initialPage={page}
+      initialNews={opts.news}
+      initialArticleId={opts.articleId ?? null}
+      initialLegal={opts.legal ?? null}
+      initialLegalDocs={opts.legalDocs}
+    />
+  );
 }
+
+// build 時產生 BEAT PASS 頁的 FAQ 結構化資料用（與頁面上顯示的問答相同）
+export { BEAT_PASS_FAQS } from './data/content';

@@ -74,8 +74,8 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
     {
       q: isEn ? 'What types of venues is BEAT PASS for?' : 'BEAT PASS 適合哪些類型的場館？',
       a: isEn
-        ? 'Gyms, yoga, bouldering, reformer pilates, boxing and performance training venues and studios are all welcome to inquire.'
-        : '健身房、瑜伽、抱石攀岩、皮拉提斯器械、拳擊與專業體能訓練等運動場館與工作室，都歡迎洽詢合作。',
+        ? 'Gyms, yoga, bouldering, Pilates, boxing, swimming and performance training venues and studios, as well as dive shops, surf shops and other gear-rental businesses, are all welcome to inquire.'
+        : '健身房、瑜伽、抱石攀岩、皮拉提斯、拳擊、游泳、體能訓練等運動場館與工作室，以及潛水店、衝浪店等提供器材租借的店家，都歡迎洽詢合作。',
     },
     {
       q: isEn ? 'Do we need to replace our existing membership system?' : '場館需要更換原本的會員系統嗎？',

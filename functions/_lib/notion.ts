@@ -97,7 +97,8 @@ export function mapCategory(raw: string): { category: 'Company' | 'BEAT PASS' | 
 export function splitBilingualText(rawText: string): { zh: string; en: string } {
   if (!rawText) return { zh: '', en: '' };
 
-  const regex = /(\[EN\]|\(EN\)\s*[•\-]?|\(en\)\s*[•\-]?|【EN】|\[en\]|---EN---|---|===\s*EN\s*===|\/{2,3})/i;
+  // 「//」只有單獨出現時才當中英分隔；網址裡的 https:// 不算（以前會把內文在網址處截斷）
+  const regex = /(\[EN\]|\(EN\)\s*[•\-]?|\(en\)\s*[•\-]?|【EN】|\[en\]|---EN---|---|===\s*EN\s*===|(?<![:\w])\/{2,3}(?!\w))/i;
   const match = rawText.match(regex);
   if (match && typeof match.index === 'number') {
     const zh = rawText.slice(0, match.index).trim();

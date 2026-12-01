@@ -84,7 +84,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
               >
                 <span
                   className={`w-9 h-9 shrink-0 flex items-center justify-center text-sm font-extrabold ${
-                    on ? 'bg-[#FF9F1C] text-white' : 'bg-white border border-[#E5E5DF] text-[#141413]'
+                    on ? 'bg-[#FF9F1C] text-[#141413]' : 'bg-white border border-[#E5E5DF] text-[#141413]'
                   }`}
                 >
                   {i + 1}
@@ -128,7 +128,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                   <div className="text-sm font-bold text-[#141413]">{isEn ? 'Welcome to BEAT PASS' : '歡迎加入 BEAT PASS'}</div>
                   <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-[11px] text-[#9A9A94]">{isEn ? 'Phone number' : '手機號碼'}</div>
                   <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-[11px] text-[#9A9A94]">{isEn ? 'Verification code' : '驗證碼'}</div>
-                  <div className="h-9 bg-[#FF9F1C] text-white text-xs font-bold flex items-center justify-center">{isEn ? 'Sign up' : '註冊'}</div>
+                  <div className="h-9 bg-[#FF9F1C] text-[#141413] text-xs font-bold flex items-center justify-center">{isEn ? 'Sign up' : '註冊'}</div>
                 </div>
               )}
               {active === 1 && (
@@ -157,7 +157,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                         <div className="text-[11px] font-bold text-[#141413]">{t}</div>
                         <div className="text-[9px] text-[#7A7A74]">{d}</div>
                       </div>
-                      <span className={`text-[10px] font-bold px-2 py-1 ${i === 1 ? 'bg-[#FF9F1C] text-white' : 'bg-[#FAF9F6] text-[#6C6C66]'}`}>
+                      <span className={`text-[10px] font-bold px-2 py-1 ${i === 1 ? 'bg-[#FF9F1C] text-[#141413]' : 'bg-[#FAF9F6] text-[#6C6C66]'}`}>
                         {isEn ? 'Book' : '預約'}
                       </span>
                     </div>
@@ -189,7 +189,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                   </div>
                   <div className="text-lg font-extrabold text-[#141413] mt-3">{isEn ? 'Chiu Chiu Coins' : '啾啾幣'}</div>
                   <div className="text-[11px] text-[#6C6C66] mt-1">{isEn ? 'Redeem offers in the app' : '兌換 App 公告的優惠'}</div>
-                  <div className="mt-4 h-8 px-4 bg-[#FF9F1C] text-white text-[11px] font-bold flex items-center">{isEn ? 'See offers' : '查看優惠'}</div>
+                  <div className="mt-4 h-8 px-4 bg-[#FF9F1C] text-[#141413] text-[11px] font-bold flex items-center">{isEn ? 'See offers' : '查看優惠'}</div>
                 </div>
               )}
             </div>

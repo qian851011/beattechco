@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { PageId, Language, CollaborationType, LegalDocType, NewsItem } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { LegalModal } from './components/LegalModal';
+import { LegalModal, type NotionLegalDoc } from './components/LegalModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { BeatPassPage } from './pages/BeatPassPage';
@@ -25,16 +25,25 @@ function pageFromPathname(pathname: string): PageId {
   return ROUTABLE_PATHS.includes(path) ? (path as PageId) : 'home';
 }
 
+// /privacy、/terms 是獨立網址（搜尋引擎可收錄），打開時顯示原本的法律文件視窗
+const LEGAL_PATHS: Partial<Record<string, LegalDocType>> = { privacy: 'privacy', terms: 'terms' };
+function legalFromPath(): LegalDocType | null {
+  if (typeof window === 'undefined') return null;
+  return LEGAL_PATHS[window.location.pathname.replace(/^\//, '').replace(/\/$/, '')] ?? null;
+}
+
 interface AppProps {
   initialPage?: PageId;
   initialNews?: NewsItem[];
   initialArticleId?: string | null;
+  initialLegal?: LegalDocType | null;
+  initialLegalDocs?: Record<string, NotionLegalDoc>;
 }
 
-export default function App({ initialPage, initialNews, initialArticleId }: AppProps = {}) {
+export default function App({ initialPage, initialNews, initialArticleId, initialLegal, initialLegalDocs }: AppProps = {}) {
   const [currentPage, setCurrentPage] = useState<PageId>(() => initialPage ?? getPageFromPath());
   const [language, setLanguage] = useState<Language>('zh-TW');
-  const [legalModalType, setLegalModalType] = useState<LegalDocType | null>(null);
+  const [legalModalType, setLegalModalType] = useState<LegalDocType | null>(() => initialLegal ?? legalFromPath());
   const [contactPresetType, setContactPresetType] = useState<CollaborationType | undefined>(undefined);
 
   // Sync initial URL path
@@ -51,6 +60,8 @@ export default function App({ initialPage, initialNews, initialArticleId }: AppP
 
   // Update document title per page
   useEffect(() => {
+    // /privacy、/terms 保留 build 時設定好的頁面標題
+    if (legalModalType && legalFromPath()) return;
     switch (currentPage) {
       case 'beat-pass':
         document.title = 'BEAT PASS｜跨場域運動體驗｜比忒科技';
@@ -74,7 +85,7 @@ export default function App({ initialPage, initialNews, initialArticleId }: AppP
         document.title = 'BEAT Technology 比忒科技｜科技 × 運動生活｜Technology That Moves';
         break;
     }
-  }, [currentPage]);
+  }, [currentPage, legalModalType]);
 
   const handleNavigate = (page: PageId, defaultType?: CollaborationType) => {
     setCurrentPage(page);
@@ -93,7 +104,7 @@ export default function App({ initialPage, initialNews, initialArticleId }: AppP
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#141413] selection:bg-[#FF9F1C] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#141413] selection:bg-[#FF9F1C] selection:text-[#141413]">
       {/* Top Fixed Navigation */}
       <Navbar
         currentPage={currentPage}
@@ -140,8 +151,12 @@ export default function App({ initialPage, initialNews, initialArticleId }: AppP
       {/* Legal & Compliance Modal */}
       <LegalModal
         type={legalModalType}
-        onClose={() => setLegalModalType(null)}
+        onClose={() => {
+          setLegalModalType(null);
+          if (legalFromPath()) window.history.replaceState(null, '', '/');
+        }}
         language={language}
+        initialDocs={initialLegalDocs}
       />
     </div>
   );

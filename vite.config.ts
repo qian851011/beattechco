@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { build, defineConfig, type Plugin } from 'vite';
 
 const SITE = 'https://beattechco.com';
+const SITE_NAME = 'BEAT Technology 比忒科技';
 
 // 每個網址對應的頁面與搜尋引擎看到的標題、描述（標題沿用 App.tsx 原本的設定）
 const ROUTES = [
@@ -73,9 +74,9 @@ const ROUTES = [
         url: `${SITE}/venue-system`,
         provider: { '@id': `${SITE}/#organization` },
         areaServed: { '@type': 'Country', name: 'Taiwan' },
-        audience: { '@type': 'BusinessAudience', audienceType: '健身房、瑜伽、抱石攀岩、皮拉提斯、拳擊與體能訓練場館' },
+        audience: { '@type': 'BusinessAudience', audienceType: '健身房、瑜伽、抱石攀岩、皮拉提斯、拳擊、游泳與體能訓練場館，以及潛水店、衝浪店等器材租借業者' },
         description:
-          'QR Code 數位核驗入場、線上課程預約、場館後台 BEAT Partner Portal 與營運數據洞察，並為合作場館帶來新運動客源。',
+          'QR Code 數位核驗入場、線上課程預約與場館後台 BEAT Partner Portal，並為合作場館帶來新運動客源。',
         offers: [
           {
             '@type': 'Offer',
@@ -98,7 +99,7 @@ const ROUTES = [
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: [
-          ['BEAT PASS 適合哪些類型的場館？', '健身房、瑜伽、抱石攀岩、皮拉提斯器械、拳擊與專業體能訓練等運動場館與工作室，都歡迎洽詢合作。'],
+          ['BEAT PASS 適合哪些類型的場館？', '健身房、瑜伽、抱石攀岩、皮拉提斯、拳擊、游泳、體能訓練等運動場館與工作室，以及潛水店、衝浪店等提供器材租借的店家，都歡迎洽詢合作。'],
           ['場館需要更換原本的會員系統嗎？', 'BEAT PASS 主要服務透過 BEAT PASS 前來的會員，以 QR Code 核驗與 BEAT Partner Portal 運作。實際導入方式會依場館現況討論，歡迎透過合作洽詢表單聯絡我們。'],
           ['合作方式與費用怎麼計算？', 'A 方案（流量合作）免月費、月約；B 方案（系統營運合作）每月 499 元、年約，北中南各前 50 間（共 150 間）加贈 1 年試用期、試用期間隨時退費。兩個方案的會員卡收入都是平台留 20%、場館分 80%；點數抽成 A 方案 6%、B 方案 1～5%（未稅，另計金流費 1.5%）。詳細請看上方「兩種合作方案」。'],
           ['什麼時候撥款？怎麼撥？', '每月 1 日結算，次月 10 日左右撥款到場館帳戶。每日進場人次、預約與結算明細，隨時可以在 BEAT Partner Portal 查看。'],
@@ -156,6 +157,49 @@ async function fetchNews(): Promise<NewsArticle[] | null> {
   }
 }
 
+type QA = [string, string];
+const faqLd = (pairs: QA[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: pairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+const ldScript = (x: unknown) => `    <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`;
+
+// 文章裡「Q：… / A：…」的問答，轉成 FAQ 結構化資料（文字與頁面顯示的一致）
+function articleFaq(a: NewsArticle): QA[] {
+  const lines = (a.content || []).map((p) => String(p).trim());
+  const pairs: QA[] = [];
+  for (let i = 0; i < lines.length - 1; i++) {
+    const q = lines[i].match(/^Q\s*[：:]\s*(.+)$/i);
+    const ans = lines[i + 1].match(/^A\s*[：:]\s*(.+)$/i);
+    if (q && ans) {
+      pairs.push([q[1], ans[1]]);
+      i++;
+    }
+  }
+  return pairs;
+}
+
+type LegalDoc = { titleZh?: string; updated?: string; paragraphsZh?: string[] };
+
+// build 時取得法律文件（失敗就用網站內建的文字，不影響其他頁面）
+async function fetchLegal(): Promise<Record<string, LegalDoc>> {
+  try {
+    const res = await fetch(process.env.BEAT_LEGAL_URL || `${SITE}/api/legal`, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data: any = await res.json();
+    return data?.docs && typeof data.docs === 'object' ? data.docs : {};
+  } catch (err) {
+    console.warn('[beat-prerender] 無法取得法律文件，改用內建文字：', err);
+    return {};
+  }
+}
+
+const LEGAL_PAGES = [
+  { type: 'privacy', file: 'privacy.html', title: '隱私權保護政策', fallback: '比忒科技隱私權政策：說明我們蒐集哪些個人資料、使用目的、保護方式，以及您可以行使的權利。' },
+  { type: 'terms', file: 'terms.html', title: '平台服務條款', fallback: '比忒科技平台服務條款：使用官網、BEAT PASS 與其他數位服務時，雙方的權利與義務。' },
+] as const;
+
 const articleUrl = (a: NewsArticle) => `${SITE}/news/${encodeURIComponent(a.id)}`;
 
 function articleDescription(a: NewsArticle): string {
@@ -205,12 +249,14 @@ function prerenderPages(): Plugin {
           const withApp = template.replace(emptyRoot, `<div id="root">${appHtml}</div>`);
           // 首頁的標題與描述沿用 index.html 原本的設定
           let html = r.page === 'home' ? withApp : setHead(withApp, r);
-          if ('ld' in r && r.ld) {
-            const blocks = (r.ld as unknown[])
-              .map((x) => `    <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`)
-              .join('\n');
-            html = html.replace('</head>', `${blocks}\n  </head>`);
+          let ldList: any[] = 'ld' in r && r.ld ? (r.ld as any[]).map((x) => ({ ...x })) : [];
+          if (r.page === 'beat-pass' && Array.isArray(mod.BEAT_PASS_FAQS)) {
+            const memberQa = (mod.BEAT_PASS_FAQS as { question: string; answer: string }[]).map((f) => [f.question, f.answer] as QA);
+            const existing = ldList.find((x) => x['@type'] === 'FAQPage');
+            if (existing) existing.mainEntity = [...existing.mainEntity, ...faqLd(memberQa).mainEntity];
+            else ldList.push(faqLd(memberQa));
           }
+          if (ldList.length) html = html.replace('</head>', `${ldList.map(ldScript).join('\n')}\n  </head>`);
           if (r.page === 'news' && news) html = html.replace('</body>', `${newsDataScript(news)}\n  </body>`);
           pages.set(r.file, html);
         }
@@ -220,9 +266,37 @@ function prerenderPages(): Plugin {
         const notFound = pages
           .get('index.html')!
           .replace(/<meta name="robots"[^>]*>\s*/g, '')
+          .replace(/\s*<link rel="canonical"[^>]*>/, '')
           .replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>');
         await fs.writeFile(path.join(outDir, '404.html'), notFound);
         console.log(`[beat-prerender] 已預先輸出 ${pages.size} 個頁面與 404.html`);
+
+        // 法律文件獨立網址（/privacy、/terms）：內容與原本的法律視窗相同，並加進 sitemap
+        try {
+          const legalDocs = await fetchLegal();
+          const sitemapPath = path.join(outDir, 'sitemap.xml');
+          let sitemap = await fs.readFile(sitemapPath, 'utf8');
+          for (const lp of LEGAL_PAGES) {
+            const doc = legalDocs[lp.type];
+            const url = `${SITE}/${lp.type}`;
+            const firstText = (doc?.paragraphsZh || []).map((x) => String(x).replace(/^#+\s*/, '').trim()).find((x) => x.length >= 20);
+            const description = firstText ? (firstText.length > 120 ? `${firstText.slice(0, 118)}…` : firstText) : lp.fallback;
+            const appHtml: string = mod.render('home', { legal: lp.type, legalDocs });
+            const html = setHead(template.replace(emptyRoot, `<div id="root">${appHtml}</div>`), {
+              title: `${doc?.titleZh || lp.title}｜${SITE_NAME}`,
+              description,
+              url,
+            });
+            await fs.writeFile(path.join(outDir, lp.file), html);
+            if (!sitemap.includes(`<loc>${url}</loc>`)) {
+              sitemap = sitemap.replace('</urlset>', `  <url><loc>${url}</loc>${doc?.updated ? `<lastmod>${doc.updated}</lastmod>` : ''}<priority>0.3</priority></url>\n</urlset>`);
+            }
+          }
+          await fs.writeFile(sitemapPath, sitemap);
+          console.log('[beat-prerender] 已輸出 /privacy、/terms');
+        } catch (err) {
+          console.warn('[beat-prerender] 略過法律文件頁（其他頁面不受影響）：', err);
+        }
 
         // 每篇最新消息各自輸出一頁（news/<id>.html → /news/<id>），並加進 sitemap
         if (news && news.length) {
@@ -256,7 +330,7 @@ function prerenderPages(): Plugin {
                 .replace(/\s*<meta property="og:image:(width|height)" content="[^"]*"\s*\/?>/g, (m) => (a.cover ? '' : m))
                 .replace(
                   '</head>',
-                  `    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n  </head>`
+                  `${[ld, ...(articleFaq(a).length ? [faqLd(articleFaq(a))] : [])].map(ldScript).join('\n')}\n  </head>`
                 )
                 .replace('</body>', `${newsDataScript(news)}\n  </body>`);
               await fs.writeFile(path.join(outDir, 'news', `${a.id}.html`), html);

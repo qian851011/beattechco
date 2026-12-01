@@ -12,8 +12,8 @@ export const BEAT_PASS_FAQS: FAQItem[] = [
   {
     question: '哪些類型的運動場館可以使用？',
     questionEn: 'What types of venues can I explore with BEAT PASS?',
-    answer: 'BEAT PASS 生態涵蓋多種運動領域，包括自由重量與體能訓練健身房、瑜伽與皮拉提斯會館、室內抱石攀岩館、拳擊格鬥空間、游泳池以及風格運動工作室等，且合作場域持續拓展中。',
-    answerEn: 'Our network includes fitness gyms, yoga and Pilates studios, indoor bouldering gyms, boxing arenas, swimming pools, and specialized boutique studios, continually expanding across urban hubs.'
+    answer: '目前合作場館在雙北，以瑜伽、抱石、皮拉提斯與體能訓練為主；其他類型的場館持續洽談中，最新進度請見最新消息。',
+    answerEn: 'Partner venues are currently in Taipei and New Taipei, mainly yoga, bouldering, Pilates and conditioning. More venue types are in discussion; see our news for the latest.'
   },
   {
     question: '如何加入 BEAT PASS？',
@@ -36,14 +36,14 @@ export const BEAT_PASS_FAQS: FAQItem[] = [
   {
     question: '什麼是「會員卡」、「點數」與「啾啾幣」？分別幹嘛用、在哪裡使用？',
     questionEn: 'What are Member Cards, Pass Points, and Chiu Chiu Coins? How and where are they used?',
-    answer: '【會員卡】為全生態運動身分通行證，於全台合作場館櫃檯或閘門出示手機 QR Code 即可快速核銷入場；【點數】為彈性扣抵額度，於 BEAT 平台線上預約各場館團課、教練課或自由訓練時扣抵；【啾啾幣】為運動獎勵回饋，完成訓練或挑戰即可累積，可用於 BEAT Commerce 商城折抵裝備選品與合作品牌專屬禮遇。',
-    answerEn: '【Member Pass】serves as your universal digital entry pass at all partner venues via QR code. 【Pass Points】are flexible credits deducted when booking group classes or sessions online. 【Chiu Chiu Coin】is an activity-earned reward used in BEAT Commerce for gear discounts and partner perks.'
+    answer: '【會員卡】為全生態運動身分通行證，於合作場館櫃檯或閘門出示手機 QR Code 即可快速核銷入場；【點數】為彈性扣抵額度，於 BEAT 平台線上預約各場館團課、教練課或自由訓練時扣抵；【啾啾幣】為免費回饋，購買方案或參加活動時可以拿到，不能用錢買、也不能換現金，可兌換 App 公告的優惠；BEAT 商店開幕後也能在商店使用。',
+    answerEn: '【Member Pass】serves as your universal digital entry pass at all partner venues via QR code. 【Pass Points】are flexible credits deducted when booking group classes or sessions online. 【Chiu Chiu Coin】is a free reward earned by buying a plan or joining events. It cannot be bought or cashed out; redeem it for offers announced in the app, and in the BEAT shop once it opens.'
   },
   {
-    question: '如何線上預約課程？會有即時訊息提醒嗎？',
-    questionEn: 'How does online class booking work, and are there instant notifications?',
-    answer: '會員可在 BEAT PASS 介面瀏覽各場館課表、師資與即時剩餘名額，線上預約一目了然、一鍵完成。系統將透過「即時訊息」發送預約確認、課前提醒與場館臨時變動通知，讓運動排程輕鬆掌握絕不錯過。',
-    answerEn: 'Members can view live schedules, instructors, and availability across venues to book instantly. Our Instant Messaging feature sends booking confirmations, reminder alerts, and venue updates straight to your mobile device.'
+    question: '如何線上預約課程？',
+    questionEn: 'How does online class booking work?',
+    answer: '會員可在 BEAT PASS 介面瀏覽各場館課表、師資與即時剩餘名額，直接線上預約。',
+    answerEn: 'Members can view schedules, instructors and open spots across venues and book online.'
   },
   {
     question: '運動場館如何成為合作夥伴？',
@@ -54,12 +54,10 @@ export const BEAT_PASS_FAQS: FAQItem[] = [
 ];
 
 export const VENUE_CATEGORIES = [
-  { id: 'fitness', name: '體能訓練 / 健身', nameEn: 'Fitness & Conditioning', icon: 'Dumbbell', count: '45+ 場館' },
-  { id: 'yoga', name: '瑜伽 / 伸展冥想', nameEn: 'Yoga & Mindfulness', icon: 'Sparkles', count: '30+ 場館' },
-  { id: 'climbing', name: '抱石 / 室內攀岩', nameEn: 'Bouldering & Climbing', icon: 'Mountain', count: '18+ 場館' },
-  { id: 'boxing', name: '拳擊 / 格鬥對練', nameEn: 'Boxing & Martial Arts', icon: 'Flame', count: '15+ 場館' },
-  { id: 'pilates', name: '器械皮拉提斯', nameEn: 'Reformer Pilates', icon: 'Activity', count: '22+ 場館' },
-  { id: 'aquatic', name: '潛水 / 游泳', nameEn: 'Diving & Swimming', icon: 'Waves', count: '12+ 場館' }
+  { id: 'fitness', name: '體能訓練 / 健身', nameEn: 'Fitness & Conditioning', icon: 'Dumbbell' },
+  { id: 'yoga', name: '瑜伽 / 伸展冥想', nameEn: 'Yoga & Mindfulness', icon: 'Sparkles' },
+  { id: 'climbing', name: '抱石 / 室內攀岩', nameEn: 'Bouldering & Climbing', icon: 'Mountain' },
+  { id: 'pilates', name: '器械皮拉提斯', nameEn: 'Reformer Pilates', icon: 'Activity' }
 ];
 
 export const PHILOSOPHY_PRINCIPLES = [

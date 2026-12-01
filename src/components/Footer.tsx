@@ -10,6 +10,13 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLegal }) => {
+  // 用真正的連結（搜尋引擎可以跟著爬），點擊時仍用原本的頁面切換
+  const hrefFor = (page: PageId) => (page === 'home' ? '/' : `/${page}`);
+  const go = (e: React.MouseEvent, fn: () => void) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 新分頁開啟時交給瀏覽器
+    e.preventDefault();
+    fn();
+  };
 
   return (
     <footer className="bg-[#EFEFEA] text-[#5C5C58] border-t border-[#E2E2DC] pt-16 pb-12 transition-colors">
@@ -34,16 +41,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
               href="https://beatpasstw.com/app/"
               target="_blank"
               rel="noopener"
-              className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
+              className="px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
             >
               {language === 'zh-TW' ? '體驗 BEAT PASS' : 'Explore BEAT PASS'}
             </a>
-            <button
-              onClick={() => onNavigate('contact')}
-              className="px-4 py-2 text-xs font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs"
+            <a href={hrefFor('contact')} onClick={(e) => go(e, () => onNavigate('contact'))}
+              className="inline-block px-4 py-2 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs"
             >
               {language === 'zh-TW' ? '商務合作洽詢' : 'Contact Us'}
-            </button>
+            </a>
           </div>
         </div>
 
@@ -57,13 +63,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <button
-                  onClick={() => onNavigate('beat-pass')}
-                  className="hover:text-[#FF9F1C] transition-colors flex items-center gap-1 group text-left cursor-pointer"
+                <a href={hrefFor('beat-pass')} onClick={(e) => go(e, () => onNavigate('beat-pass'))}
+                  className="w-fit hover:text-[#FF9F1C] transition-colors flex items-center gap-1 group text-left cursor-pointer"
                 >
                   <span>BEAT PASS</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#FF9F1C]" />
-                </button>
+                </a>
               </li>
               <li>
                 <a
@@ -77,20 +82,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
                 </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('about')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('about')} onClick={(e) => go(e, () => onNavigate('about'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   <span>BEAT Technology Solutions</span>
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('beat-pass')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('beat-pass')} onClick={(e) => go(e, () => onNavigate('beat-pass'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   <span>Chiu Chiu Coin (啾啾幣)</span>
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -103,36 +106,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <button
-                  onClick={() => onNavigate('partners')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '運動場館合作 (Venue)' : 'Venue Partnership'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('partners')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '品牌跨界合作 (Brand)' : 'Brand Partnership'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('partners')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '企業健康方案 (Enterprise)' : 'Enterprise Solutions'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('partners')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '技術與系統串聯 (Tech)' : 'Tech Integration'}
-                </button>
+                </a>
               </li>
               <li>
                 <a
@@ -154,28 +153,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <button
-                  onClick={() => onNavigate('about')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('about')} onClick={(e) => go(e, () => onNavigate('about'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '公司理念與願景' : 'Philosophy & Vision'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('news')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('news')} onClick={(e) => go(e, () => onNavigate('news'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '最新消息與動態' : 'Corporate News'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('contact')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href={hrefFor('contact')} onClick={(e) => go(e, () => onNavigate('contact'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '商務與媒體接洽' : 'Business Contact'}
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -188,20 +184,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <button
-                  onClick={() => onOpenLegal('privacy')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href="/privacy" onClick={(e) => go(e, () => onOpenLegal('privacy'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '隱私權保護政策' : 'Privacy Policy'}
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onOpenLegal('terms')}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                <a href="/terms" onClick={(e) => go(e, () => onOpenLegal('terms'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
                   {language === 'zh-TW' ? '平台服務條款' : 'Terms of Service'}
-                </button>
+                </a>
               </li>
               <li>
                 <button

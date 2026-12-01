@@ -6,9 +6,10 @@ interface LegalModalProps {
   type: LegalDocType | null;
   onClose: () => void;
   language: Language;
+  initialDocs?: Record<string, NotionLegalDoc>;
 }
 
-interface NotionLegalDoc {
+export interface NotionLegalDoc {
   titleZh: string;
   titleEn: string;
   updated: string;
@@ -16,8 +17,8 @@ interface NotionLegalDoc {
   paragraphsEn: string[];
 }
 
-export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language }) => {
-  const [notionDocs, setNotionDocs] = useState<Record<string, NotionLegalDoc>>({});
+export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language, initialDocs }) => {
+  const [notionDocs, setNotionDocs] = useState<Record<string, NotionLegalDoc>>(initialDocs ?? {});
 
   useEffect(() => {
     const fetchLegal = async () => {
@@ -134,7 +135,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language 
           titleZh: '二、透明退換與客服保障',
           titleEn: '2. Support & Inquiries',
           textZh: '會員對訂閱或使用有任何疑問，均可隨時透過官方客服管道聯繫，我們將秉持公平、透明之原則協助妥善處理。',
-          textEn: 'For membership or operational questions, contact beat.chrislu@gmail.com for prompt assistance.'
+          textEn: 'For membership or operational questions, contact beat.tech.co@beatpasstw.com for prompt assistance.'
         }
       ]
     }
@@ -260,7 +261,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language 
         <div className="p-4 border-t border-[#E5E5DF] bg-[#F7F7F5] flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
+            className="px-5 py-2 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
           >
             {language === 'zh-TW' ? '我已瞭解' : 'Close'}
           </button>

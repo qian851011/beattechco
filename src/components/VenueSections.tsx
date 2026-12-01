@@ -23,8 +23,8 @@ export const VenueFeatures: React.FC<VenueSectionProps> = ({ isEn }) => {
       icon: CalendarCheck,
       title: isEn ? 'Online Class Booking' : '線上課程預約',
       desc: isEn
-        ? 'Your schedule, coaches and real-time open seats appear on BEAT PASS. Members book group classes, coaching sessions or open training in one tap, with booking confirmations, reminders and change notices sent automatically.'
-        : '場館課表、師資與即時剩餘名額呈現在 BEAT PASS 上，會員可線上一鍵預約團體課、教練課或自由訓練時段；系統發送預約確認、課前提醒與場館臨時變動通知。',
+        ? 'Your schedule, coaches and real-time open seats appear on BEAT PASS. Members book group classes, coaching sessions or open training online.'
+        : '場館課表、師資與即時剩餘名額呈現在 BEAT PASS 上，會員可線上預約團體課、教練課或自由訓練時段。',
     },
     {
       icon: LayoutDashboard,
@@ -33,13 +33,7 @@ export const VenueFeatures: React.FC<VenueSectionProps> = ({ isEn }) => {
         ? 'Partner venues use a dedicated backend, BEAT Partner Portal, to handle BEAT PASS member check-ins and day-to-day operations.'
         : '合作場館使用專屬的場館端後台 BEAT Partner Portal，處理 BEAT PASS 會員的入場核驗與日常營運事務。',
     },
-    {
-      icon: BarChart3,
-      title: isEn ? 'Operational Data Insights' : '營運數據洞察',
-      desc: isEn
-        ? 'Understand hourly visitor flows and usage patterns to inform operating hours, class planning and business decisions.'
-        : '協助場館掌握客群時段動態與使用樣貌，以數據為基礎輔助營業時段、課程安排與經營決策。',
-    },
+
   ];
   return (
     <>
@@ -49,7 +43,7 @@ export const VenueFeatures: React.FC<VenueSectionProps> = ({ isEn }) => {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
             {isEn ? 'What does BEAT PASS provide for partner venues?' : 'BEAT PASS 為合作場館提供哪些系統功能？'}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {features.map((f) => (
               <div key={f.title} className="p-8 bg-white border border-[#E5E5DF] shadow-sm">
                 <f.icon className="w-6 h-6 text-[#FF9F1C] mb-4" />
@@ -80,12 +74,9 @@ export const VenueBenefits: React.FC<VenueSectionProps> = ({ isEn }) => {
     },
     {
       title: isEn ? 'Co-Branded Marketing' : '主題行銷合作',
-      desc: isEn ? 'Join ecosystem campaigns, fitness challenges and brand promotions.' : '參與 BEAT 生態系聯合企劃、運動挑戰與品牌推廣。',
+      desc: isEn ? 'Take part in fitness challenges and brand events run by BEAT.' : '參與 BEAT 舉辦的運動挑戰與品牌活動。',
     },
-    {
-      title: isEn ? 'Long-term Ecosystem Growth' : '長期生態拓展',
-      desc: isEn ? 'Share in future BEAT Technology products, commerce and corporate wellness resources.' : '共享比忒科技未來產品、電商周邊與企業福利資源。',
-    },
+
     {
       title: isEn ? 'Fill Off-Peak Hours' : '活化離峰時段',
       desc: isEn ? 'Bring in visitors at times that are usually quiet, so idle hours start earning.' : '帶來平常不會在離峰時段到訪的客人，讓閒置的時段也有收入。',
@@ -183,7 +174,7 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {plans.map((p, i) => (
               <div key={p.tag} className={`p-5 sm:p-6 border bg-white ${i === 1 ? 'border-[#FF9F1C]/60' : 'border-[#E5E5DF]'}`}>
-                <div className={`inline-block px-2 py-0.5 text-xs font-bold ${i === 1 ? 'bg-[#FF9F1C] text-white' : 'bg-[#FFF6EA] text-[#FF9F1C] border border-[#FF9F1C]/40'}`}>{p.tag}</div>
+                <div className={`inline-block px-2 py-0.5 text-xs font-bold ${i === 1 ? 'bg-[#FF9F1C] text-[#141413]' : 'bg-[#FFF6EA] text-[#FF9F1C] border border-[#FF9F1C]/40'}`}>{p.tag}</div>
                 <h3 className="text-lg font-bold text-[#141413] mt-2">{p.name}</h3>
                 <div className="mt-2">
                   <span className="text-3xl font-extrabold text-[#141413]">{p.price}</span>
@@ -205,7 +196,7 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
                     <tr>
                       <th className="w-[34%] px-4 py-3 text-left font-bold text-[#141413] bg-[#FAF9F6] border border-[#E5E5DF]">{isEn ? 'Item' : '合作項目'}</th>
                       <th className="w-[33%] px-4 py-3 text-center font-bold text-[#141413] bg-[#FFF6EA] border border-[#E5E5DF]">{isEn ? 'A · Traffic' : 'A｜流量合作'}</th>
-                      <th className="w-[33%] px-4 py-3 text-center font-bold text-white bg-[#FF9F1C] border border-[#E5E5DF]">{isEn ? 'B · System & Operations' : 'B｜系統營運合作'}</th>
+                      <th className="w-[33%] px-4 py-3 text-center font-bold text-[#141413] bg-[#FF9F1C] border border-[#E5E5DF]">{isEn ? 'B · System & Operations' : 'B｜系統營運合作'}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -283,7 +274,7 @@ export const VenueInquiry: React.FC<VenueSectionProps & { onContact: () => void;
         <a
           href="/contact"
           onClick={(e) => { e.preventDefault(); onContact(); }}
-          className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+          className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-sm font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
         >
           <span>{isEn ? 'Inquire Now' : '立即洽詢'}</span>
           <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -517,7 +508,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
                     <div className="px-4 py-2 text-[#FF9F1C]">
                       <ArrowDown className="w-4 h-4" />
                     </div>
-                    <div className={`mt-auto px-4 py-3 text-sm font-semibold leading-snug ${existing ? 'bg-[#EDEDE8] text-[#141413]' : 'bg-[#FF9F1C] text-white'}`}>
+                    <div className={`mt-auto px-4 py-3 text-sm font-semibold leading-snug ${existing ? 'bg-[#EDEDE8] text-[#141413]' : 'bg-[#FF9F1C] text-[#141413]'}`}>
                       <span className={`block text-[10px] font-mono uppercase tracking-wider mb-0.5 ${existing ? 'text-[#7A7A74]' : 'text-white/80'}`}>{isEn ? 'Value BEAT PASS creates' : 'BEAT PASS 能創造的價值'}</span>
                       {after}
                     </div>
@@ -576,7 +567,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
                 <div className="bg-white">
                   <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E5DF]">
                     <span className="text-xs font-bold text-[#141413]">BEAT Partner Portal</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 bg-[#FF9F1C] text-white">{isEn ? 'Set by you' : '場館自己設定'}</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 bg-[#FF9F1C] text-[#141413]">{isEn ? 'Set by you' : '場館自己設定'}</span>
                   </div>
                   <div className="p-4 space-y-4 text-xs">
                     <div>
@@ -645,7 +636,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
               ].map((c) => (
                 <div key={c.title} className={`h-full p-6 border ${c.venue ? 'bg-[#FFF6EA] border-[#FF9F1C]/50' : 'bg-[#FAF9F6] border-[#E5E5DF]'}`}>
                   <div className="flex items-center justify-between">
-                    <span className={`inline-block px-2.5 py-0.5 text-xs font-bold ${c.venue ? 'bg-[#FF9F1C] text-white' : 'bg-white text-[#141413] border border-[#E5E5DF]'}`}>{c.badge}</span>
+                    <span className={`inline-block px-2.5 py-0.5 text-xs font-bold ${c.venue ? 'bg-[#FF9F1C] text-[#141413]' : 'bg-white text-[#141413] border border-[#E5E5DF]'}`}>{c.badge}</span>
                     <c.Icon className={`w-6 h-6 ${c.venue ? 'text-[#FF9F1C]' : 'text-[#141413]'}`} />
                   </div>
                   <div className="text-base font-bold text-[#141413] mt-3 mb-3">{c.title}</div>
@@ -770,8 +761,8 @@ export const VenueFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => {
     {
       q: isEn ? 'What types of venues is BEAT PASS for?' : 'BEAT PASS 適合哪些類型的場館？',
       a: isEn
-        ? 'Gyms, yoga, bouldering, reformer pilates, boxing and performance training venues and studios are all welcome to inquire.'
-        : '健身房、瑜伽、抱石攀岩、皮拉提斯器械、拳擊與專業體能訓練等運動場館與工作室，都歡迎洽詢合作。',
+        ? 'Gyms, yoga, bouldering, Pilates, boxing, swimming and performance training venues and studios, as well as dive shops, surf shops and other gear-rental businesses, are all welcome to inquire.'
+        : '健身房、瑜伽、抱石攀岩、皮拉提斯、拳擊、游泳、體能訓練等運動場館與工作室，以及潛水店、衝浪店等提供器材租借的店家，都歡迎洽詢合作。',
     },
     {
       q: isEn ? 'Do we need to replace our existing membership system?' : '場館需要更換原本的會員系統嗎？',

@@ -332,7 +332,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({ language, initialArticles, i
             <div className="p-4 border-t border-[#E5E5DF] bg-[#F7F7F5] flex justify-end">
               <button
                 onClick={closeArticle}
-                className="px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] shadow-xs cursor-pointer"
+                className="px-5 py-2 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] shadow-xs cursor-pointer"
               >
                 {isEn ? 'Back to News' : '返回最新消息'}
               </button>

@@ -110,7 +110,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
             <div className="flex flex-wrap items-center gap-4">
             <button
               onClick={() => onNavigate('contact', 'BEAT PASS 場館合作')}
-              className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+              className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-sm font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
             >
               <span>{isEn ? 'Inquire Venue Partnership' : '場館合作洽詢'}</span>
               <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -195,7 +195,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
 
             <button
               onClick={() => onNavigate('contact', '品牌合作')}
-              className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+              className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-sm font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
             >
               <span>{isEn ? 'Inquire Brand Partnership' : '品牌合作洽詢'}</span>
               <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -263,10 +263,10 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
               <div className="p-5 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C]/40 transition-colors">
                 <div className="font-bold text-[#141413] text-sm mb-1.5 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 bg-[#FF9F1C]" />
-                  <span>{isEn ? 'Reports (planned)' : '營運報表（規劃中）'}</span>
+                  <span>{isEn ? 'Reports' : '營運報表'}</span>
                 </div>
                 <div className="text-[#6C6C66] leading-relaxed">
-                  {isEn ? 'Planned: visit reports for partner venues.' : '規劃中：提供合作場館來客報表。'}
+                  {isEn ? 'Plan A gets a monthly statement; Plan B gets full reports, visitor trends and Excel export.' : 'A 方案提供月結對帳單；B 方案提供完整報表、客流趨勢與 Excel 匯出。'}
                 </div>
               </div>
 
@@ -283,7 +283,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
 
             <button
               onClick={() => onNavigate('contact', '技術合作')}
-              className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+              className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-sm font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
             >
               <span>{isEn ? 'Inquire Tech Collaboration' : '技術合作洽詢'}</span>
               <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />

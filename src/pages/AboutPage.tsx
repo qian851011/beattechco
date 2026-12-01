@@ -101,7 +101,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
               {/* Bottom 3 Items - Exactly Matching Height & Style with comfortable interactive micro-animations */}
               <div className="space-y-5 pt-6 border-t border-[#EAE9E2]">
                 <div className="group/item flex items-start gap-3.5 min-h-[58px] p-2 -mx-2 rounded-xs hover:bg-white/80 transition-all duration-200 cursor-default">
-                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-white transition-all duration-200">
+                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-[#141413] transition-all duration-200">
                     01
                   </span>
                   <div className="text-xs sm:text-sm">
@@ -115,7 +115,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 </div>
 
                 <div className="group/item flex items-start gap-3.5 min-h-[58px] p-2 -mx-2 rounded-xs hover:bg-white/80 transition-all duration-200 cursor-default">
-                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-white transition-all duration-200">
+                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-[#141413] transition-all duration-200">
                     02
                   </span>
                   <div className="text-xs sm:text-sm">
@@ -129,7 +129,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 </div>
 
                 <div className="group/item flex items-start gap-3.5 min-h-[58px] p-2 -mx-2 rounded-xs hover:bg-white/80 transition-all duration-200 cursor-default">
-                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-white transition-all duration-200">
+                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-[#141413] transition-all duration-200">
                     03
                   </span>
                   <div className="text-xs sm:text-sm">
@@ -174,7 +174,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
               {/* Bottom 3 Items - Exactly Matching Height & Style */}
               <div className="space-y-5 pt-6 border-t border-[#EAE9E2]">
                 <div className="group/item flex items-start gap-3.5 min-h-[58px] p-2 -mx-2 rounded-xs hover:bg-white/80 transition-all duration-200 cursor-default">
-                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-white transition-all duration-200">
+                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-[#141413] transition-all duration-200">
                     01
                   </span>
                   <div className="text-xs sm:text-sm">
@@ -190,7 +190,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 </div>
 
                 <div className="group/item flex items-start gap-3.5 min-h-[58px] p-2 -mx-2 rounded-xs hover:bg-white/80 transition-all duration-200 cursor-default">
-                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-white transition-all duration-200">
+                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-[#141413] transition-all duration-200">
                     02
                   </span>
                   <div className="text-xs sm:text-sm">
@@ -206,7 +206,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 </div>
 
                 <div className="group/item flex items-start gap-3.5 min-h-[58px] p-2 -mx-2 rounded-xs hover:bg-white/80 transition-all duration-200 cursor-default">
-                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-white transition-all duration-200">
+                  <span className="w-6 h-6 flex items-center justify-center text-xs font-mono font-bold text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 shrink-0 mt-0.5 group-hover/item:scale-110 group-hover/item:bg-[#FF9F1C] group-hover/item:text-[#141413] transition-all duration-200">
                     03
                   </span>
                   <div className="text-xs sm:text-sm">
@@ -332,7 +332,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 <div className="pt-4">
                   <button
                     onClick={() => onNavigate('beat-pass')}
-                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
                   >
                     <span>{isEn ? 'About BEAT PASS' : '看 BEAT PASS 介紹'}</span>
                     <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -408,7 +408,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 <div className="pt-4">
                   <button
                     onClick={() => onNavigate('contact')}
-                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
                   >
                     <span>{isEn ? 'Inquire Commerce Partnership' : '洽詢品牌選品與電商合作'}</span>
                     <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -483,7 +483,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 <div className="pt-4">
                   <button
                     onClick={() => onNavigate('contact')}
-                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
                   >
                     <span>{isEn ? 'Talk to us about tech' : '洽談技術合作'}</span>
                     <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -546,13 +546,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
           <div className="pt-2 flex justify-center gap-4">
             <button
               onClick={() => onNavigate('contact')}
-              className="px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.98] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#FF9F1C]/25 transition-all duration-200 cursor-pointer shadow-xs select-none"
+              className="px-7 py-3 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.98] hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#FF9F1C]/25 transition-all duration-200 cursor-pointer shadow-xs select-none"
             >
               {isEn ? 'Contact Us' : '立即聯絡我們'}
             </button>
             <button
               onClick={() => onNavigate('beat-pass')}
-              className="px-7 py-3 text-xs font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer shadow-2xs select-none"
+              className="px-7 py-3 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer shadow-2xs select-none"
             >
               {isEn ? 'Explore BEAT PASS' : '探索 BEAT PASS'}
             </button>

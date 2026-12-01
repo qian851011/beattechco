@@ -28,7 +28,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
   return (
     <div className="min-h-screen bg-[#F7F7F5] text-[#141413] pt-20">
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-32 border-b border-[#E5E5DF] bg-[#F7F7F5]">
+      <section className="relative overflow-hidden pt-12 pb-12 md:pt-20 md:pb-16 border-b border-[#E5E5DF] bg-[#F7F7F5]">
         {/* Subtle geometric dynamic grid */}
         <div className="absolute inset-0 bg-[radial-gradient(#1414130a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-80" />
         
@@ -52,8 +52,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#141413] leading-[1.15]">
-                {isEn ? 'Redefining Connections Between People and the World.' : '重新定義人與世界之間的連結。'}
+              <h1 className="text-[32px] sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#141413] leading-[1.15]">
+                {isEn ? (
+                  'Redefining Connections Between People and the World.'
+                ) : (
+                  <>
+                    <span className="inline-block">重新定義人與世界</span>
+                    <span className="inline-block">之間的連結。</span>
+                  </>
+                )}
               </h1>
 
               <div className="text-lg sm:text-xl font-medium text-[#2E2E2A] tracking-wide">
@@ -61,11 +68,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
                 <span className="block text-sm sm:text-base text-[#666660] font-normal mt-1">
                   {isEn
                     ? 'Empowering not just human connection, but the seamless flow of life with technology.'
-                    : '用科技，讓不只人與人 更與生活持續流動。'}
+                    : '用科技，讓人與人、人與生活持續流動。'}
                 </span>
               </div>
 
-              <p className="text-[#5C5C58] text-sm sm:text-base leading-relaxed max-w-xl">
+              <p className="text-[#5C5C58] text-base leading-relaxed max-w-xl">
                 {isEn
                   ? 'BEAT Technology connects movers, sports venues, and active urban living. Beginning with BEAT PASS, we explore broader possibilities across technology, commerce, and daily life.'
                   : '比忒科技以科技串聯運動者、運動場館與運動生活，從 BEAT PASS 出發，探索科技、商業與生活之間更多可能。'}
@@ -75,14 +82,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 <button
                   onClick={() => onNavigate('beat-pass')}
-                  className="flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-all cursor-pointer shadow-md shadow-[#FF9F1C]/25"
+                  className="flex items-center gap-2 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-all cursor-pointer shadow-md shadow-[#FF9F1C]/25"
                 >
                   <span>{isEn ? 'Explore BEAT PASS' : '探索 BEAT PASS'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => onNavigate('about')}
-                  className="flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] transition-all cursor-pointer shadow-2xs"
+                  className="flex items-center gap-2 px-6 py-3.5 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] transition-all cursor-pointer shadow-2xs"
                 >
                   <span>{isEn ? 'About BEAT' : '了解比忒科技'}</span>
                   <ChevronRight className="w-4 h-4 text-[#8C8C85]" />
@@ -91,7 +98,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
 
               {/* Supporting Statement Line */}
               <div className="pt-6 border-t border-[#E5E5DF] flex items-center gap-4 text-xs text-[#6C6C66]">
-                <span className="font-mono text-[#FF9F1C] font-semibold">01</span>
                 <span className="font-medium text-[#2E2E2A]">From Movement to Ecosystem.</span>
                 <span className="text-[#C4C4BC]">·</span>
                 <span>{isEn ? 'Expanding Beyond Horizons.' : '從運動出發，走向更大的生態。'}</span>
@@ -177,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
       </section>
 
       {/* HOME — COMPANY INTRODUCTION */}
-      <section className="py-20 md:py-28 border-b border-[#E5E5DF] bg-white">
+      <section className="py-12 md:py-16 border-b border-[#E5E5DF] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-3">
@@ -186,7 +192,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight leading-snug">
               {isEn ? 'Start with one problem.' : '先把一件事做好。'}
             </h2>
-            <div className="mt-8 space-y-5 text-[#42423E] text-sm sm:text-base leading-relaxed border-l-2 border-[#FF9F1C] pl-6 bg-[#FAF9F6] py-4 pr-4">
+            <div className="mt-8 space-y-5 text-[#42423E] text-base leading-relaxed border-l-2 border-[#FF9F1C] pl-6 bg-[#FAF9F6] py-4 pr-4">
               <p>
                 {isEn
                   ? 'BEAT Technology Co., Ltd. is a Taipei company. Our main product today is BEAT PASS: one membership for many fitness venues, with no long contracts and no signing up again at every gym.'
@@ -208,9 +214,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
       </section>
 
       {/* HOME — BUSINESS ECOSYSTEM */}
-      <section className="py-24 border-b border-[#E5E5DF] bg-[#F7F7F5]">
+      <section className="py-12 md:py-16 border-b border-[#E5E5DF] bg-[#F7F7F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-12 gap-6">
             <div>
               <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-2">
                 BUSINESS ECOSYSTEM
@@ -231,39 +237,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
             </button>
           </div>
 
-          {/* 3 Pillars Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Pillar 1: BEAT PASS */}
-            <div className="white-card subtle-interactive-card p-8 flex flex-col justify-between relative group hover:-translate-y-1">
-              <div>
-                <div className="flex items-center justify-between pb-6 mb-6 border-b border-[#F0F0EB]">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 bg-white border border-[#E5E5DF] p-0.5 shadow-2xs shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                      <BeatLogo variant="icon" className="w-full h-full border-0" />
-                    </div>
-                    <span className="text-[11px] font-mono tracking-wider text-[#FF9F1C] bg-[#FFF4E5] px-2 py-0.5 font-semibold uppercase group-hover:bg-[#FF9F1C] group-hover:text-white transition-colors duration-300">
-                      Sports Membership
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono text-[#8C8C85] group-hover:text-[#FF9F1C] transition-colors">01</span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#141413] mb-2 group-hover:text-[#FF9F1C] transition-colors duration-200">
-                  BEAT PASS
-                </h3>
-                <div className="text-sm font-medium text-[#4A4A46] mb-4">
-                  {isEn ? 'Cross-Venue Movement Experience' : '跨場域運動體驗'}
-                </div>
-                <p className="text-xs sm:text-sm text-[#6C6C66] leading-relaxed">
-                  {isEn
-                    ? 'One membership that works at different kinds of venues, so you can switch between workouts.'
-                    : '一張會員卡用在不同類型的場館，今天重訓、明天瑜伽都可以。'}
-                </p>
+          {/* 3 Pillars Grid — same padding, title block and button position in every card */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            <div className="white-card subtle-interactive-card p-5 sm:p-6 flex flex-col group">
+              <h3 className="text-xl md:text-2xl font-bold text-[#141413] leading-tight group-hover:text-[#FF9F1C] transition-colors duration-200">
+                BEAT PASS
+              </h3>
+              <div className="mt-1 text-sm font-medium text-[#4A4A46]">
+                {isEn ? 'Cross-Venue Movement Experience' : '跨場域運動體驗'}
               </div>
-
-              <div className="pt-8 mt-8 border-t border-[#F0F0EB]">
+              <p className="mt-4 text-base md:text-sm text-[#6C6C66] leading-relaxed">
+                {isEn
+                  ? 'One membership that works at different kinds of venues, so you can switch between workouts.'
+                  : '一張會員卡用在不同類型的場館，今天重訓、明天瑜伽都可以。'}
+              </p>
+              <div className="mt-auto pt-6">
                 <button
                   onClick={() => onNavigate('beat-pass')}
-                  className="flex items-center justify-between w-full text-xs font-semibold uppercase tracking-wider text-[#141413] group-hover:text-[#FF9F1C] transition-colors cursor-pointer"
+                  className="flex items-center justify-between w-full min-h-[44px] text-sm font-semibold text-[#141413] group-hover:text-[#FF9F1C] transition-colors cursor-pointer"
                 >
                   <span>{isEn ? 'Explore BEAT PASS' : '探索 BEAT PASS'}</span>
                   <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200 text-[#FF9F1C]" />
@@ -271,69 +262,49 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
               </div>
             </div>
 
-            {/* Pillar 2: BEAT COMMERCE */}
-            <div className="white-card subtle-interactive-card p-8 flex flex-col justify-between relative group hover:-translate-y-1">
-              <div>
-                <div className="flex items-center justify-between pb-6 mb-6 border-b border-[#F0F0EB]">
-                  <span className="text-[11px] font-mono tracking-wider text-[#5C5C58] bg-[#FAF9F6] px-2 py-0.5 font-medium uppercase group-hover:bg-[#FFF4E5] group-hover:text-[#FF9F1C] transition-colors duration-300">
-                    Sports Lifestyle Commerce
-                  </span>
-                  <span className="text-xs font-mono text-[#8C8C85] group-hover:text-[#FF9F1C] transition-colors">02</span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#141413] mb-2 group-hover:text-[#FF9F1C] transition-colors duration-200">
-                  BEAT COMMERCE
-                </h3>
-                <div className="text-sm font-medium text-[#4A4A46] mb-4">
-                  {isEn ? 'Sports Lifestyle Commerce' : '運動生活電商'}
-                </div>
-                <p className="text-xs sm:text-sm text-[#6C6C66] leading-relaxed">
-                  {isEn
-                    ? 'Extending movement into apparel, curated training gear, and lifestyle goods to enrich everyday fitness experiences.'
-                    : '從運動體驗延伸至裝備、用品與生活，探索運動與消費之間更多可能。'}
-                </p>
+            <div className="white-card subtle-interactive-card p-5 sm:p-6 flex flex-col group">
+              <h3 className="text-xl md:text-2xl font-bold text-[#141413] leading-tight group-hover:text-[#FF9F1C] transition-colors duration-200">
+                {isEn ? 'BEAT Shop' : 'BEAT 商店'}
+              </h3>
+              <div className="mt-1 text-sm font-medium text-[#4A4A46]">
+                {isEn ? 'Sports Lifestyle Commerce' : '運動生活電商'}
               </div>
-
-              <div className="pt-8 mt-8 border-t border-[#F0F0EB]">
+              <p className="mt-4 text-base md:text-sm text-[#6C6C66] leading-relaxed">
+                {isEn
+                  ? 'Extending movement into apparel, curated training gear, and lifestyle goods to enrich everyday fitness experiences.'
+                  : '從運動體驗延伸至裝備、用品與生活，探索運動與消費之間更多可能。'}
+              </p>
+              <div className="mt-auto pt-6">
                 <a
                   href="https://beatpasstw.com/shop/"
                   target="_blank"
                   rel="noopener"
-                  className="flex items-center justify-between w-full text-xs font-semibold uppercase tracking-wider text-[#141413] group-hover:text-[#FF9F1C] transition-colors cursor-pointer"
+                  className="flex items-center justify-between w-full min-h-[44px] text-sm font-semibold text-[#141413] group-hover:text-[#FF9F1C] transition-colors cursor-pointer"
                 >
-                  <span>{isEn ? 'Explore BEAT Commerce' : '探索 BEAT Commerce'}</span>
+                  <span>{isEn ? 'Visit BEAT Shop' : '前往 BEAT 商店'}</span>
                   <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200 text-[#FF9F1C]" />
                 </a>
               </div>
             </div>
 
-            {/* Pillar 3: TECHNOLOGY SOLUTIONS */}
-            <div className="white-card subtle-interactive-card p-8 flex flex-col justify-between relative group hover:-translate-y-1">
-              <div>
-                <div className="flex items-center justify-between pb-6 mb-6 border-b border-[#F0F0EB]">
-                  <span className="text-[11px] font-mono tracking-wider text-[#5C5C58] bg-[#FAF9F6] px-2 py-0.5 font-medium uppercase group-hover:bg-[#FFF4E5] group-hover:text-[#FF9F1C] transition-colors duration-300">
-                    Technology & Systems
-                  </span>
-                  <span className="text-xs font-mono text-[#8C8C85] group-hover:text-[#FF9F1C] transition-colors">03</span>
-                </div>
-                <h3 className="text-2xl font-bold text-[#141413] mb-2 group-hover:text-[#FF9F1C] transition-colors duration-200">
-                  TECHNOLOGY SOLUTIONS
-                </h3>
-                <div className="text-sm font-medium text-[#4A4A46] mb-4">
-                  {isEn ? 'Tech Services & Systems Architecture' : '科技服務與系統架構'}
-                </div>
-                <p className="text-xs sm:text-sm text-[#6C6C66] leading-relaxed">
-                  {isEn
-                    ? 'The member app, venue backend, and websites behind BEAT.'
-                    : 'BEAT 背後的會員 App、場館後台與網站。'}
-                </p>
+            <div className="white-card subtle-interactive-card p-5 sm:p-6 flex flex-col group">
+              <h3 className="text-xl md:text-2xl font-bold text-[#141413] leading-tight group-hover:text-[#FF9F1C] transition-colors duration-200">
+                {isEn ? 'Venue System' : '場館系統'}
+              </h3>
+              <div className="mt-1 text-sm font-medium text-[#4A4A46]">
+                {isEn ? 'Tech Services & Systems Architecture' : '科技服務與系統架構'}
               </div>
-
-              <div className="pt-8 mt-8 border-t border-[#F0F0EB]">
+              <p className="mt-4 text-base md:text-sm text-[#6C6C66] leading-relaxed">
+                {isEn
+                  ? 'The member app, venue backend, and websites behind BEAT.'
+                  : 'BEAT 背後的會員 App、場館後台與網站。'}
+              </p>
+              <div className="mt-auto pt-6">
                 <button
-                  onClick={() => onNavigate('about')}
-                  className="flex items-center justify-between w-full text-xs font-semibold uppercase tracking-wider text-[#141413] group-hover:text-[#FF9F1C] transition-colors cursor-pointer"
+                  onClick={() => onNavigate('venue-system')}
+                  className="flex items-center justify-between w-full min-h-[44px] text-sm font-semibold text-[#141413] group-hover:text-[#FF9F1C] transition-colors cursor-pointer"
                 >
-                  <span>{isEn ? 'Explore Tech Services' : '了解科技服務'}</span>
+                  <span>{isEn ? 'About the Venue System' : '了解場館系統'}</span>
                   <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200 text-[#FF9F1C]" />
                 </button>
               </div>
@@ -343,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
       </section>
 
       {/* HOME — BEAT PASS HIGHLIGHT */}
-      <section className="py-24 border-b border-[#E5E5DF] bg-white">
+      <section className="py-12 md:py-16 border-b border-[#E5E5DF] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 space-y-6">
@@ -355,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
                   FLAGSHIP SPORTS PRODUCT
                 </div>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-[#141413] tracking-tight">
+              <h2 className="text-2xl sm:text-5xl font-extrabold text-[#141413] tracking-tight">
                 Move Freely.
                 <span className="block text-xl sm:text-2xl font-medium text-[#5C5C58] mt-2">
                   {isEn ? 'Movement is no longer bound to a single choice.' : '讓運動，不再只有一種選擇。'}
@@ -372,7 +343,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
                   href="https://beatpasstw.com/app/"
                   target="_blank"
                   rel="noopener"
-                  className="flex items-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-sm"
+                  className="flex items-center gap-2 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-sm"
                 >
                   <span>{isEn ? 'Explore BEAT PASS' : '探索 BEAT PASS 完整體驗'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -380,28 +351,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
               </div>
             </div>
 
-            {/* 6 Benefits Cards Grid */}
+            {/* 3 Benefits Cards */}
             <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {/* Benefit 1 */}
                 <div className="subtle-interactive-card p-5 bg-[#FAF9F6] border border-[#E8E8E2] hover:bg-white group cursor-default">
                   <div className="w-8 h-8 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-3 shadow-2xs group-hover:scale-110 group-hover:border-[#FF9F1C]/40 transition-transform duration-300">
                     <Layers className="w-4 h-4" />
                   </div>
-                  <h4 className="text-base font-bold text-[#141413] mb-1 group-hover:text-[#FF9F1C] transition-colors">{isEn ? 'Cross-Venue' : '跨場域'}</h4>
-                  <p className="text-xs text-[#6C6C66] leading-relaxed">
+                  <h4 className="text-base font-bold text-[#141413] mb-1 group-hover:text-[#FF9F1C] transition-colors">{isEn ? 'Cross-Venue' : '跨場館'}</h4>
+                  <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
                     {isEn ? 'Try different venues without signing up at each one.' : '不用每間都辦會員，就能試不同場館。'}
-                  </p>
-                </div>
-
-                {/* Benefit 2 */}
-                <div className="subtle-interactive-card p-5 bg-[#FAF9F6] border border-[#E8E8E2] hover:bg-white group cursor-default">
-                  <div className="w-8 h-8 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-3 shadow-2xs group-hover:scale-110 group-hover:border-[#FF9F1C]/40 transition-transform duration-300">
-                    <Compass className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-base font-bold text-[#141413] mb-1 group-hover:text-[#FF9F1C] transition-colors">{isEn ? 'Flexible Choices' : '彈性選擇'}</h4>
-                  <p className="text-xs text-[#6C6C66] leading-relaxed">
-                    {isEn ? 'Book on your own schedule.' : '照自己的時間預約。'}
                   </p>
                 </div>
 
@@ -411,8 +371,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
                     <CalendarCheck className="w-4 h-4" />
                   </div>
                   <h4 className="text-base font-bold text-[#141413] mb-1 group-hover:text-[#FF9F1C] transition-colors">{isEn ? 'Class Booking' : '預約課程'}</h4>
-                  <p className="text-xs text-[#6C6C66] leading-relaxed">
-                    {isEn ? 'Online schedules and real-time seats clear at a single glance.' : '線上預約一目了然，隨時掌握名額與課表。'}
+                  <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
+                    {isEn ? 'Book on your own schedule and see open spots and timetables online.' : '照自己的時間線上預約，名額與課表一目了然。'}
                   </p>
                 </div>
 
@@ -422,30 +382,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
                     <QrCode className="w-4 h-4" />
                   </div>
                   <h4 className="text-base font-bold text-[#141413] mb-1 group-hover:text-[#FF9F1C] transition-colors">{isEn ? 'Instant Entry' : '即時入場'}</h4>
-                  <p className="text-xs text-[#6C6C66] leading-relaxed">
+                  <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
                     {isEn ? 'Check in with the QR code on your phone.' : '用手機上的 QR Code 入場。'}
-                  </p>
-                </div>
-
-                {/* Benefit 5 */}
-                <div className="subtle-interactive-card p-5 bg-[#FAF9F6] border border-[#E8E8E2] hover:bg-white group cursor-default">
-                  <div className="w-8 h-8 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-3 shadow-2xs group-hover:scale-110 group-hover:border-[#FF9F1C]/40 transition-transform duration-300">
-                    <MessageSquare className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-base font-bold text-[#141413] mb-1 group-hover:text-[#FF9F1C] transition-colors">{isEn ? 'Instant Updates' : '即時訊息'}</h4>
-                  <p className="text-xs text-[#6C6C66] leading-relaxed">
-                    {isEn ? 'Class start alerts, booking status, and venue notifications right in time.' : '開課提醒與場館公告即時掌握不漏接。'}
-                  </p>
-                </div>
-
-                {/* Benefit 6 */}
-                <div className="subtle-interactive-card p-5 bg-[#FAF9F6] border border-[#E8E8E2] hover:bg-white group cursor-default">
-                  <div className="w-8 h-8 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-3 shadow-2xs group-hover:scale-110 group-hover:border-[#FF9F1C]/40 transition-transform duration-300">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-base font-bold text-[#141413] mb-1 group-hover:text-[#FF9F1C] transition-colors">{isEn ? 'Movement Discovery' : '運動探索'}</h4>
-                  <p className="text-xs text-[#6C6C66] leading-relaxed">
-                    {isEn ? 'Discover distinctive boutique disciplines from bouldering to reformer Pilates.' : '發現平常不一定接觸的特色瑜伽、抱石與拳擊場域。'}
                   </p>
                 </div>
               </div>
@@ -455,7 +393,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
       </section>
 
       {/* HOME — VENUE VALUE */}
-      <section className="py-24 border-b border-[#E5E5DF] bg-[#F7F7F5]">
+      <section className="py-12 md:py-16 border-b border-[#E5E5DF] bg-[#F7F7F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-16">
             <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-2">
@@ -473,45 +411,45 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
 
           {/* 6 Feature Blocks */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="subtle-interactive-card p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
+            <div className="subtle-interactive-card p-5 sm:p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
               <h3 className="text-lg font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 transition-colors">{isEn ? 'New visitors' : '新客人'}</h3>
-              <p className="text-xs text-[#6C6C66] leading-relaxed">
+              <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
                 {isEn ? 'Members browse venues in BEAT PASS, book, and show up. Many of them have never been to your venue before.' : '會員在 BEAT PASS 裡找場館、預約、到場，很多是第一次來你這裡的人。'}
               </p>
             </div>
 
-            <div className="subtle-interactive-card p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
+            <div className="subtle-interactive-card p-5 sm:p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
               <h3 className="text-lg font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 transition-colors">{isEn ? 'Check-in in one scan' : '掃一下就入場'}</h3>
-              <p className="text-xs text-[#6C6C66] leading-relaxed">
+              <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
                 {isEn ? 'Members show a QR code on their phone and the front desk scans it. No paper sign-in sheets.' : '會員出示手機 QR Code，櫃檯掃一下就完成，不用紙本簽到。'}
               </p>
             </div>
 
-            <div className="subtle-interactive-card p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
+            <div className="subtle-interactive-card p-5 sm:p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
               <h3 className="text-lg font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 transition-colors">{isEn ? 'A venue backend' : '場館後台'}</h3>
-              <p className="text-xs text-[#6C6C66] leading-relaxed">
+              <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
                 {isEn ? 'Check-ins and bookings from BEAT PASS members are recorded in BEAT Partner Portal.' : 'BEAT PASS 會員的入場與預約紀錄，都在 BEAT Partner Portal 裡查得到。'}
               </p>
             </div>
 
-            <div className="subtle-interactive-card p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
+            <div className="subtle-interactive-card p-5 sm:p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
               <h3 className="text-lg font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 transition-colors">{isEn ? 'Listed on BEAT' : '出現在 BEAT 上'}</h3>
-              <p className="text-xs text-[#6C6C66] leading-relaxed">
+              <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
                 {isEn ? 'Your venue gets its own listing in BEAT PASS and on our websites.' : '場館會有自己的介紹，出現在 BEAT PASS 和我們的網站上。'}
               </p>
             </div>
 
-            <div className="subtle-interactive-card p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
+            <div className="subtle-interactive-card p-5 sm:p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
               <h3 className="text-lg font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 transition-colors">{isEn ? 'Joint events' : '一起辦活動'}</h3>
-              <p className="text-xs text-[#6C6C66] leading-relaxed">
+              <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
                 {isEn ? 'We run trial classes and fitness challenges from time to time. Partner venues can take part.' : '我們會不定期辦體驗課和運動挑戰，合作場館可以一起參加。'}
               </p>
             </div>
 
-            <div className="subtle-interactive-card p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
+            <div className="subtle-interactive-card p-5 sm:p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
               <h3 className="text-lg font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 transition-colors">{isEn ? 'Cost' : '費用'}</h3>
-              <p className="text-xs text-[#6C6C66] leading-relaxed">
-                {isEn ? 'Under NT$500 a month. The first 100 partner venues pay no monthly fee.' : '每月不到 500 元，前 100 家合作場館免月費。'}
+              <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
+                {isEn ? 'Plan A has no monthly fee; Plan B is under NT$500 a month. The first 50 Plan B venues in each of northern, central and southern Taiwan (150 in total) get an extra 1-year trial.' : 'A 方案免月費；B 方案每月不到 500 元，北、中、南各前 50 間（共 150 間）簽約 B 方案加贈 1 年試用期。'}
               </p>
             </div>
           </div>
@@ -519,7 +457,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
           <div className="mt-12 text-center md:text-left">
             <button
               onClick={() => onNavigate('partners')}
-              className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-sm"
             >
               <span>{isEn ? 'Become a Partner Venue' : '成為合作場館'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -528,41 +466,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
         </div>
       </section>
 
-      {/* HOME — TECHNOLOGY */}
-      <section className="py-24 border-b border-[#E5E5DF] bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-16">
-            <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-2">
-              TECHNOLOGY CAPABILITY
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight">
-              {isEn ? 'What we are building' : '我們正在做的產品'}
-            </h2>
-            <p className="text-sm text-[#6C6C66] mt-4 leading-relaxed">
-              {isEn
-                ? 'Three products, one for each side of BEAT. New services will be announced on our News page when they are ready.'
-                : '三個產品，各自對應會員、場館和商店。其他服務完成了，會在最新消息公告。'}
-            </p>
-          </div>
-
-          {/* Products */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              { title: 'BEAT PASS', desc: isEn ? 'Membership across venues, online booking, and QR check-in.' : '跨場館會員卡、線上預約、手機 QR Code 入場。' },
-              { title: 'BEAT Partner Portal', desc: isEn ? 'The venue backend for member check-in and daily operations.' : '場館端後台，處理會員入場核驗與日常營運。' },
-              { title: isEn ? 'BEAT Shop' : 'BEAT 商店', desc: isEn ? 'Sports gear and everyday essentials. Coming soon.' : '運動用品與生活選物，籌備中。' }
-            ].map((cap, idx) => (
-              <div key={idx} className="subtle-interactive-card p-5 bg-[#FAF9F6] border border-[#E5E5DF] hover:bg-white group cursor-default">
-                <div className="font-bold text-[#141413] text-sm mb-1 group-hover:text-[#FF9F1C] transition-colors">{cap.title}</div>
-                <div className="text-xs text-[#6C6C66] leading-relaxed">{cap.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* HOME — COMMERCE */}
-      <section className="py-24 border-b border-[#E5E5DF] bg-[#F7F7F5]">
+      <section className="py-12 md:py-16 border-b border-[#E5E5DF] bg-[#F7F7F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -594,7 +499,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="p-8 bg-white border border-[#E5E5DF] space-y-4 shadow-sm">
+              <div className="p-5 sm:p-6 bg-white border border-[#E5E5DF] space-y-4 shadow-sm">
                 <div className="text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
                   Lifestyle Scope
                 </div>
@@ -622,52 +527,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
         </div>
       </section>
 
-      {/* HOME — PHILOSOPHY */}
-      <section className="py-24 border-b border-[#E5E5DF] bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-16">
-            <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-2">
-              CORE PHILOSOPHY
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight">
-              Move Freely. Build Boldly.
-            </h2>
-            <div className="text-xl text-[#6C6C66] mt-1">
-              {isEn ? 'Unbound in movement, courageous in creation.' : '自由移動，大膽創造。'}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-            {PHILOSOPHY_PRINCIPLES.map((principle) => (
-              <div
-                key={principle.number}
-                className="subtle-interactive-card p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:bg-white flex flex-col justify-between group cursor-default"
-              >
-                <div>
-                  <div className="text-xs font-mono text-[#FF9F1C] font-semibold mb-3 group-hover:tracking-wider transition-all duration-200">
-                    {principle.number} / {principle.en}
-                  </div>
-                  <h3 className="text-base font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 leading-snug transition-colors">
-                    {isEn ? principle.enTitle : principle.zhTitle}
-                  </h3>
-                </div>
-                <p className="text-xs text-[#6C6C66] mt-4 leading-relaxed">
-                  {isEn ? principle.descEn : principle.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* HOME — FINAL CTA */}
-      <section className="py-24 relative overflow-hidden bg-[#F2F1EC]">
+      <section className="py-12 md:py-16 relative overflow-hidden bg-[#F2F1EC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-widest">
             <span className="w-1.5 h-1.5 bg-[#FF9F1C]" />
             BEAT TECHNOLOGY
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#141413] tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-[#141413] tracking-tight leading-tight">
             Let's Build the Future of Movement.
             <span className="block text-xl sm:text-2xl text-[#5C5C58] font-normal mt-2">
               {isEn ? 'Join us in shaping what’s next.' : '讓我們一起創造下一個可能。'}
@@ -681,13 +548,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onNavigate('contact')}
-              className="px-8 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25"
+              className="px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25"
             >
               {isEn ? 'Contact Us' : '聯絡我們'}
             </button>
             <button
               onClick={() => onNavigate('beat-pass')}
-              className="px-8 py-3.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] transition-colors cursor-pointer shadow-2xs"
+              className="px-8 py-3.5 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] transition-colors cursor-pointer shadow-2xs"
             >
               {isEn ? 'Explore BEAT PASS' : '探索 BEAT PASS'}
             </button>

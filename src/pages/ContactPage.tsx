@@ -221,7 +221,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       onClick={handleReset}
-                      className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
+                      className="px-6 py-2.5 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
                     >
                       {isEn ? 'Send Another Inquiry' : '送出另一則洽詢'}
                     </button>
@@ -229,7 +229,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       href={`mailto:beat.tech.co@beatpasstw.com?subject=${encodeURIComponent(
                         `[BEAT 官網合作洽詢] ${formData.collaborationType} - ${formData.companyName || formData.name}`
                       )}`}
-                      className="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs inline-flex items-center gap-1.5"
+                      className="px-5 py-2.5 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs inline-flex items-center gap-1.5"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>{isEn ? 'Open Mail Draft' : '開啟信件備份'}</span>
@@ -423,7 +423,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25 disabled:opacity-50"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25 disabled:opacity-50"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>{isSubmitting ? (isEn ? 'Sending...' : '傳送中...') : (isEn ? 'Submit Inquiry' : '送出合作洽詢')}</span>
