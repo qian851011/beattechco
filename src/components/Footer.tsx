@@ -25,10 +25,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
         <div className="pb-12 border-b border-[#E2E2DC] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-white border border-[#DCDCD6] p-0.5 shadow-2xs">
-                <BeatLogo variant="icon" className="w-full h-full border-0" />
-              </div>
-              <span className="text-xl font-bold tracking-widest text-[#141413]">BEAT TECHNOLOGY</span>
+              <BeatLogo variant="wordmark" className="h-7 w-auto" />
+              <span className="text-xl font-bold tracking-widest text-[#141413]">TECHNOLOGY</span>
             </div>
             <p className="mt-2 text-sm text-[#6C6C66] max-w-lg">
               {language === 'zh-TW'

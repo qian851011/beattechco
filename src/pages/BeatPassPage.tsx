@@ -85,8 +85,8 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-6">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-[#E5E5DF] p-1.5 shadow-xs shrink-0 flex items-center justify-center">
-                <BeatLogo variant="stacked" className="w-full h-full" />
+              <div className="w-28 h-14 sm:w-36 sm:h-[72px] bg-white border border-[#E5E5DF] p-1.5 shadow-xs shrink-0 flex items-center justify-center">
+                <BeatLogo variant="icon" className="w-full h-full" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-widest">
@@ -408,7 +408,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
             <div className="bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
-                  <div className="w-12 h-12 bg-white border border-[#E5E5DF] p-1 shadow-2xs flex items-center justify-center">
+                  <div className="w-20 h-10 bg-white border border-[#E5E5DF] p-1 shadow-2xs flex items-center justify-center">
                     <BeatLogo variant="icon" className="w-full h-full border-0" />
                   </div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[#FF9F1C] font-semibold bg-[#FFF4E5] px-2 py-0.5">

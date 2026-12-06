@@ -64,17 +64,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 text-left group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9F1C]"
             aria-label="BEAT Technology Home"
           >
-            <div className="w-8 h-8 rounded-none border border-[#E5E5DF] bg-white flex items-center justify-center p-0.5 group-hover:border-[#FF9F1C] transition-colors shadow-xs">
-              <BeatLogo variant="icon" className="w-full h-full border-0" />
-            </div>
             <div>
-              <div className="text-lg font-bold tracking-widest text-[#141413] flex items-center gap-1.5">
-                BEAT
-                <span className="text-[10px] uppercase tracking-normal px-1 py-0.2 text-[#FF9F1C] bg-[#FFF4E5] border border-[#FF9F1C]/30 font-mono font-semibold">
-                  PASS
-                </span>
-              </div>
-              <div className="text-[10px] text-[#7A7A74] tracking-wider uppercase font-medium">
+              <BeatLogo variant="wordmark" className="h-[22px] w-auto" />
+              <div className="mt-1 text-[10px] text-[#7A7A74] tracking-wider uppercase font-medium">
                 {language === 'zh-TW' ? '比忒科技有限公司' : 'Beat Technology'}
               </div>
             </div>

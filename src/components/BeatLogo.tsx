@@ -1,97 +1,38 @@
 import React from 'react';
 
+// BEAT 官方標誌（向量檔 BEAT_Logo.pdf 轉成 SVG，顏色 #F26419）。
+// 網站所有地方的 logo 都用這個元件，要換 logo 只改這一個檔案。
 interface BeatLogoProps {
-  variant?: 'icon' | 'stacked';
+  /** wordmark：只有字標；icon／stacked：放在白色方塊裡（舊版呼叫方式，保留相容） */
+  variant?: 'wordmark' | 'icon' | 'stacked';
   className?: string;
 }
 
-export const BeatLogo: React.FC<BeatLogoProps> = ({
-  variant = 'icon',
-  className = ''
-}) => {
-  // Variant: Icon (square badge)
-  if (variant === 'icon') {
-    return (
-      <div
-        className={`inline-flex items-center justify-center bg-white border border-[#E5E5DF] rounded-none overflow-hidden select-none ${className}`}
-      >
-        <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full p-1"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {/* BEAT in vibrant energetic orange */}
-          <text
-            x="50%"
-            y="46"
-            textAnchor="middle"
-            fill="#F15A24"
-            fontFamily="'Montserrat', 'Inter', 'Arial Black', sans-serif"
-            fontWeight="900"
-            fontStyle="italic"
-            fontSize="32"
-            letterSpacing="-1"
-          >
-            BEAT
-          </text>
-          {/* PASS in deep charcoal black */}
-          <text
-            x="50%"
-            y="76"
-            textAnchor="middle"
-            fill="#262626"
-            fontFamily="'Montserrat', 'Inter', 'Arial Black', sans-serif"
-            fontWeight="900"
-            fontStyle="italic"
-            fontSize="32"
-            letterSpacing="-1"
-          >
-            PASS
-          </text>
-        </svg>
-      </div>
-    );
-  }
+const Wordmark: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="153 604 1228 298"
+    className={className}
+    fill="#F26419"
+    role="img"
+    aria-label="BEAT"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+        <path transform="translate(153.36 901.87)" d="M 270.78125 -152.546875 C 283.488281 -146.898438 293.300781 -139.203125 300.21875 -129.453125 C 307.144531 -119.710938 310.609375 -108.0625 310.609375 -94.5 C 310.609375 -63.132812 297.679688 -39.539062 271.828125 -23.71875 C 245.984375 -7.90625 212.722656 0 172.046875 0 L 0.84375 0 L 60.171875 -296.625 L 217.390625 -296.625 C 252.128906 -296.625 278.539062 -290.476562 296.625 -278.1875 C 314.707031 -265.90625 323.75 -248.460938 323.75 -225.859375 C 323.75 -209.191406 319.085938 -194.570312 309.765625 -182 C 300.441406 -169.425781 287.445312 -159.609375 270.78125 -152.546875 Z M 144.5 -226.703125 L 135.59375 -182.640625 L 186.453125 -182.640625 C 208.484375 -182.640625 219.5 -191.253906 219.5 -208.484375 C 219.5 -214.421875 217.238281 -218.941406 212.71875 -222.046875 C 208.195312 -225.148438 201.703125 -226.703125 193.234375 -226.703125 Z M 177.546875 -69.921875 C 187.722656 -69.921875 195.914062 -72.25 202.125 -76.90625 C 208.34375 -81.570312 211.453125 -88.28125 211.453125 -97.03125 C 211.453125 -103.25 209.117188 -108.050781 204.453125 -111.4375 C 199.796875 -114.832031 193.9375 -116.53125 186.875 -116.53125 L 122.46875 -116.53125 L 113.140625 -69.921875 Z M 177.546875 -69.921875 " />
+        <path transform="translate(468.20 901.87)" d="M 143.234375 -221.203125 L 136.453125 -186.453125 L 261.875 -186.453125 L 247.46875 -114.40625 L 121.609375 -114.40625 L 113.984375 -75.421875 L 262.71875 -75.421875 L 247.46875 0 L 0.84375 0 L 60.171875 -296.625 L 301.28125 -296.625 L 286.03125 -221.203125 Z M 143.234375 -221.203125 " />
+        <path transform="translate(740.67 901.87)" d="M 216.953125 -51.703125 L 103.8125 -51.703125 L 74.15625 0 L -31.359375 0 L 157.640625 -296.625 L 255.9375 -296.625 L 326.28125 0 L 226.703125 0 Z M 202.96875 -123.734375 L 188.5625 -199.59375 L 144.921875 -123.734375 Z M 202.96875 -123.734375 " />
+        <path transform="translate(1069.50 901.87)" d="M 108.90625 -219.078125 L 22.03125 -219.078125 L 37.71875 -296.625 L 311.453125 -296.625 L 295.78125 -219.078125 L 208.90625 -219.078125 L 165.265625 0 L 65.25 0 Z M 108.90625 -219.078125 " />
+  </svg>
+);
 
-  // Variant: Stacked (BEAT over PASS)
+export const BeatLogo: React.FC<BeatLogoProps> = ({ variant = 'wordmark', className = '' }) => {
+  if (variant === 'wordmark') {
+    return <Wordmark className={`block select-none ${className}`} />;
+  }
   return (
-    <div className={`inline-block select-none ${className}`}>
-      <svg
-        viewBox="0 0 240 180"
-        className="w-full h-auto"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* BEAT */}
-        <text
-          x="50%"
-          y="82"
-          textAnchor="middle"
-          fill="#F15A24"
-          fontFamily="'Montserrat', 'Inter', 'Arial Black', sans-serif"
-          fontWeight="900"
-          fontStyle="italic"
-          fontSize="78"
-          letterSpacing="-3"
-        >
-          BEAT
-        </text>
-        {/* PASS */}
-        <text
-          x="50%"
-          y="152"
-          textAnchor="middle"
-          fill="#262626"
-          fontFamily="'Montserrat', 'Inter', 'Arial Black', sans-serif"
-          fontWeight="900"
-          fontStyle="italic"
-          fontSize="78"
-          letterSpacing="-3"
-        >
-          PASS
-        </text>
-      </svg>
+    <div
+      className={`inline-flex items-center justify-center bg-white select-none ${className}`}
+    >
+      <Wordmark className="w-[84%] h-auto" />
     </div>
   );
 };
