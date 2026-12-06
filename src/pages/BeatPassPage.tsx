@@ -13,6 +13,7 @@ import {
 } from '../components/VenueSections';
 import { BEAT_PASS_FAQS, VENUE_CATEGORIES } from '../data/content';
 import { BeatLogo } from '../components/BeatLogo';
+import { BEAT_PASS_APP_URL } from '../components/BeatPassChooser';
 import {
   QrCode,
   Smartphone,
@@ -607,7 +608,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               {/* Action Column */}
               <div className="shrink-0 flex flex-col items-start lg:items-end gap-3">
                 <a
-                  href="https://beatpasstw.com/app/"
+                  href={BEAT_PASS_APP_URL}
                   target="_blank"
                   rel="noopener"
                   className="px-8 py-4 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-md shadow-[#FF9F1C]/25 flex items-center gap-2"

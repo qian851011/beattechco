@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { PageId, Language, CollaborationType, LegalDocType, NewsItem } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { BeatPassChooser } from './components/BeatPassChooser';
 import { LegalModal, type NotionLegalDoc } from './components/LegalModal';
 import { AboutPage } from './pages/AboutPage';
 import { BeatPassPage } from './pages/BeatPassPage';
@@ -43,6 +44,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
   const [currentPage, setCurrentPage] = useState<PageId>(() => initialPage ?? getPageFromPath());
   const [language, setLanguage] = useState<Language>('zh-TW');
   const [legalModalType, setLegalModalType] = useState<LegalDocType | null>(() => initialLegal ?? legalFromPath());
+  const [chooserOpen, setChooserOpen] = useState(false);
   const [contactPresetType, setContactPresetType] = useState<CollaborationType | undefined>(undefined);
 
   // Sync initial URL path
@@ -108,6 +110,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
+        onOpenChooser={() => setChooserOpen(true)}
         language={language}
         onToggleLanguage={handleToggleLanguage}
       />
@@ -146,7 +149,11 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
         onNavigate={handleNavigate}
         language={language}
         onOpenLegal={setLegalModalType}
+        onOpenChooser={() => setChooserOpen(true)}
       />
+
+      {/* 「BEAT PASS」按鈕：先問用戶或場館，再跳到對應網址 */}
+      <BeatPassChooser open={chooserOpen} onClose={() => setChooserOpen(false)} language={language} />
 
       {/* Legal & Compliance Modal */}
       <LegalModal

@@ -6,6 +6,7 @@ import { BeatLogo } from './BeatLogo';
 interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
+  onOpenChooser: () => void;
   language: Language;
   onToggleLanguage: () => void;
 }
@@ -13,6 +14,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigate,
+  onOpenChooser,
   language,
   onToggleLanguage,
 }) => {
@@ -118,12 +120,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             {/* Primary CTA: BEAT PASS */}
-            <a href={hrefFor('beat-pass')} onClick={(e) => go(e, () => handleNavClick('beat-pass'))}
+            <button type="button" onClick={onOpenChooser} aria-haspopup="dialog"
               className="flex items-center gap-1.5 px-4 py-1.5 text-sm tracking-wider uppercase font-semibold text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-all cursor-pointer shadow-sm shadow-[#FF9F1C]/25"
             >
               <span>BEAT PASS</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -164,11 +166,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             ))}
             <div className="pt-4 border-t border-[#E5E5DF] flex flex-col gap-2">
-              <a href={hrefFor('beat-pass')} onClick={(e) => go(e, () => handleNavClick('beat-pass'))}
-                className="inline-block w-full py-2.5 text-center text-sm tracking-wider uppercase font-semibold text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00]"
+              <button type="button" onClick={() => { setMobileMenuOpen(false); onOpenChooser(); }} aria-haspopup="dialog"
+                className="inline-block w-full py-2.5 text-center text-sm tracking-wider uppercase font-semibold text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] cursor-pointer"
               >
                 {language === 'zh-TW' ? '探索 BEAT PASS' : 'Explore BEAT PASS'}
-              </a>
+              </button>
               <a href={hrefFor('contact')} onClick={(e) => go(e, () => handleNavClick('contact'))}
                 className={`inline-block w-full py-2.5 text-center text-xs tracking-wider uppercase font-medium border ${
                   isContactActive

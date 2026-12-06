@@ -7,9 +7,10 @@ interface FooterProps {
   onNavigate: (page: PageId) => void;
   language: Language;
   onOpenLegal: (type: LegalDocType) => void;
+  onOpenChooser: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLegal }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLegal, onOpenChooser }) => {
   // 用真正的連結（搜尋引擎可以跟著爬），點擊時仍用原本的頁面切換
   const hrefFor = (page: PageId) => (page === 'home' ? '/' : `/${page}`);
   const go = (e: React.MouseEvent, fn: () => void) => {
@@ -35,14 +36,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <a
-              href="https://beatpasstw.com/app/"
-              target="_blank"
-              rel="noopener"
+            <button
+              type="button"
+              onClick={onOpenChooser}
+              aria-haspopup="dialog"
               className="px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
             >
               {language === 'zh-TW' ? '體驗 BEAT PASS' : 'Explore BEAT PASS'}
-            </a>
+            </button>
             <a href={hrefFor('contact')} onClick={(e) => go(e, () => onNavigate('contact'))}
               className="inline-block px-4 py-2 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs"
             >
