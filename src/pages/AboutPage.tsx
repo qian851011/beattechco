@@ -37,6 +37,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             <h1 className="text-3xl sm:text-5xl lg:text-[67px] font-extrabold text-[#141413] tracking-tight leading-tight">
               Technology That Moves.
             </h1>
+            <p className="text-lg sm:text-2xl font-bold text-[#141413] leading-snug">
+              {isEn ? 'Redefining Connections Between People and the World.' : '重新定義人與世界之間的連結。'}
+              <span className="block text-sm sm:text-base text-[#6C6C66] font-normal mt-1">
+                {isEn
+                  ? 'Empowering not just human connection, but the seamless flow of life with technology.'
+                  : '用科技，讓人與人、人與生活持續流動。'}
+              </span>
+            </p>
             <p className="text-base sm:text-xl font-medium text-[#2E2E2A]">
               {isEn ? 'From Movement to Ecosystem.' : '從運動出發，走向更大的生態。'}
               <span className="block text-sm sm:text-base text-[#6C6C66] font-normal mt-1 leading-relaxed">
@@ -45,6 +53,37 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                   : '比忒科技是一家以科技、生活與產業創新為核心的科技公司。我們從 BEAT PASS 出發，持續拓展會員服務、運動場館、電子商務與數位科技之間的多元可能性。'}
               </span>
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* COMPANY INTRODUCTION (原首頁) */}
+      <section className="py-14 md:py-20 border-b border-[#E5E5DF] bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-3">
+              {isEn ? 'COMPANY' : '公司簡介'}
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight leading-snug">
+              {isEn ? 'Start with one problem.' : '先把一件事做好。'}
+            </h2>
+            <div className="mt-8 space-y-5 text-[#42423E] text-base leading-relaxed border-l-2 border-[#FF9F1C] pl-6 bg-[#FAF9F6] py-4 pr-4">
+              <p>
+                {isEn
+                  ? 'BEAT Technology Co., Ltd. is a Taipei company. Our main product today is BEAT PASS: one membership for many fitness venues, with no long contracts and no signing up again at every gym.'
+                  : '比忒科技有限公司是一家台北的公司，目前主力產品是 BEAT PASS：一張跨場館的會員卡，不用綁約，也不用每到一間就重新入會。'}
+              </p>
+              <p>
+                {isEn
+                  ? 'We start with the everyday hassles between people and venues: getting in, booking a class, checking membership. Once that works well, we extend into sports gear and other digital services.'
+                  : '我們先處理運動的人和場館之間最常卡住的事：入場、預約、核對會員。這些做順了，再延伸到運動用品和其他數位服務。'}
+              </p>
+              <p className="text-[#6C6C66]">
+                {isEn
+                  ? 'Every new step will be announced on our News page.'
+                  : '每完成一步，都會寫在最新消息裡。'}
+              </p>
+            </div>
           </div>
         </div>
       </section>

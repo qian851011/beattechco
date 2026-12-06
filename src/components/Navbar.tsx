@@ -36,9 +36,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   // Contact lives in the right-side button, not in the center links
   const navLinks: { id: PageId; labelZh: string; labelEn: string }[] = [
-    { id: 'home', labelZh: '首頁', labelEn: 'HOME' },
+    { id: 'home', labelZh: 'BEAT PASS', labelEn: 'BEAT PASS' },
     { id: 'about', labelZh: '關於比忒', labelEn: 'ABOUT' },
-    { id: 'beat-pass', labelZh: 'BEAT PASS', labelEn: 'BEAT PASS' },
     { id: 'partners', labelZh: '合作夥伴', labelEn: 'PARTNERS' },
     { id: 'news', labelZh: '最新消息', labelEn: 'NEWS' },
   ];
@@ -84,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center space-x-2 xl:space-x-5">
             {navLinks.map((link) => {
-              const isActive = currentPage === link.id;
+              const isActive = currentPage === link.id || (link.id === 'home' && currentPage === 'beat-pass');
               return (
                 <a
                   key={link.id} href={hrefFor(link.id)} onClick={(e) => go(e, () => handleNavClick(link.id))}
@@ -163,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={link.id} href={hrefFor(link.id)} onClick={(e) => go(e, () => handleNavClick(link.id))}
                 className={`flex items-center justify-between text-left py-2 text-sm font-medium tracking-wider uppercase ${
-                  currentPage === link.id
+                  currentPage === link.id || (link.id === 'home' && currentPage === 'beat-pass')
                     ? 'text-[#FF9F1C] font-semibold pl-2 border-l-2 border-[#FF9F1C]'
                     : 'text-[#52524C] hover:text-[#141413]'
                 }`}

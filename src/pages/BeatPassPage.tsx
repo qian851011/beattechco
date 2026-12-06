@@ -34,16 +34,18 @@ import {
 interface BeatPassPageProps {
   onNavigate: (page: PageId, defaultCollaborationType?: CollaborationType) => void;
   language: Language;
+  /** 預設打開哪個分頁；首頁用 'venues'，/beat-pass 維持預設的 'members' */
+  defaultAudience?: 'members' | 'venues';
 }
 
-export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language }) => {
+export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language, defaultAudience = 'members' }) => {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('fitness');
   const isEn = language === 'en';
 
   // 「用戶」／「場館」分頁；網址加 #venues 可以直接打開場館分頁
   type Audience = 'members' | 'venues';
-  const [audience, setAudience] = useState<Audience>('members');
+  const [audience, setAudience] = useState<Audience>(defaultAudience);
   useEffect(() => {
     if (window.location.hash === '#venues') setAudience('venues');
   }, []);

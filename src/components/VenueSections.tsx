@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  QrCode, CalendarCheck, LayoutDashboard, BarChart3, ArrowRight, ArrowDown, Laptop, Shuffle, Building2, Plane, ChevronDown,
+  Gauge, Store, UserCog, CalendarDays, Ticket, MessagesSquare, CalendarCheck, BarChart3, ArrowRight, ArrowDown, Laptop, Shuffle, Building2, Plane, ChevronDown,
   IdCard, SlidersHorizontal, Tag, UserPlus, TrendingUp, Search, Compass, Clock, Heart, LayoutGrid, Monitor, Receipt, Percent,
   Lock, RotateCcw, ShieldCheck,
 } from 'lucide-react';
@@ -11,43 +11,69 @@ interface VenueSectionProps {
 }
 
 export const VenueFeatures: React.FC<VenueSectionProps> = ({ isEn }) => {
+  // 場館後台 BEAT Partner Portal 的八項功能（文字依後台畫面）
   const features = [
     {
-      icon: QrCode,
-      title: isEn ? 'QR Code Check-in' : 'QR Code 數位核驗入場',
-      desc: isEn
-        ? 'Members show a dynamic QR code on their phone; the front desk or gate scans it in one second. No paper sign-in sheets or manual logs.'
-        : '會員抵達場館時出示手機動態 QR Code，櫃檯或閘門一秒掃描核銷即可入場，免去紙本簽到與人工登記。',
+      icon: Gauge,
+      title: isEn ? 'Dashboard' : '儀表板',
+      desc: isEn ? 'Live headcount, today’s check-ins, manual +/- count.' : '即時人數、今日入場、手動加減人數',
     },
     {
-      icon: CalendarCheck,
-      title: isEn ? 'Online Class Booking' : '線上課程預約',
-      desc: isEn
-        ? 'Your schedule, coaches and real-time open seats appear on BEAT PASS. Members book group classes, coaching sessions or open training online.'
-        : '場館課表、師資與即時剩餘名額呈現在 BEAT PASS 上，會員可線上預約團體課、教練課或自由訓練時段。',
+      icon: Store,
+      title: isEn ? 'Venue Profile' : '商家資料',
+      desc: isEn ? 'Name, category, address, payout account.' : '名稱、分類、地址、撥款帳戶',
     },
     {
-      icon: LayoutDashboard,
-      title: isEn ? 'Venue Backend: BEAT Partner Portal' : '場館後台 BEAT Partner Portal',
-      desc: isEn
-        ? 'Partner venues use a dedicated backend, BEAT Partner Portal, to handle BEAT PASS member check-ins and day-to-day operations.'
-        : '合作場館使用專屬的場館端後台 BEAT Partner Portal，處理 BEAT PASS 會員的入場核驗與日常營運事務。',
+      icon: UserCog,
+      title: isEn ? 'Staff Management' : '員工管理',
+      desc: isEn ? 'Add staff and coaches, set permissions one by one.' : '新增員工與教練，逐項開權限',
     },
-
+    {
+      icon: CalendarDays,
+      title: isEn ? 'Class Calendar' : '課程行事曆',
+      desc: isEn ? 'Class templates, scheduling, copy schedules.' : '課程範本、排課、複製排程',
+    },
+    {
+      icon: Ticket,
+      title: isEn ? 'Tickets' : '票券',
+      desc: isEn ? 'Class ticket types, point prices, list / delist.' : '課程票種、點數售價、上下架',
+    },
+    {
+      icon: MessagesSquare,
+      title: isEn ? 'Message Center' : '訊息中心',
+      desc: isEn ? 'One-on-one chat with members.' : '和會員一對一聊天',
+    },
+    {
+      icon: TrendingUp,
+      title: isEn ? 'Financial Reports' : '財務報表',
+      desc: isEn ? 'Check-in records, traffic trends, monthly reconciliation.' : '入場紀錄、客流趨勢、月結對帳',
+    },
+    {
+      icon: SlidersHorizontal,
+      title: isEn ? 'Operations Settings' : '營運設定',
+      desc: isEn ? 'Intro, tags, photo album, parking, opening hours.' : '簡介、標籤、相簿、停車、營業時間',
+    },
   ];
   return (
     <>
       {/* FEATURES */}
       <section className="py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-3">
             {isEn ? 'What does BEAT PASS provide for partner venues?' : 'BEAT PASS 為合作場館提供哪些系統功能？'}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <p className="text-sm text-[#6C6C66] leading-relaxed max-w-3xl mb-8">
+            {isEn
+              ? 'Members show a dynamic QR code and the front desk scans them in; once your schedule and open seats are listed, members can book online. Partner venues run it all from the BEAT Partner Portal, with eight functions:'
+              : '會員出示手機動態 QR Code，櫃檯一秒掃描核銷入場；場館課表與剩餘名額上架後，會員可線上預約。合作場館用專屬後台 BEAT Partner Portal 處理這一切，共八項功能：'}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {features.map((f) => (
-              <div key={f.title} className="p-8 bg-white border border-[#E5E5DF] shadow-sm">
-                <f.icon className="w-6 h-6 text-[#FF9F1C] mb-4" />
-                <h3 className="text-lg font-bold text-[#141413] mb-2">{f.title}</h3>
+              <div key={f.title} className="p-5 bg-white border border-[#E5E5DF] shadow-sm">
+                <div className="flex items-center gap-3 mb-2">
+                  <f.icon className="w-6 h-6 text-[#FF9F1C] shrink-0" />
+                  <h3 className="text-lg font-bold text-[#141413]">{f.title}</h3>
+                </div>
                 <p className="text-sm text-[#6C6C66] leading-relaxed">{f.desc}</p>
               </div>
             ))}

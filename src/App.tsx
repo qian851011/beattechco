@@ -3,7 +3,6 @@ import { PageId, Language, CollaborationType, LegalDocType, NewsItem } from './t
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { LegalModal, type NotionLegalDoc } from './components/LegalModal';
-import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { BeatPassPage } from './pages/BeatPassPage';
 import { PartnersPage } from './pages/PartnersPage';
@@ -115,8 +114,9 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
 
       {/* Main Content Router */}
       <main className="flex-1">
+        {/* 首頁直接顯示 BEAT PASS 頁面，預設在「場館」分頁；原本的公司首頁 HomePage.tsx 保留在 pages/ 裡 */}
         {currentPage === 'home' && (
-          <HomePage onNavigate={handleNavigate} language={language} />
+          <BeatPassPage onNavigate={handleNavigate} language={language} defaultAudience="venues" />
         )}
         {currentPage === 'about' && (
           <AboutPage onNavigate={handleNavigate} language={language} />
