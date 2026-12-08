@@ -1,4 +1,5 @@
 import { FAQItem } from '../types';
+export { VENUE_FAQS, VENUE_FAQ_PLAIN } from './venueFaq';
 
 // News articles are managed in Notion and served by /api/news (see functions/api/news.ts).
 

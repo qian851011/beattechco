@@ -256,6 +256,15 @@ function prerenderPages(): Plugin {
             if (existing) existing.mainEntity = [...existing.mainEntity, ...faqLd(memberQa).mainEntity];
             else ldList.push(faqLd(memberQa));
           }
+          // 場館常見問答（data/venueFaq.ts）：/venue-system 取代舊的手寫版，首頁（預設「場館」分頁）一併提供
+          const venueQa: QA[] = Array.isArray(mod.VENUE_FAQ_PLAIN)
+            ? (mod.VENUE_FAQ_PLAIN as { question: string; answer: string }[]).map((f) => [f.question, f.answer] as QA)
+            : [];
+          if (venueQa.length && r.page === 'venue-system') {
+            ldList = ldList.filter((x) => x['@type'] !== 'FAQPage');
+            ldList.push(faqLd(venueQa));
+          }
+          if (venueQa.length && r.page === 'home') ldList.push(faqLd(venueQa));
           if (ldList.length) html = html.replace('</head>', `${ldList.map(ldScript).join('\n')}\n  </head>`);
           if (r.page === 'news' && news) html = html.replace('</body>', `${newsDataScript(news)}\n  </body>`);
           pages.set(r.file, html);

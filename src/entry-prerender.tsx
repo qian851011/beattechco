@@ -22,3 +22,5 @@ export function render(
 
 // build 時產生 BEAT PASS 頁的 FAQ 結構化資料用（與頁面上顯示的問答相同）
 export { BEAT_PASS_FAQS } from './data/content';
+// 場館常見問答（純文字版）：build 時用來產生 /venue-system 與首頁的 FAQ 結構化資料
+export { VENUE_FAQ_PLAIN } from './data/venueFaq';

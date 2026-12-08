@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageId, Language, CollaborationType } from '../types';
-import { VenueFeatures, VenueBenefits, VenuePlans, VenueSteps, VenueInquiry } from '../components/VenueSections';
+import { VenueFeatures, VenueBenefits, VenuePlans, VenueSteps, VenueInquiry, VenueFaqAccordion } from '../components/VenueSections';
 
 interface VenueSystemPageProps {
   onNavigate: (page: PageId, defaultCollaborationType?: CollaborationType) => void;
@@ -69,45 +69,6 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
   const contractTerms = isEn
     ? ['Plan A is month-to-month and can be upgraded to Plan B at any time. Plan B is a one-year contract; venues on the founding offer can terminate at any time during the 1-year trial and get a full refund.', 'Contracts renew automatically on the same terms unless either side says otherwise within 30 days of the end.', 'Plan B is billed monthly to a credit card linked in the portal. If a payment fails, you have 7 days to update your card before portal access is paused.', 'The portal only shows the member data needed for booking and check-in: name, photo, membership validity and booking status. It may not be used for marketing or kept elsewhere.', 'All terms are set out in the signed contract, including settlement and payout dates.']
     : ['A 方案月約，隨時可以升級 B；B 方案為一年約，適用創始場館優惠的場館，1 年試用期間可隨時終止，退還全部費用。', '合約到期前 30 天內雙方都沒表示不續約，就以原條件自動續約。', 'B 方案在後台綁定信用卡，按月自動扣款；扣款失敗有 7 天可以更新信用卡，逾期才會暫停後台權限。', '後台只顯示預約與報到需要的會員資料：姓名、大頭照、方案效期、預約狀態。不能拿來行銷，也不能另外存檔。', '所有條件都寫在正式合約裡，包含結算方式與撥款日。'];
-
-  const faqs = [
-    {
-      q: isEn ? 'What types of venues is BEAT PASS for?' : 'BEAT PASS 適合哪些類型的場館？',
-      a: isEn
-        ? 'Gyms, yoga, bouldering, Pilates, boxing, swimming and performance training venues and studios, as well as dive shops, surf shops and other gear-rental businesses, are all welcome to inquire.'
-        : '健身房、瑜伽、抱石攀岩、皮拉提斯、拳擊、游泳、體能訓練等運動場館與工作室，以及潛水店、衝浪店等提供器材租借的店家，都歡迎洽詢合作。',
-    },
-    {
-      q: isEn ? 'Do we need to replace our existing membership system?' : '場館需要更換原本的會員系統嗎？',
-      a: isEn
-        ? 'BEAT PASS mainly serves members who arrive through BEAT PASS, using QR code check-in and BEAT Partner Portal. How it fits your venue is discussed case by case — contact us through the inquiry form.'
-        : 'BEAT PASS 主要服務透過 BEAT PASS 前來的會員，以 QR Code 核驗與 BEAT Partner Portal 運作。實際導入方式會依場館現況討論，歡迎透過合作洽詢表單聯絡我們。',
-    },
-    {
-      q: isEn ? 'How are partnership terms and fees set?' : '合作方式與費用怎麼計算？',
-      a: isEn
-        ? 'Plan A (Traffic Partnership) has no monthly fee and is month-to-month. Plan B (System & Operations Partnership) is NT$499 a month on an annual contract; the first 50 venues in each of northern, central and southern Taiwan (150 total) get an extra 1-year trial with full refund if they leave during it. On both plans, BEAT keeps 20% of member card revenue and venues share 80%. Points commission is 6% on Plan A and 1–5% on Plan B (excl. tax, plus a 1.5% payment fee). See “Two Partnership Plans” above.'
-        : 'A 方案（流量合作）免月費、月約；B 方案（系統營運合作）每月 499 元、年約，北中南各前 50 間（共 150 間）加贈 1 年試用期、試用期間隨時退費。兩個方案的會員卡收入都是平台留 20%、場館分 80%；點數抽成 A 方案 6%、B 方案 1～5%（未稅，另計金流費 1.5%）。詳細請看上方「兩種合作方案」。',
-    },
-    {
-      q: isEn ? 'When and how do we get paid?' : '什麼時候撥款？怎麼撥？',
-      a: isEn
-        ? 'Settlement is monthly on the 1st, and payment goes to your bank account around the 10th of the following month. You can check daily check-ins, bookings and settlement details in BEAT Partner Portal at any time.'
-        : '每月 1 日結算，次月 10 日左右撥款到場館帳戶。每日進場人次、預約與結算明細，隨時可以在 BEAT Partner Portal 查看。',
-    },
-    {
-      q: isEn ? 'Can we leave the partnership?' : '可以退出嗎？',
-      a: isEn
-        ? 'Plan A is month-to-month, so you can stop or upgrade to Plan B at any time. Plan B is a one-year contract; the first 150 venues get an extra 1-year trial, during which they can terminate at any time with a full refund. Members who booked before termination should still be served.'
-        : 'A 方案是月約，隨時可以停止或升級 B。B 方案為一年約；前 150 間場館加贈 1 年試用期，試用期間可隨時終止，退還全部費用。終止前已經預約的會員，仍需要接待。',
-    },
-    {
-      q: isEn ? 'Which areas currently have partner venues?' : '目前有哪些地區的場館加入？',
-      a: isEn
-        ? 'BEAT PASS keeps expanding its venue network across Taipei and New Taipei. See our News page for the latest updates.'
-        : 'BEAT PASS 持續拓展雙北都會運動場域網絡，最新進度請見最新消息。',
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-[#F7F7F5] text-[#141413] pt-24 pb-20">
@@ -240,22 +201,8 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
       <VenueSteps isEn={isEn} />
 
 
-      {/* FAQ */}
-      <section className="py-20 border-b border-[#E5E5DF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
-            {isEn ? 'Frequently Asked Questions' : '常見問題'}
-          </h2>
-          <div className="divide-y divide-[#E5E5DF] border-y border-[#E5E5DF] bg-white">
-            {faqs.map((f) => (
-              <div key={f.q} className="p-6">
-                <h3 className="text-base font-bold text-[#141413] mb-2">{f.q}</h3>
-                <p className="text-sm text-[#6C6C66] leading-relaxed">{f.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 場館常見問答（Q／A，與 BEAT PASS 頁「場館」分頁共用） */}
+      <VenueFaqAccordion isEn={isEn} />
 
       <VenueInquiry isEn={isEn} onContact={() => onNavigate('contact', '系統服務')} />
     </div>

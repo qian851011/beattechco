@@ -4,6 +4,7 @@ import {
   IdCard, SlidersHorizontal, Tag, UserPlus, TrendingUp, Search, Compass, Clock, Heart, LayoutGrid, Monitor, Receipt, Percent,
   Lock, RotateCcw, ShieldCheck,
 } from 'lucide-react';
+import { VENUE_FAQS, VENUE_FAQ_CATEGORIES, FaqBlock, FaqInline } from '../data/venueFaq';
 
 // 場館相關區塊：/venue-system 與 BEAT PASS 頁「場館」分頁共用，改一次兩邊同步。
 interface VenueSectionProps {
@@ -762,73 +763,127 @@ export const VenueExtraIncome: React.FC<VenueSectionProps> = ({ isEn }) => {
   );
 };
 
-// 場館常見問題（可展開）
+// 場館常見問答（可展開）。只有 Q 與 A；內容在 data/venueFaq.ts
+const FaqInlineText: React.FC<{ c: FaqInline[] }> = ({ c }) => (
+  <>
+    {c.map((x, i) =>
+      typeof x === 'string' ? <React.Fragment key={i}>{x}</React.Fragment> : <strong key={i} className="font-semibold text-[#141413]">{x.b}</strong>
+    )}
+  </>
+);
+
+const FaqAnswer: React.FC<{ blocks: FaqBlock[] }> = ({ blocks }) => (
+  <div className="space-y-3">
+    {blocks.map((b, i) => {
+      if (b.t === 'p') return <p key={i}><FaqInlineText c={b.c} /></p>;
+      if (b.t === 'ul')
+        return (
+          <ul key={i} className="space-y-2 list-disc pl-5 marker:text-[#FF9F1C]">
+            {b.items.map((it, j) => (
+              <li key={j}><FaqInlineText c={it} /></li>
+            ))}
+          </ul>
+        );
+      return (
+        <div key={i} className="overflow-x-auto border border-[#E5E5DF]">
+          <table className="w-full min-w-[480px] text-left text-sm border-collapse">
+            <thead className="bg-[#F5F4EF] text-[#141413]">
+              <tr>
+                {b.head.map((h, j) => (
+                  <th key={j} className="px-3 py-2 font-semibold border-b border-[#E5E5DF] align-top">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r, j) => (
+                <tr key={j} className="border-b border-[#E5E5DF] last:border-b-0">
+                  {r.map((c, k) => (
+                    <td key={k} className={`px-3 py-2 align-top ${k === 0 ? 'font-medium text-[#141413]' : ''}`}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    })}
+  </div>
+);
+
 export const VenueFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => {
-  const [open, setOpen] = React.useState<number | null>(null);
-  const faqs = [
-    {
-      q: isEn ? 'BEAT PASS is so affordable. Is it too good to be true?' : 'BEAT PASS 這麼便宜，會不會騙人？',
-      a: isEn
-        ? 'No. Our founder loves sport too. BEAT PASS was built as a bridge between people who move and good venues. All partnership terms are written into the official contract.'
-        : '不會。創辦人本身也熱愛運動，BEAT PASS 是為了運動者和優質場館而誕生的橋樑。所有合作條件都寫在正式合約裡。',
-    },
-    {
-      q: isEn ? 'How does BEAT PASS make money?' : 'BEAT PASS 靠什麼賺錢？',
-      a: isEn
-        ? 'BEAT PASS also runs an online shop, and our own brand is on the way.'
-        : 'BEAT PASS 有線上商城，後續也會推出自有品牌。',
-    },
-    {
-      q: isEn ? 'Is it a hassle to leave?' : '退出 BEAT PASS 是不是很麻煩？',
-      a: isEn
-        ? 'Not at all. You can stop and leave any time. But Plan A has no monthly fee, so instead of leaving, why not just switch to Plan A?'
-        : '一點也不麻煩，隨時停止、隨時退出。不過 A 方案本來就免月費，與其退出，為何不改成 A 方案就好？',
-    },
-    {
-      q: isEn ? 'What types of venues is BEAT PASS for?' : 'BEAT PASS 適合哪些類型的場館？',
-      a: isEn
-        ? 'Gyms, yoga, bouldering, Pilates, boxing, swimming and performance training venues and studios, as well as dive shops, surf shops and other gear-rental businesses, are all welcome to inquire.'
-        : '健身房、瑜伽、抱石攀岩、皮拉提斯、拳擊、游泳、體能訓練等運動場館與工作室，以及潛水店、衝浪店等提供器材租借的店家，都歡迎洽詢合作。',
-    },
-    {
-      q: isEn ? 'Do we need to replace our existing membership system?' : '場館需要更換原本的會員系統嗎？',
-      a: isEn
-        ? 'Not at all. The two can run side by side, with nothing complicated to set up.'
-        : '完全不用，兩者可以並用，沒有任何複雜操作。',
-    },
-    {
-      q: isEn ? 'When and how do we get paid?' : '合作的話，什麼時候撥款？怎麼撥？',
-      a: isEn
-        ? 'Settlement is monthly on the 1st, and payment goes to your bank account around the 10th of the following month. You can check daily check-ins, bookings and settlement details in BEAT Partner Portal at any time.'
-        : '每月 1 日結算，次月 10 日左右撥款到場館帳戶。每日進場人次、預約與結算明細，隨時可以在 BEAT Partner Portal 查看。',
-    },
-  ];
+  // 左邊選大類，右邊是該大類底下的 Q／A（可展開）
+  const [cat, setCat] = React.useState<string>(VENUE_FAQ_CATEGORIES[0].id);
+  const [open, setOpen] = React.useState<string | null>(VENUE_FAQS.find((f) => f.cat === VENUE_FAQ_CATEGORIES[0].id)?.q ?? null);
+
+  const pickCat = (id: string) => {
+    setCat(id);
+    setOpen(VENUE_FAQS.find((f) => f.cat === id)?.q ?? null);
+  };
+
   return (
     <section className="py-20 border-b border-[#E5E5DF]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
           {isEn ? 'Frequently Asked Questions' : '常見問題'}
         </h2>
-        <div className="space-y-4">
-          {faqs.map((f, idx) => {
-            const isOpen = open === idx;
-            return (
-              <div key={f.q} className="border border-[#E5E5DF] bg-[#FAF9F6] overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-10 items-start">
+          {/* 左：大類（手機版是可橫向滑動的一排按鈕） */}
+          <nav
+            aria-label={isEn ? 'FAQ categories' : '問題分類'}
+            className="lg:col-span-1 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 lg:sticky lg:top-24"
+          >
+            {VENUE_FAQ_CATEGORIES.map((c) => {
+              const active = c.id === cat;
+              const count = VENUE_FAQS.filter((f) => f.cat === c.id).length;
+              return (
                 <button
-                  onClick={() => setOpen(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-white transition-colors"
+                  key={c.id}
+                  type="button"
+                  onClick={() => pickCat(c.id)}
+                  aria-current={active ? 'true' : undefined}
+                  className={`shrink-0 lg:shrink flex items-center justify-between gap-3 px-4 py-3 text-left text-sm sm:text-base border transition-colors cursor-pointer whitespace-nowrap lg:whitespace-normal ${
+                    active
+                      ? 'bg-white border-[#FF9F1C] text-[#141413] font-bold lg:border-l-4'
+                      : 'bg-[#FAF9F6] border-[#E5E5DF] text-[#52524C] hover:bg-white hover:border-[#FF9F1C]'
+                  }`}
                 >
-                  <span className="text-sm sm:text-base font-semibold text-[#141413]">{f.q}</span>
-                  <ChevronDown className={`w-5 h-5 text-[#8C8C85] transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 text-[#FF9F1C]' : ''}`} />
+                  <span>{c.label}</span>
+                  <span className={`text-xs font-mono ${active ? 'text-[#FF9F1C]' : 'text-[#8C8C85]'}`}>{count}</span>
                 </button>
-                {/* 答案一直放在 HTML 裡（收合時隱藏），搜尋引擎也讀得到 */}
-                <div hidden={!isOpen} className="px-5 pb-5 text-xs sm:text-sm text-[#5C5C58] leading-relaxed border-t border-[#E5E5DF] pt-3 bg-white">
-                  {f.a}
-                </div>
+              );
+            })}
+          </nav>
+
+          {/* 右：目前大類的 Q／A。每個大類的內容都留在 HTML 裡（沒選到的隱藏），搜尋引擎也讀得到 */}
+          <div className="min-w-0 lg:col-span-3">
+            {VENUE_FAQ_CATEGORIES.map((c) => (
+              <div key={c.id} hidden={c.id !== cat} className="space-y-3">
+                {VENUE_FAQS.filter((f) => f.cat === c.id).map((f) => {
+                  const isOpen = open === f.q;
+                  return (
+                    <div key={f.q} className="border border-[#E5E5DF] bg-[#FAF9F6] overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setOpen(isOpen ? null : f.q)}
+                        aria-expanded={isOpen}
+                        className="w-full p-4 sm:p-5 text-left flex items-center gap-3 cursor-pointer hover:bg-white transition-colors"
+                      >
+                        <span className="shrink-0 w-7 h-7 flex items-center justify-center bg-[#FF9F1C] text-[#141413] text-sm font-bold">Q</span>
+                        <span className="flex-1 text-base font-semibold text-[#141413]">{f.q}</span>
+                        <ChevronDown className={`w-5 h-5 text-[#8C8C85] transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 text-[#FF9F1C]' : ''}`} />
+                      </button>
+                      <div hidden={!isOpen} className="px-4 sm:px-5 pb-5 pt-4 border-t border-[#E5E5DF] bg-white flex gap-3">
+                        <span className="shrink-0 w-7 h-7 flex items-center justify-center border border-[#E5E5DF] text-[#52524C] text-sm font-bold">A</span>
+                        <div className="flex-1 min-w-0 text-sm sm:text-[15px] text-[#3A3A36] leading-relaxed">
+                          <FaqAnswer blocks={f.a} />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
