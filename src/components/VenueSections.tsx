@@ -4,7 +4,11 @@ import {
   IdCard, SlidersHorizontal, Tag, UserPlus, TrendingUp, Search, Compass, Clock, Heart, LayoutGrid, Monitor, Receipt, Percent,
   Lock, RotateCcw, ShieldCheck,
 } from 'lucide-react';
-import { VENUE_FAQS, VENUE_FAQ_CATEGORIES, FaqBlock, FaqInline } from '../data/venueFaq';
+import {
+  VENUE_FAQS, VENUE_FAQS_EN, VENUE_FAQ_CATEGORIES, VENUE_FAQ_CATEGORIES_EN,
+  FaqBlock, FaqInline, FaqItem, FaqCategory,
+} from '../data/venueFaq';
+import { MEMBER_FAQS, MEMBER_FAQS_EN, MEMBER_FAQ_CATEGORIES, MEMBER_FAQ_CATEGORIES_EN } from '../data/memberFaq';
 
 // 場館相關區塊：/venue-system 與 BEAT PASS 頁「場館」分頁共用，改一次兩邊同步。
 interface VenueSectionProps {
@@ -146,7 +150,7 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
       tag: isEn ? 'Plan B' : 'B 方案',
       name: isEn ? 'System & Operations' : '系統營運合作',
       price: 'NT$499',
-      unit: isEn ? '/ month (annual)' : '/ 月（年約）',
+      unit: isEn ? '/ month (monthly or annual billing)' : '/ 月（月繳或年繳）',
       note: isEn ? 'Less than NT$17 a day' : '一天不到 17 元',
       fit: isEn ? 'Best for: venues that want full reports, member messaging and a dedicated account manager' : '適合：想要完整報表、會員私訊和專屬業務的場館',
     },
@@ -161,7 +165,7 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
         : '抽成皆未稅；點數另計金流費 1.5%。實際條件以正式合約為準。',
       rows: [
         [isEn ? 'System fee' : '系統月費', isEn ? 'Free' : '免費', isEn ? 'NT$499 / month' : 'NT$499 / 月'],
-        [isEn ? 'Contract & upgrade' : '合約與升級', isEn ? 'Monthly, upgrade to B any time' : '月約，可隨時升級 B', isEn ? 'Annual' : '年約'],
+        [isEn ? 'Contract & upgrade' : '合約與升級', isEn ? 'Monthly, upgrade to B any time' : '月約，可隨時升級 B', isEn ? 'Monthly or annual billing; terminate any time' : '月繳或年繳，可隨時終止'],
         [isEn ? 'Featured venue listing' : '熱門場館曝光', isEn ? '60 days' : '60 天', isEn ? '300 days' : '300 天'],
         [isEn ? 'New venue spotlight' : '新館報到曝光', isEn ? 'First 7 days' : '上線 7 天', isEn ? 'First month' : '上線首月'],
         [isEn ? 'Booking protection' : '預約取消收益保障', isEn ? 'No' : '無', isEn ? 'Yes' : '有'],
@@ -247,8 +251,8 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
             </div>
             <p className="text-sm text-[#4A4A46] leading-relaxed">
               {isEn
-                ? 'The first 50 venues in each of northern, central and southern Taiwan (150 in total) that sign up for Plan B get an extra 1-year trial period. During the trial you can terminate at any time and get a full refund.'
-                : '北、中、南各前 50 間，共 150 間簽約 B 方案的場館，加贈 1 年試用期。試用期間可以隨時終止，退還全部費用。'}
+                ? 'The first 50 venues in each of northern, central and southern Taiwan (150 in total) that choose annual billing on Plan B get a founding-venue honeymoon period (first annual contract year only, up to 1 year). The contract cannot be terminated at any time during the honeymoon period; you can only request termination from 15 days before it ends, and a refund is made under the contract terms. We email you 15 days before the honeymoon period ends. If you do not request termination, billing starts under the contract terms.'
+                : '北、中、南各前 50 間，共 150 間簽約 B 方案並選擇年繳的場館，享有創始場館蜜月期（限首個年繳年度，最長 1 年）。蜜月期間不能隨時終止，要等到蜜月期到期前 15 天才可以提出終止，依規定退費；到期前 15 天我們會以電子郵件通知。沒有提出終止，蜜月期結束後就依規定開始收款。'}
             </p>
           </div>
         </div>
@@ -763,7 +767,7 @@ export const VenueExtraIncome: React.FC<VenueSectionProps> = ({ isEn }) => {
   );
 };
 
-// 場館常見問答（可展開）。只有 Q 與 A；內容在 data/venueFaq.ts
+// 常見問答（可展開）。只有 Q 與 A；場館版內容在 data/venueFaq.ts，會員版在 data/memberFaq.ts，各有中英文兩份
 const FaqInlineText: React.FC<{ c: FaqInline[] }> = ({ c }) => (
   <>
     {c.map((x, i) =>
@@ -783,6 +787,14 @@ const FaqAnswer: React.FC<{ blocks: FaqBlock[] }> = ({ blocks }) => (
               <li key={j}><FaqInlineText c={it} /></li>
             ))}
           </ul>
+        );
+      if (b.t === 'ol')
+        return (
+          <ol key={i} className="space-y-2 list-decimal pl-5 marker:text-[#FF9F1C] marker:font-semibold">
+            {b.items.map((it, j) => (
+              <li key={j}><FaqInlineText c={it} /></li>
+            ))}
+          </ol>
         );
       return (
         <div key={i} className="overflow-x-auto border border-[#E5E5DF]">
@@ -810,14 +822,14 @@ const FaqAnswer: React.FC<{ blocks: FaqBlock[] }> = ({ blocks }) => (
   </div>
 );
 
-export const VenueFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => {
-  // 左邊選大類，右邊是該大類底下的 Q／A（可展開）
-  const [cat, setCat] = React.useState<string>(VENUE_FAQ_CATEGORIES[0].id);
-  const [open, setOpen] = React.useState<string | null>(VENUE_FAQS.find((f) => f.cat === VENUE_FAQ_CATEGORIES[0].id)?.q ?? null);
+// 左邊選大類，右邊是該大類底下的 Q／A（可展開）。場館版與會員版共用
+const FaqAccordion: React.FC<{ isEn: boolean; cats: FaqCategory[]; items: FaqItem[] }> = ({ isEn, cats, items }) => {
+  const [cat, setCat] = React.useState<string>(cats[0].id);
+  const [open, setOpen] = React.useState<number | null>(items.find((f) => f.cat === cats[0].id)?.n ?? null);
 
   const pickCat = (id: string) => {
     setCat(id);
-    setOpen(VENUE_FAQS.find((f) => f.cat === id)?.q ?? null);
+    setOpen(items.find((f) => f.cat === id)?.n ?? null);
   };
 
   return (
@@ -832,9 +844,9 @@ export const VenueFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => {
             aria-label={isEn ? 'FAQ categories' : '問題分類'}
             className="lg:col-span-1 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 lg:sticky lg:top-24"
           >
-            {VENUE_FAQ_CATEGORIES.map((c) => {
+            {cats.map((c) => {
               const active = c.id === cat;
-              const count = VENUE_FAQS.filter((f) => f.cat === c.id).length;
+              const count = items.filter((f) => f.cat === c.id).length;
               return (
                 <button
                   key={c.id}
@@ -856,24 +868,24 @@ export const VenueFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => {
 
           {/* 右：目前大類的 Q／A。每個大類的內容都留在 HTML 裡（沒選到的隱藏），搜尋引擎也讀得到 */}
           <div className="min-w-0 lg:col-span-3">
-            {VENUE_FAQ_CATEGORIES.map((c) => (
+            {cats.map((c) => (
               <div key={c.id} hidden={c.id !== cat} className="space-y-3">
-                {VENUE_FAQS.filter((f) => f.cat === c.id).map((f) => {
-                  const isOpen = open === f.q;
+                {items.filter((f) => f.cat === c.id).map((f) => {
+                  const isOpen = open === f.n;
                   return (
-                    <div key={f.q} className="border border-[#E5E5DF] bg-[#FAF9F6] overflow-hidden">
+                    <div key={f.n} className="border border-[#E5E5DF] bg-[#FAF9F6] overflow-hidden">
                       <button
                         type="button"
-                        onClick={() => setOpen(isOpen ? null : f.q)}
+                        onClick={() => setOpen(isOpen ? null : f.n)}
                         aria-expanded={isOpen}
                         className="w-full p-4 sm:p-5 text-left flex items-center gap-3 cursor-pointer hover:bg-white transition-colors"
                       >
-                        <span className="shrink-0 w-7 h-7 flex items-center justify-center bg-[#FF9F1C] text-[#141413] text-sm font-bold">Q</span>
+                        <span className="shrink-0 min-w-7 h-7 px-1.5 flex items-center justify-center bg-[#FF9F1C] text-[#141413] text-sm font-bold">Q{f.n}</span>
                         <span className="flex-1 text-base font-semibold text-[#141413]">{f.q}</span>
                         <ChevronDown className={`w-5 h-5 text-[#8C8C85] transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 text-[#FF9F1C]' : ''}`} />
                       </button>
                       <div hidden={!isOpen} className="px-4 sm:px-5 pb-5 pt-4 border-t border-[#E5E5DF] bg-white flex gap-3">
-                        <span className="shrink-0 w-7 h-7 flex items-center justify-center border border-[#E5E5DF] text-[#52524C] text-sm font-bold">A</span>
+                        <span className="shrink-0 min-w-7 h-7 px-1.5 flex items-center justify-center border border-[#E5E5DF] text-[#52524C] text-sm font-bold">A</span>
                         <div className="flex-1 min-w-0 text-sm sm:text-[15px] text-[#3A3A36] leading-relaxed">
                           <FaqAnswer blocks={f.a} />
                         </div>
@@ -889,3 +901,22 @@ export const VenueFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => {
     </section>
   );
 };
+
+// 語言切換時用 key 重新掛載，避免選到的大類 id 對不到
+export const VenueFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => (
+  <FaqAccordion
+    key={isEn ? 'en' : 'zh'}
+    isEn={isEn}
+    cats={isEn ? VENUE_FAQ_CATEGORIES_EN : VENUE_FAQ_CATEGORIES}
+    items={isEn ? VENUE_FAQS_EN : VENUE_FAQS}
+  />
+);
+
+export const MemberFaqAccordion: React.FC<VenueSectionProps> = ({ isEn }) => (
+  <FaqAccordion
+    key={isEn ? 'en' : 'zh'}
+    isEn={isEn}
+    cats={isEn ? MEMBER_FAQ_CATEGORIES_EN : MEMBER_FAQ_CATEGORIES}
+    items={isEn ? MEMBER_FAQS_EN : MEMBER_FAQS}
+  />
+);

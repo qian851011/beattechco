@@ -9,9 +9,10 @@ import {
   VenueExtraIncome,
   VenueSteps,
   VenueFaqAccordion,
+  MemberFaqAccordion,
   VenueInquiry,
 } from '../components/VenueSections';
-import { BEAT_PASS_FAQS, VENUE_CATEGORIES } from '../data/content';
+import { VENUE_CATEGORIES } from '../data/content';
 import { BeatLogo } from '../components/BeatLogo';
 import { BEAT_PASS_APP_URL } from '../components/BeatPassChooser';
 import {
@@ -19,7 +20,6 @@ import {
   Smartphone,
   Sparkles,
   CheckCircle2,
-  ChevronDown,
   Coins,
   Flame,
   Dumbbell,
@@ -40,7 +40,6 @@ interface BeatPassPageProps {
 }
 
 export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language, defaultAudience = 'members' }) => {
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('fitness');
   const isEn = language === 'en';
 
@@ -58,10 +57,6 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
       /* 不影響切換 */
     }
     if (scroll) document.getElementById('audience-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const toggleFaq = (idx: number) => {
-    setActiveFaq(activeFaq === idx ? null : idx);
   };
 
   const getCategoryIcon = (iconName: string) => {
@@ -625,55 +620,8 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
         </div>
       </section>
 
-      {/* 10. FAQ SECTION */}
-      <section className="py-20 border-b border-[#E5E5DF] bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-2">
-              FREQUENTLY ASKED QUESTIONS
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413]">
-              {isEn ? 'Frequently Asked Questions' : '常見問題與解答'}
-            </h2>
-            <p className="text-xs text-[#6C6C66] mt-2">
-              {isEn
-                ? 'Everything you need to know about BEAT PASS, pass points, and digital booking.'
-                : '關於 BEAT PASS、會員卡、預約課程與會員權益的完整說明'}
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {BEAT_PASS_FAQS.map((faq, idx) => {
-              const isOpen = activeFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="border border-[#E5E5DF] bg-[#FAF9F6] overflow-hidden transition-colors"
-                >
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-white transition-colors"
-                  >
-                    <span className="text-sm sm:text-base font-semibold text-[#141413]">
-                      {isEn ? faq.questionEn : faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#8C8C85] transition-transform duration-300 shrink-0 ${
-                        isOpen ? 'rotate-180 text-[#FF9F1C]' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-[#5C5C58] leading-relaxed border-t border-[#E5E5DF] pt-3 bg-white">
-                      {isEn ? faq.answerEn : faq.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 10. FAQ SECTION：左邊大類、右邊 Q／A，內容在 data/memberFaq.ts */}
+      <MemberFaqAccordion isEn={isEn} />
 
       {/* 11. CTA */}
       <section className="py-20 text-center bg-[#F2F1EC]">

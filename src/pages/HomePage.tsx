@@ -449,7 +449,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, language }) => {
             <div className="subtle-interactive-card p-5 sm:p-6 bg-white border border-[#E5E5DF] shadow-xs group cursor-default">
               <h3 className="text-lg font-bold text-[#141413] group-hover:text-[#FF9F1C] mb-2 transition-colors">{isEn ? 'Cost' : '費用'}</h3>
               <p className="text-base md:text-sm text-[#6C6C66] leading-relaxed">
-                {isEn ? 'Plan A has no monthly fee; Plan B is under NT$500 a month. The first 50 Plan B venues in each of northern, central and southern Taiwan (150 in total) get an extra 1-year trial.' : 'A 方案免月費；B 方案每月不到 500 元，北、中、南各前 50 間（共 150 間）簽約 B 方案加贈 1 年試用期。'}
+                {isEn ? 'Plan A has no monthly fee; Plan B is under NT$500 a month. The first 50 venues in each of northern, central and southern Taiwan (150 in total) that choose annual billing on Plan B get a founding-venue honeymoon period (up to 1 year).' : 'A 方案免月費；B 方案每月不到 500 元，北、中、南各前 50 間（共 150 間）簽約 B 方案並選擇年繳，享有創始場館蜜月期（最長 1 年）。'}
               </p>
             </div>
           </div>
