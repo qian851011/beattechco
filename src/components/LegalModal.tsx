@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, ShieldCheck, FileText, Cookie, Award } from 'lucide-react';
 import { Language, LegalDocType } from '../types';
+import { VENUE_LEGAL_DOCS } from '../data/venueLegal';
 
 interface LegalModalProps {
   type: LegalDocType | null;
@@ -19,7 +20,6 @@ export interface NotionLegalDoc {
 
 export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language, initialDocs }) => {
   const [notionDocs, setNotionDocs] = useState<Record<string, NotionLegalDoc>>(initialDocs ?? {});
-
   useEffect(() => {
     const fetchLegal = async () => {
       try {
@@ -141,9 +141,19 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language,
     }
   };
 
-  const currentDefault = contentMap[type];
+  // 場館端文件（商家後台使用政策、合作夥伴個人資料告知事項）：內容在 data/venueLegal.ts（中英文各一份）
+  const venueDoc = type === 'venue-policy' || type === 'venue-privacy' ? VENUE_LEGAL_DOCS[type] : null;
+  const currentDefault = venueDoc
+    ? {
+        titleZh: venueDoc.titleZh,
+        titleEn: venueDoc.titleEn,
+        icon: type === 'venue-policy' ? FileText : ShieldCheck,
+        updated: venueDoc.updated,
+        sections: [] as { titleZh: string; titleEn: string; textZh: string; textEn: string }[],
+      }
+    : contentMap[type as 'privacy' | 'terms' | 'cookies' | 'rights'];
   const Icon = currentDefault.icon;
-  const notionDoc = notionDocs[type];
+  const notionDoc = venueDoc ? undefined : notionDocs[type];
 
   const modalTitle = notionDoc
     ? (language === 'zh-TW' ? notionDoc.titleZh : (notionDoc.titleEn || notionDoc.titleZh))
@@ -151,7 +161,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language,
 
   const modalUpdated = notionDoc ? notionDoc.updated : currentDefault.updated;
 
-  const notionParagraphs = notionDoc
+  const notionParagraphs = venueDoc
+    ? (language === 'zh-TW' ? venueDoc.paragraphsZh : venueDoc.paragraphsEn)
+    : notionDoc
     ? (language === 'zh-TW' ? notionDoc.paragraphsZh : (notionDoc.paragraphsEn.length > 0 ? notionDoc.paragraphsEn : notionDoc.paragraphsZh))
     : null;
 
@@ -185,10 +197,22 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language,
       );
     }
     if (/^\d+\.\s/.test(text)) {
+      // 直接顯示原本的編號，避免不同章節的項目接著往下編號
+      const m = text.match(/^(\d+\.)\s*(.*)$/s)!;
       return (
-        <li key={idx} className="text-xs sm:text-sm text-[#4A4A46] pl-2 leading-relaxed list-decimal ml-4">
-          {text.replace(/^\d+\.\s*/, '')}
-        </li>
+        <div key={idx} className="flex gap-2 pl-2 text-xs sm:text-sm text-[#4A4A46] leading-relaxed">
+          <span className="shrink-0 w-5 font-semibold">{m[1]}</span>
+          <span>{m[2]}</span>
+        </div>
+      );
+    }
+    if (/^[（(]\d+[）)]/.test(text)) {
+      const m = text.match(/^([（(]\d+[）)])\s*(.*)$/s)!;
+      return (
+        <div key={idx} className="flex gap-2 pl-8 text-xs sm:text-sm text-[#4A4A46] leading-relaxed">
+          <span className="shrink-0 w-8">{m[1]}</span>
+          <span>{m[2]}</span>
+        </div>
       );
     }
     if (text.startsWith('> ')) {
@@ -225,8 +249,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language,
               <h3 className="text-base sm:text-lg font-bold text-[#141413]">
                 {modalTitle}
               </h3>
-              <div className="text-[11px] text-[#7A7A74]">
-                {language === 'zh-TW' ? `更新日期：${modalUpdated}` : `Last Updated: ${modalUpdated}`}
+              <div className="text-xs text-[#7A7A74]">
+                {venueDoc
+                  ? (language === 'zh-TW' ? `生效日期：${modalUpdated}` : `Effective: ${modalUpdated}`)
+                  : language === 'zh-TW' ? `更新日期：${modalUpdated}` : `Last Updated: ${modalUpdated}`}
               </div>
             </div>
           </div>

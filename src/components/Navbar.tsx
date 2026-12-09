@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div>
               <BeatLogo variant="wordmark" className="h-[22px] w-auto" />
-              <div className="mt-1 text-[10px] text-[#7A7A74] tracking-wider uppercase font-medium">
+              <div className="mt-1 text-xs text-[#7A7A74] tracking-wider uppercase font-medium">
                 {language === 'zh-TW' ? '比忒科技有限公司' : 'Beat Technology'}
               </div>
             </div>
@@ -162,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 <span>{language === 'zh-TW' ? link.labelZh : link.labelEn}</span>
-                <span className="text-[11px] text-[#8C8C85] font-mono">{link.labelEn}</span>
+                <span className="text-xs text-[#8C8C85] font-mono">{link.labelEn}</span>
               </a>
             ))}
             <div className="pt-4 border-t border-[#E5E5DF] flex flex-col gap-2">

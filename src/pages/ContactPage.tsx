@@ -48,7 +48,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     { id: '品牌合作', labelZh: '品牌合作', labelEn: 'Brand Partnership' },
     { id: '企業合作', labelZh: '企業合作', labelEn: 'Corporate Wellness' },
     { id: '電商合作', labelZh: '電商合作', labelEn: 'Commerce Channel' },
-    { id: '技術合作', labelZh: '技術合作', labelEn: 'Tech Integration' },
+    { id: '技術合作', labelZh: '技術合作', labelEn: 'Software & Tech Projects' },
     { id: '系統服務', labelZh: '系統服務', labelEn: 'SaaS & Systems' },
     { id: '其他', labelZh: '其他', labelEn: 'Other Inquiries' }
   ];
@@ -152,7 +152,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <section className="border-b border-[#E5E5DF] pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-widest">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
               <span>GET IN TOUCH</span>
               <span className="text-[#C4C4BC]">/</span>
               <span>{isEn ? 'Connect with BEAT' : '合作洽詢'}</span>
@@ -315,7 +315,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         }`}
                       />
                       {fieldErrors.name && (
-                        <p className="mt-1.5 text-[11px] text-red-600 flex items-center gap-1 font-medium">
+                        <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0 text-red-500" />
                           <span>{fieldErrors.name}</span>
                         </p>
@@ -356,7 +356,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         }`}
                       />
                       {fieldErrors.email && (
-                        <p className="mt-1.5 text-[11px] text-red-600 flex items-center gap-1 font-medium">
+                        <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0 text-red-500" />
                           <span>{fieldErrors.email}</span>
                         </p>
@@ -398,7 +398,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       }`}
                     />
                     {fieldErrors.requirements && (
-                      <p className="mt-1.5 text-[11px] text-red-600 flex items-center gap-1 font-medium">
+                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0 text-red-500" />
                         <span>{fieldErrors.requirements}</span>
                       </p>
@@ -428,7 +428,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       <Send className="w-3.5 h-3.5" />
                       <span>{isSubmitting ? (isEn ? 'Sending...' : '傳送中...') : (isEn ? 'Submit Inquiry' : '送出合作洽詢')}</span>
                     </button>
-                    <span className="text-[11px] text-[#7A7A74]">
+                    <span className="text-xs text-[#7A7A74]">
                       {isEn ? '* Marked fields are strictly required' : '* 標記為必填項目未填妥將無法送出'}
                     </span>
                   </div>
@@ -446,7 +446,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <h3 className="text-xl font-bold text-[#141413]">
                     {isEn ? 'Beat Technology Co., Ltd.' : '比忒科技有限公司'}
                   </h3>
-                  <p className="text-xs text-[#6C6C66] tracking-wide">
+                  <p className="text-xs text-[#6C6C66] tracking-wider">
                     {isEn ? 'Technology That Moves.' : 'Beat Technology Co., Ltd.'}
                   </p>
                 </div>
@@ -458,7 +458,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       <div className="text-[#7A7A74] text-xs font-medium">{isEn ? 'Partnerships & BD' : '商務合作 (Partnerships)'}</div>
                       <a
                         href="mailto:beat.tech.co@beatpasstw.com"
-                        className="font-mono text-[#141413] text-sm font-medium hover:text-[#FF9F1C] transition-colors break-all"
+                        className="inline-block py-1.5 font-mono text-[#141413] text-sm font-medium hover:text-[#FF9F1C] transition-colors break-all"
                       >
                         beat.tech.co@beatpasstw.com
                       </a>
@@ -486,7 +486,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <div className="space-y-1">
                       <div className="text-[#7A7A74] text-xs font-medium">{isEn ? 'Operating Model' : '團隊型態'}</div>
                       <div className="text-[#141413] text-xs sm:text-sm font-medium">{isEn ? 'Remote-First Team' : '全遠端協作團隊 (Remote-First)'}</div>
-                      <div className="text-[11px] text-[#7A7A74] leading-relaxed">
+                      <div className="text-xs text-[#7A7A74] leading-relaxed">
                         {isEn ? '100% digital operations, no physical office.' : '全數位化高效協作，無實體辦公門市'}
                       </div>
                     </div>

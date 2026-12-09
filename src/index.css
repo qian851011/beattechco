@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* 全站只用同一組字體：原本 font-mono 會變成系統等寬字體（中文也會換成另一套字），這裡讓它跟內文一樣 */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', 'Noto Sans TC Variable', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* 中文內文行高要比英文鬆：小字 1.5、一般字 1.6、較大內文 1.7（有指定 leading- 的地方仍以指定為準） */
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.7;
+  /* 大標題的字距收太緊，中文會擠在一起，統一放鬆 */
+  --tracking-tight: -0.01em;
+  --font-mono: 'Inter Variable', 'Inter', 'Noto Sans TC Variable', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 @layer base {
   body {
     font-family: 'Inter Variable', 'Inter', 'Noto Sans TC Variable', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -8,13 +20,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-}
-
-/* Light / Warm Cream & White utilities */
-.white-card {
-  background: #FFFFFF;
-  border: 1px solid #E5E5DF;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 /* Subtle, tasteful micro-animations (slide-in, fade, gentle float) */
@@ -119,20 +124,27 @@
   animation: softPulseGlow 3s ease-in-out infinite;
 }
 
-@keyframes orangeBreatheGlow {
-  0%, 100% {
-    color: #FF9F1C;
-    text-shadow: 0 0 2px rgba(255, 159, 28, 0.4), 0 0 6px rgba(255, 159, 28, 0.2);
-    opacity: 0.92;
-  }
-  50% {
-    color: #FF8500;
-    text-shadow: 0 0 8px rgba(255, 159, 28, 0.9), 0 0 16px rgba(255, 159, 28, 0.6), 0 0 24px rgba(255, 159, 28, 0.35);
-    opacity: 1;
-  }
+/* 版面閱讀舒適度 */
+@layer base {
+  /* 標題：平均分配每行字數，避免單獨一個字掉到下一行 */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  /* 內文：避免最後一行只剩一兩個字 */
+  p, li, td, th { text-wrap: pretty; }
+  /* 一行不要太長（約 44 個中文字），寬螢幕讀起來才不累 */
+  main p, main li { max-width: 44em; }
+  main p.text-center { margin-inline: auto; }
+  /* 小標籤（英文大寫＋中文名稱）空間不夠時整段換行，不要把中文拆成兩行 */
+  .font-mono > span { white-space: nowrap; }
 }
 
-.animate-orange-glow {
-  animation: orangeBreatheGlow 2.4s ease-in-out infinite;
+/* 手機上頁尾連結加大可點範圍 */
+@media (max-width: 767px) {
+  footer ul > li > a { display: inline-flex; align-items: center; padding-block: 0.55rem; }
+  footer ul > li { margin-block: 0 !important; }
+  footer button.w-full { padding-block: 0.5rem; }
 }
 
+/* 小標籤在手機上可能換行，不要留下孤單的分隔點 */
+@media (max-width: 480px) {
+  .font-mono > span.text-\[\#C4C4BC\] { display: none; }
+}

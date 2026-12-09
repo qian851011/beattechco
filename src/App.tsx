@@ -25,8 +25,13 @@ function pageFromPathname(pathname: string): PageId {
   return ROUTABLE_PATHS.includes(path) ? (path as PageId) : 'home';
 }
 
-// /privacy、/terms 是獨立網址（搜尋引擎可收錄），打開時顯示原本的法律文件視窗
-const LEGAL_PATHS: Partial<Record<string, LegalDocType>> = { privacy: 'privacy', terms: 'terms' };
+// /privacy、/terms（用戶）與 /venue-policy、/venue-privacy（場館）是獨立網址（搜尋引擎可收錄），打開時顯示原本的法律文件視窗
+const LEGAL_PATHS: Partial<Record<string, LegalDocType>> = {
+  privacy: 'privacy',
+  terms: 'terms',
+  'venue-policy': 'venue-policy',
+  'venue-privacy': 'venue-privacy',
+};
 function legalFromPath(): LegalDocType | null {
   if (typeof window === 'undefined') return null;
   return LEGAL_PATHS[window.location.pathname.replace(/^\//, '').replace(/\/$/, '')] ?? null;

@@ -1,4 +1,4 @@
-// 消費者（會員）常見問答（來源：常見問題FAQ_消費者.docx）。文字照原檔；原檔缺 Q13，保留原題號。
+// 消費者（會員）常見問答（來源：常見問題FAQ_消費者.docx）。文字照原檔；原檔缺第 13 題，題號 n 只當內部識別用，網頁上不顯示。
 // 頁面（FaqAccordion）與搜尋引擎用的 FAQ 結構化資料都讀這一份；英文版（_EN）與中文版逐題對應、順序相同。
 import type { FaqCategory, FaqInline, FaqItem } from './venueFaq';
 
@@ -264,7 +264,7 @@ export const MEMBER_FAQS: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "扣除點數算到整數、小數點以下不扣；用堂課券預約的，返還部分改以點數返還（依該堂課券結算點數換算，最多 70 點）。扣除比例會在預約頁面先顯示。返還的點數或堂課券維持原有效期；已到期的依 Q17、Q18 處理。"
+          "扣除點數算到整數、小數點以下不扣；用堂課券預約的，返還部分改以點數返還（依該堂課券結算點數換算，最多 70 點）。扣除比例會在預約頁面先顯示。返還的點數或堂課券維持原有效期；已到期的依 「點數或堂課券過期了，會不會就沒了？」、「怎麼恢復使用待展延的點數或堂課券？」 處理。"
         ]
       }
     ]
@@ -479,7 +479,7 @@ export const MEMBER_FAQS: FaqItem[] = [
           ],
           [
             "已到期、尚未展延",
-            "不退費，但可隨時依 Q18 展延後使用"
+            "不退費，但可隨時依「怎麼恢復使用待展延的點數或堂課券？」展延後使用"
           ]
         ]
       },
@@ -581,7 +581,7 @@ export const MEMBER_FAQS: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "不行。會員卡、點數及堂課券限本人使用，不得出借、轉讓或提供他人使用，也不能把動態 QR Code 或核銷畫面給別人代用。如果不想用了，可以依 Q23、Q24 申請退費，或依 Q20、Q21 暫停。"
+          "不行。會員卡、點數及堂課券限本人使用，不得出借、轉讓或提供他人使用，也不能把動態 QR Code 或核銷畫面給別人代用。如果不想用了，可以依 「會員卡可以退費嗎？怎麼算？」、「上課服務和堂課券可以退費嗎？」 申請退費，或依 「臨時有事可以暫停嗎？要附證明嗎？」、「出國、受傷、懷孕需要暫停更久怎麼辦？」 暫停。"
         ]
       }
     ]
@@ -711,7 +711,7 @@ export const MEMBER_FAQS: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "可透過 App「刪除帳號」功能或聯繫客服申請。若仍有效期內的方案，本平台會先提示您並依 Q23、Q24 辦理退費，退費完成前可能暫緩刪除，以確保您的退費權利。待展延的點數及堂課券、啾啾幣，帳號刪除後會失效，刪除前本平台會提示您。"
+          "可透過 App「刪除帳號」功能或聯繫客服申請。若仍有效期內的方案，本平台會先提示您並依 「會員卡可以退費嗎？怎麼算？」、「上課服務和堂課券可以退費嗎？」 辦理退費，退費完成前可能暫緩刪除，以確保您的退費權利。待展延的點數及堂課券、啾啾幣，帳號刪除後會失效，刪除前本平台會提示您。"
         ]
       }
     ]
@@ -1016,7 +1016,7 @@ export const MEMBER_FAQS_EN: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "Deducted points are rounded to a whole number, with nothing deducted below the decimal point. For bookings made with class vouchers, the returned part is returned as points instead (converted from that voucher’s settlement points, up to 70 points). The deduction rate is shown in advance on the booking page. Returned points or vouchers keep their original validity period; those already expired are handled under Q17 and Q18."
+          "Deducted points are rounded to a whole number, with nothing deducted below the decimal point. For bookings made with class vouchers, the returned part is returned as points instead (converted from that voucher’s settlement points, up to 70 points). The deduction rate is shown in advance on the booking page. Returned points or vouchers keep their original validity period; those already expired are handled under “If my points or class vouchers expire, are they gone?” and “How do I resume using points or class vouchers pending extension?”."
         ]
       }
     ]
@@ -1231,7 +1231,7 @@ export const MEMBER_FAQS_EN: FaqItem[] = [
           ],
           [
             "Expired, not yet extended",
-            "No refund, but you can extend and use them at any time under Q18"
+            "No refund, but you can extend and use them at any time under “How do I resume using points or class vouchers pending extension?”"
           ]
         ]
       },
@@ -1333,7 +1333,7 @@ export const MEMBER_FAQS_EN: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "No. Membership cards, points and class vouchers are for the holder only. They may not be lent, transferred or given to anyone else, and you may not let anyone else use your dynamic QR code or check-in screen. If you no longer want to use them, you can request a refund under Q23 and Q24, or pause under Q20 and Q21."
+          "No. Membership cards, points and class vouchers are for the holder only. They may not be lent, transferred or given to anyone else, and you may not let anyone else use your dynamic QR code or check-in screen. If you no longer want to use them, you can request a refund under “Can I get a refund on the membership card? How is it calculated?” and “Can I get a refund on Class Service and class vouchers?”, or pause under “Can I pause if something comes up? Do I need proof?” and “What if I need a longer pause for travel abroad, injury or pregnancy?”."
         ]
       }
     ]
@@ -1463,7 +1463,7 @@ export const MEMBER_FAQS_EN: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "You can apply through the app’s “Delete account” function or by contacting customer support. If you still have a valid plan, the Platform will notify you first and process your refund under Q23 and Q24, and deletion may be postponed until the refund is completed to protect your refund rights. Points and class vouchers pending extension, and Chiu Chiu Coin, become invalid after the account is deleted, and the Platform will remind you before deletion."
+          "You can apply through the app’s “Delete account” function or by contacting customer support. If you still have a valid plan, the Platform will notify you first and process your refund under “Can I get a refund on the membership card? How is it calculated?” and “Can I get a refund on Class Service and class vouchers?”, and deletion may be postponed until the refund is completed to protect your refund rights. Points and class vouchers pending extension, and Chiu Chiu Coin, become invalid after the account is deleted, and the Platform will remind you before deletion."
         ]
       }
     ]

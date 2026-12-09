@@ -198,6 +198,9 @@ async function fetchLegal(): Promise<Record<string, LegalDoc>> {
 const LEGAL_PAGES = [
   { type: 'privacy', file: 'privacy.html', title: '隱私權保護政策', fallback: '比忒科技隱私權政策：說明我們蒐集哪些個人資料、使用目的、保護方式，以及您可以行使的權利。' },
   { type: 'terms', file: 'terms.html', title: '平台服務條款', fallback: '比忒科技平台服務條款：使用官網、BEAT PASS 與其他數位服務時，雙方的權利與義務。' },
+  // 場館（合作夥伴）端：內容在 src/data/venueLegal.ts
+  { type: 'venue-policy', file: 'venue-policy.html', title: '商家後台使用政策', fallback: 'BEAT PASS 商家後台使用政策（場館合作契約附件四）：合作場館使用商家後台的帳號管理、會員資料使用、禁止行為與資料事故處理規範。' },
+  { type: 'venue-privacy', file: 'venue-privacy.html', title: '合作夥伴個人資料告知事項', fallback: '比忒科技對合作場館負責人、授權代表、聯絡人員、商家後台使用人員及收款人的個人資料告知事項：蒐集目的、資料類別、利用期間、利用對象與您的權利。' },
 ] as const;
 
 const articleUrl = (a: NewsArticle) => `${SITE}/news/${encodeURIComponent(a.id)}`;
@@ -280,7 +283,7 @@ function prerenderPages(): Plugin {
         await fs.writeFile(path.join(outDir, '404.html'), notFound);
         console.log(`[beat-prerender] 已預先輸出 ${pages.size} 個頁面與 404.html`);
 
-        // 法律文件獨立網址（/privacy、/terms）：內容與原本的法律視窗相同，並加進 sitemap
+        // 法律文件獨立網址（用戶：/privacy、/terms；場館：/venue-policy、/venue-privacy）：內容與原本的法律視窗相同，並加進 sitemap
         try {
           const legalDocs = await fetchLegal();
           const sitemapPath = path.join(outDir, 'sitemap.xml');
@@ -302,7 +305,7 @@ function prerenderPages(): Plugin {
             }
           }
           await fs.writeFile(sitemapPath, sitemap);
-          console.log('[beat-prerender] 已輸出 /privacy、/terms');
+          console.log('[beat-prerender] 已輸出 /privacy、/terms、/venue-policy、/venue-privacy');
         } catch (err) {
           console.warn('[beat-prerender] 略過法律文件頁（其他頁面不受影響）：', err);
         }

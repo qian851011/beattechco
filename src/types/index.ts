@@ -25,7 +25,8 @@ export interface FAQItem {
   answerEn: string;
 }
 
-export type LegalDocType = 'privacy' | 'terms' | 'cookies' | 'rights';
+// privacy／terms／cookies／rights 是給用戶（會員）的；venue-policy／venue-privacy 是給場館（合作夥伴）的
+export type LegalDocType = 'privacy' | 'terms' | 'cookies' | 'rights' | 'venue-policy' | 'venue-privacy';
 
 export type CollaborationType = 
   | 'BEAT PASS 場館合作'

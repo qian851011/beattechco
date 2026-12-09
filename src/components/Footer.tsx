@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageId, Language, LegalDocType } from '../types';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { BeatLogo } from './BeatLogo';
 
 interface FooterProps {
@@ -11,8 +11,19 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLegal, onOpenChooser }) => {
+  // 「法律與聲明」的「用戶」「場館」兩組預設折疊，點標題展開（連結仍留在網頁原始碼裡）
+  const [legalOpen, setLegalOpen] = React.useState<{ members: boolean; venues: boolean }>({ members: false, venues: false });
+  const toggleLegal = (k: 'members' | 'venues') => setLegalOpen((p) => ({ ...p, [k]: !p[k] }));
   // 用真正的連結（搜尋引擎可以跟著爬），點擊時仍用原本的頁面切換
   const hrefFor = (page: PageId) => (page === 'home' ? '/' : `/${page}`);
+  // 合作網絡四個連結：切到合作夥伴頁後，捲到對應區塊
+  const goPartners = (id: string) => {
+    onNavigate('partners');
+    window.setTimeout(() => {
+      window.history.replaceState(null, '', `/partners#${id}`);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+  };
   const go = (e: React.MouseEvent, fn: () => void) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 新分頁開啟時交給瀏覽器
     e.preventDefault();
@@ -27,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
           <div>
             <div className="flex items-center gap-3">
               <BeatLogo variant="wordmark" className="h-7 w-auto" />
-              <span className="text-xl font-bold tracking-widest text-[#141413]">TECHNOLOGY</span>
+              <span className="text-xl font-bold tracking-wider text-[#141413]">TECHNOLOGY</span>
             </div>
             <p className="mt-2 text-sm text-[#6C6C66] max-w-lg">
               {language === 'zh-TW'
@@ -35,17 +46,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
                 : 'Technology That Moves. From Movement to Ecosystem.'}
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 md:shrink-0">
             <button
               type="button"
               onClick={onOpenChooser}
               aria-haspopup="dialog"
-              className="px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
+              className="whitespace-nowrap px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
             >
               {language === 'zh-TW' ? '體驗 BEAT PASS' : 'Explore BEAT PASS'}
             </button>
             <a href={hrefFor('contact')} onClick={(e) => go(e, () => onNavigate('contact'))}
-              className="inline-block px-4 py-2 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs"
+              className="inline-block whitespace-nowrap px-4 py-2 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs"
             >
               {language === 'zh-TW' ? '商務合作洽詢' : 'Contact Us'}
             </a>
@@ -71,27 +82,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
               </li>
               <li>
                 <a
-                  href="https://beatpasstw.com/shop/"
+                  href="https://beatpasstw.com"
                   target="_blank"
                   rel="noopener"
                   className="hover:text-[#FF9F1C] transition-colors flex items-center gap-1 group text-left cursor-pointer"
                 >
                   <span>BEAT Commerce</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#FF9F1C]" />
-                </a>
-              </li>
-              <li>
-                <a href={hrefFor('about')} onClick={(e) => go(e, () => onNavigate('about'))}
-                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
-                >
-                  <span>BEAT Technology Solutions</span>
-                </a>
-              </li>
-              <li>
-                <a href={hrefFor('beat-pass')} onClick={(e) => go(e, () => onNavigate('beat-pass'))}
-                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
-                >
-                  <span>Chiu Chiu Coin (啾啾幣)</span>
                 </a>
               </li>
             </ul>
@@ -105,40 +102,31 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
             </h4>
             <ul className="space-y-2.5">
               <li>
-                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                <a href={`${hrefFor('partners')}#venue`} onClick={(e) => go(e, () => goPartners('venue'))}
                   className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
-                  {language === 'zh-TW' ? '運動場館合作 (Venue)' : 'Venue Partnership'}
+                  {language === 'zh-TW' ? '運動場館合作' : 'Venue Partnership'}
                 </a>
               </li>
               <li>
-                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                <a href={`${hrefFor('partners')}#brand`} onClick={(e) => go(e, () => goPartners('brand'))}
                   className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
-                  {language === 'zh-TW' ? '品牌跨界合作 (Brand)' : 'Brand Partnership'}
+                  {language === 'zh-TW' ? '品牌合作' : 'Brand Partnership'}
                 </a>
               </li>
               <li>
-                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                <a href={`${hrefFor('partners')}#wellness`} onClick={(e) => go(e, () => goPartners('wellness'))}
                   className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
-                  {language === 'zh-TW' ? '企業健康方案 (Enterprise)' : 'Enterprise Solutions'}
+                  {language === 'zh-TW' ? '企業健康方案' : 'Corporate Wellness Solutions'}
                 </a>
               </li>
               <li>
-                <a href={hrefFor('partners')} onClick={(e) => go(e, () => onNavigate('partners'))}
+                <a href={`${hrefFor('partners')}#tech`} onClick={(e) => go(e, () => goPartners('tech'))}
                   className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
                 >
-                  {language === 'zh-TW' ? '技術與系統串聯 (Tech)' : 'Tech Integration'}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/venue-system"
-                  onClick={(e) => { e.preventDefault(); onNavigate('venue-system'); }}
-                  className="hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
-                >
-                  {language === 'zh-TW' ? '場館管理系統 (System)' : 'Venue Management System'}
+                  {language === 'zh-TW' ? '企業技術合作' : 'Enterprise Technology Partnership'}
                 </a>
               </li>
             </ul>
@@ -181,7 +169,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
               <span className="w-1.5 h-1.5 bg-[#FF9F1C]" />
               {language === 'zh-TW' ? '法律與聲明' : 'Legal & Trust'}
             </h4>
-            <ul className="space-y-2.5">
+            {/* 法律與聲明分成「用戶」與「場館」兩組 */}
+            <button
+              type="button"
+              onClick={() => toggleLegal('members')}
+              aria-expanded={legalOpen.members}
+              className="w-full flex items-center justify-between gap-2 text-left text-sm font-semibold text-[#3A3A36] hover:text-[#FF9F1C] transition-colors cursor-pointer pb-2 border-b border-[#E5E5DF]"
+            >
+              <span>{language === 'zh-TW' ? '用戶' : 'For Members'}</span>
+              <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-300 ${legalOpen.members ? 'rotate-180 text-[#FF9F1C]' : ''}`} />
+            </button>
+            <ul hidden={!legalOpen.members} className="space-y-2.5 pt-3">
               <li>
                 <a href="/privacy" onClick={(e) => go(e, () => onOpenLegal('privacy'))}
                   className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
@@ -213,23 +211,48 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
                 </button>
               </li>
             </ul>
+
+            <button
+              type="button"
+              onClick={() => toggleLegal('venues')}
+              aria-expanded={legalOpen.venues}
+              className="mt-4 w-full flex items-center justify-between gap-2 text-left text-sm font-semibold text-[#3A3A36] hover:text-[#FF9F1C] transition-colors cursor-pointer pb-2 border-b border-[#E5E5DF]"
+            >
+              <span>{language === 'zh-TW' ? '場館' : 'For Venues'}</span>
+              <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-300 ${legalOpen.venues ? 'rotate-180 text-[#FF9F1C]' : ''}`} />
+            </button>
+            <ul hidden={!legalOpen.venues} className="space-y-2.5 pt-3">
+              <li>
+                <a href="/venue-policy" onClick={(e) => go(e, () => onOpenLegal('venue-policy'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                >
+                  {language === 'zh-TW' ? '商家後台使用政策' : 'Merchant Portal Usage Policy'}
+                </a>
+              </li>
+              <li>
+                <a href="/venue-privacy" onClick={(e) => go(e, () => onOpenLegal('venue-privacy'))}
+                  className="inline-block hover:text-[#FF9F1C] transition-colors text-left cursor-pointer"
+                >
+                  {language === 'zh-TW' ? '合作夥伴個人資料告知事項' : 'Partner Personal Data Notice'}
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
         {/* Bottom Credits & Entity Info */}
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] text-[#7A7A74]">
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#7A7A74]">
           <div>
             <p className="font-medium text-[#3A3A36]">
-              比忒科技有限公司 · Beat Technology Co., Ltd. · UBN:62046656
+              <span className="whitespace-nowrap">比忒科技有限公司</span> · <span className="whitespace-nowrap">Beat Technology Co., Ltd.</span> · <span className="whitespace-nowrap">UBN:62046656</span>
             </p>
             <p className="mt-1">
               BEAT THE ODDS.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-4 gap-y-1">
             <span>© {new Date().getFullYear()} BEAT Technology Co., Ltd. All rights reserved.</span>
-            <span>·</span>
-            <span>Taipei, Taiwan </span>
+            <span>Taipei, Taiwan</span>
           </div>
         </div>
       </div>

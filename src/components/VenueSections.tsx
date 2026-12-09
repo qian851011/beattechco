@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Gauge, Store, UserCog, CalendarDays, Ticket, MessagesSquare, CalendarCheck, BarChart3, ArrowRight, ArrowDown, Laptop, Shuffle, Building2, Plane, ChevronDown,
+  Gauge, Store, UserCog, CalendarDays, Ticket, MessagesSquare, CalendarCheck, ArrowRight, ArrowDown, Laptop, Shuffle, Building2, Plane, ChevronDown,
   IdCard, SlidersHorizontal, Tag, UserPlus, TrendingUp, Search, Compass, Clock, Heart, LayoutGrid, Monitor, Receipt, Percent,
   Lock, RotateCcw, ShieldCheck,
 } from 'lucide-react';
@@ -62,12 +62,12 @@ export const VenueFeatures: React.FC<VenueSectionProps> = ({ isEn }) => {
   return (
     <>
       {/* FEATURES */}
-      <section className="py-20 border-b border-[#E5E5DF]">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-3">
             {isEn ? 'What does BEAT PASS provide for partner venues?' : 'BEAT PASS 為合作場館提供哪些系統功能？'}
           </h2>
-          <p className="text-sm text-[#6C6C66] leading-relaxed max-w-3xl mb-8">
+          <p className="text-sm text-[#6C6C66] leading-relaxed max-w-[42em] mb-8">
             {isEn
               ? 'Members show a dynamic QR code and the front desk scans them in; once your schedule and open seats are listed, members can book online. Partner venues run it all from the BEAT Partner Portal, with eight functions:'
               : '會員出示手機動態 QR Code，櫃檯一秒掃描核銷入場；場館課表與剩餘名額上架後，會員可線上預約。合作場館用專屬後台 BEAT Partner Portal 處理這一切，共八項功能：'}
@@ -116,7 +116,7 @@ export const VenueBenefits: React.FC<VenueSectionProps> = ({ isEn }) => {
   return (
     <>
       {/* BENEFITS */}
-      <section className="py-20 border-b border-[#E5E5DF]">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
             {isEn ? 'Why venues join BEAT PASS' : '加入 BEAT PASS 對場館有什麼好處？'}
@@ -191,12 +191,12 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
   return (
     <>
       {/* PLANS */}
-      <section id="plans" className="py-20 border-b border-[#E5E5DF]">
+      <section id="plans" className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-2">
             {isEn ? 'Two Partnership Plans' : '兩種合作方案'}
           </h2>
-          <p className="text-sm text-[#6C6C66] mb-8 max-w-2xl leading-relaxed">
+          <p className="text-sm text-[#6C6C66] mb-8 max-w-[42em] leading-relaxed">
             {isEn
               ? 'With either plan, BEAT PASS members can use the same card at your venue. The difference is how much exposure and service you want. Not sure? Ask yourself one question: do you need full reports and a dedicated account manager? If yes, choose B. If not yet, start with A and upgrade any time.'
               : '不管選哪個方案，BEAT PASS 會員都能用同一張卡來你這裡運動，差別在你要多少曝光與服務。不知道怎麼選？問自己一個問題：需要完整報表和專屬業務嗎？需要就選 B；還不需要就先選 A，之後隨時可以升級。'}
@@ -222,20 +222,20 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
             <div key={t.title} className="mt-10">
               <h3 className="text-base sm:text-lg font-bold text-[#141413] mb-3">{t.title}</h3>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[560px] text-sm border-collapse border border-[#E5E5DF]">
+                <table className="w-full text-xs sm:text-sm border-collapse border border-[#E5E5DF]">
                   <thead>
                     <tr>
-                      <th className="w-[34%] px-4 py-3 text-left font-bold text-[#141413] bg-[#FAF9F6] border border-[#E5E5DF]">{isEn ? 'Item' : '合作項目'}</th>
-                      <th className="w-[33%] px-4 py-3 text-center font-bold text-[#141413] bg-[#FFF6EA] border border-[#E5E5DF]">{isEn ? 'A · Traffic' : 'A｜流量合作'}</th>
-                      <th className="w-[33%] px-4 py-3 text-center font-bold text-[#141413] bg-[#FF9F1C] border border-[#E5E5DF]">{isEn ? 'B · System & Operations' : 'B｜系統營運合作'}</th>
+                      <th className="w-[34%] px-2 sm:px-4 py-3 text-left font-bold text-[#141413] bg-[#FAF9F6] border border-[#E5E5DF]">{isEn ? 'Item' : '合作項目'}</th>
+                      <th className="w-[33%] px-2 sm:px-4 py-3 text-center font-bold text-[#141413] bg-[#FFF6EA] border border-[#E5E5DF]">{isEn ? 'A · Traffic' : 'A｜流量合作'}</th>
+                      <th className="w-[33%] px-2 sm:px-4 py-3 text-center font-bold text-[#141413] bg-[#FF9F1C] border border-[#E5E5DF]">{isEn ? 'B · System & Operations' : 'B｜系統營運合作'}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {t.rows.map(([k, a, b], i) => (
                       <tr key={k} className={i % 2 === 1 ? 'bg-[#FAF9F6]' : 'bg-white'}>
-                        <td className="px-4 py-2.5 text-[#141413] border border-[#E5E5DF]">{k}</td>
-                        <td className="px-4 py-2.5 text-center text-[#141413] border border-[#E5E5DF]">{a}</td>
-                        <td className="px-4 py-2.5 text-center text-[#141413] border border-[#E5E5DF]">{b}</td>
+                        <td className="px-2 sm:px-4 py-2.5 text-[#141413] border border-[#E5E5DF]">{k}</td>
+                        <td className="px-2 sm:px-4 py-2.5 text-center text-[#141413] border border-[#E5E5DF]">{a}</td>
+                        <td className="px-2 sm:px-4 py-2.5 text-center text-[#141413] border border-[#E5E5DF]">{b}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -268,7 +268,7 @@ export const VenueSteps: React.FC<VenueSectionProps> = ({ isEn }) => {
   return (
     <>
       {/* STEPS */}
-      <section className="py-20 border-b border-[#E5E5DF]">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
             {isEn ? 'Get started in 3 steps' : '簽約只要 3 步'}
@@ -423,12 +423,12 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
   const Callout = ({ text, tag }: { text: string; tag: string }) => (
     <div className="mt-8 p-6 bg-[#FFF6EA] border-l-4 border-[#FF9F1C]">
       <p className="text-base sm:text-lg font-bold text-[#141413] leading-relaxed">{text}</p>
-      <p className="mt-2 text-sm font-mono font-semibold tracking-wide text-[#FF9F1C]">{tag}</p>
+      <p className="mt-2 text-sm font-mono font-semibold tracking-wider text-[#FF9F1C]">{tag}</p>
     </div>
   );
 
   return (
-    <section className="py-20 border-b border-[#E5E5DF]">
+    <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
       <style>{`
         @keyframes vc-pulse { 0%,100% { transform: scale(1); opacity: .35; } 50% { transform: scale(1.12); opacity: .15; } }
         @keyframes vc-knob { 0%,40% { transform: translateX(0); } 50%,90% { transform: translateX(16px); } 100% { transform: translateX(0); } }
@@ -533,14 +533,14 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
                       <span className="text-sm font-bold text-[#141413]">{who}</span>
                     </div>
                     <div className="px-4 text-xs text-[#7A7A74]">
-                      <span className="block text-[10px] font-mono uppercase tracking-wider text-[#A8A8A2] mb-0.5">{isEn ? 'Today' : '原本的狀態'}</span>
+                      <span className="block text-xs font-mono uppercase tracking-wider text-[#A8A8A2] mb-0.5">{isEn ? 'Today' : '原本的狀態'}</span>
                       {before}
                     </div>
                     <div className="px-4 py-2 text-[#FF9F1C]">
                       <ArrowDown className="w-4 h-4" />
                     </div>
-                    <div className={`mt-auto px-4 py-3 text-sm font-semibold leading-snug ${existing ? 'bg-[#EDEDE8] text-[#141413]' : 'bg-[#FF9F1C] text-[#141413]'}`}>
-                      <span className={`block text-[10px] font-mono uppercase tracking-wider mb-0.5 ${existing ? 'text-[#7A7A74]' : 'text-white/80'}`}>{isEn ? 'Value BEAT PASS creates' : 'BEAT PASS 能創造的價值'}</span>
+                    <div className={`mt-auto px-4 py-3 text-sm font-semibold leading-normal ${existing ? 'bg-[#EDEDE8] text-[#141413]' : 'bg-[#FF9F1C] text-[#141413]'}`}>
+                      <span className={`block text-xs font-mono uppercase tracking-wider mb-0.5 ${existing ? 'text-[#7A7A74]' : 'text-white/80'}`}>{isEn ? 'Value BEAT PASS creates' : 'BEAT PASS 能創造的價值'}</span>
                       {after}
                     </div>
                   </div>
@@ -598,7 +598,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
                 <div className="bg-white">
                   <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E5DF]">
                     <span className="text-xs font-bold text-[#141413]">BEAT Partner Portal</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 bg-[#FF9F1C] text-[#141413]">{isEn ? 'Set by you' : '場館自己設定'}</span>
+                    <span className="text-xs font-bold px-2 py-0.5 bg-[#FF9F1C] text-[#141413]">{isEn ? 'Set by you' : '場館自己設定'}</span>
                   </div>
                   <div className="p-4 space-y-4 text-xs">
                     <div>
@@ -607,7 +607,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
                         {(isEn ? ['Weekday AM', 'Weekday PM', 'Weekend'] : ['平日早上', '平日下午', '週末']).map((t, k) => (
                           <span
                             key={t}
-                            className="px-2 py-1 border text-[11px] font-semibold"
+                            className="px-2 py-1 border text-xs font-semibold"
                             style={k === 1 ? { background: '#FF9F1C', color: '#fff', borderColor: '#FF9F1C' } : { animation: `vc-chip 4s ease-in-out ${k * 1.2}s infinite`, background: '#fff', color: '#8C8C85', borderColor: '#E5E5DF' }}
                           >
                             {t}
@@ -741,12 +741,12 @@ export const VenueExtraIncome: React.FC<VenueSectionProps> = ({ isEn }) => {
     },
   ];
   return (
-    <section className="py-20 border-b border-[#E5E5DF]">
+    <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-2">
           {isEn ? 'Where does the “extra” revenue come from?' : '場館「額外」收入來自哪裡？'}
         </h2>
-        <p className="text-sm text-[#6C6C66] mb-8 max-w-2xl leading-relaxed">
+        <p className="text-sm text-[#6C6C66] mb-8 max-w-[42em] leading-relaxed">
           {isEn
             ? 'These are people who usually don’t buy a single-venue membership. When they visit through BEAT PASS, your venue receives its share of the revenue each month.'
             : '這些人通常不會買單一場館的會籍。他們透過 BEAT PASS 來你這裡運動，場館每月就能分到收入。'}
@@ -833,7 +833,7 @@ const FaqAccordion: React.FC<{ isEn: boolean; cats: FaqCategory[]; items: FaqIte
   };
 
   return (
-    <section className="py-20 border-b border-[#E5E5DF]">
+    <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
           {isEn ? 'Frequently Asked Questions' : '常見問題'}
@@ -880,13 +880,13 @@ const FaqAccordion: React.FC<{ isEn: boolean; cats: FaqCategory[]; items: FaqIte
                         aria-expanded={isOpen}
                         className="w-full p-4 sm:p-5 text-left flex items-center gap-3 cursor-pointer hover:bg-white transition-colors"
                       >
-                        <span className="shrink-0 min-w-7 h-7 px-1.5 flex items-center justify-center bg-[#FF9F1C] text-[#141413] text-sm font-bold">Q{f.n}</span>
+                        <span className="shrink-0 w-7 h-7 flex items-center justify-center bg-[#FF9F1C] text-[#141413] text-sm font-bold">Q</span>
                         <span className="flex-1 text-base font-semibold text-[#141413]">{f.q}</span>
                         <ChevronDown className={`w-5 h-5 text-[#8C8C85] transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 text-[#FF9F1C]' : ''}`} />
                       </button>
                       <div hidden={!isOpen} className="px-4 sm:px-5 pb-5 pt-4 border-t border-[#E5E5DF] bg-white flex gap-3">
-                        <span className="shrink-0 min-w-7 h-7 px-1.5 flex items-center justify-center border border-[#E5E5DF] text-[#52524C] text-sm font-bold">A</span>
-                        <div className="flex-1 min-w-0 text-sm sm:text-[15px] text-[#3A3A36] leading-relaxed">
+                        <span className="shrink-0 w-7 h-7 flex items-center justify-center border border-[#E5E5DF] text-[#52524C] text-sm font-bold">A</span>
+                        <div className="flex-1 min-w-0 text-sm text-[#3A3A36] leading-relaxed">
                           <FaqAnswer blocks={f.a} />
                         </div>
                       </div>

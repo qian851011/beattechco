@@ -146,7 +146,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({ language, initialArticles, i
       <section className="border-b border-[#E5E5DF] pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-widest">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
               <span>NEWSROOM</span>
               <span className="text-[#C4C4BC]">/</span>
               <span>{isEn ? 'Official News & Announcements' : '最新消息與官方公告'}</span>
@@ -203,7 +203,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({ language, initialArticles, i
               >
                 <div>
                   {/* Clean unboxed metadata with typographic separators */}
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-[#7A7A74] mb-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#7A7A74] mb-3">
                     <span className="text-[#FF9F1C] font-semibold">
                       {isEn ? news.category : news.categoryZh}
                     </span>
@@ -297,7 +297,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({ language, initialArticles, i
           <div className="bg-white border border-[#DCDCD6] w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
             <div className="p-6 border-b border-[#E5E5DF] flex items-start justify-between gap-4 bg-[#F7F7F5]">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#7A7A74] mb-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#7A7A74] mb-2">
                   <span className="text-[#FF9F1C] font-semibold">
                     {isEn ? activeArticle.category : activeArticle.categoryZh}
                   </span>

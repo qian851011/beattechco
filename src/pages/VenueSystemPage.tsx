@@ -76,7 +76,7 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
       <section className="border-b border-[#E5E5DF] pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-widest">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
               <span>VENUE SYSTEM</span>
               <span className="text-[#C4C4BC]">/</span>
               <span>{isEn ? 'Venue Management System' : '場館管理系統'}</span>
@@ -106,7 +106,7 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
 
 
       {/* REVENUE */}
-      <section className="py-20 border-b border-[#E5E5DF]">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-2">
             {isEn ? 'How venues earn' : '場館的收入怎麼算'}
@@ -151,7 +151,7 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
       </section>
 
       {/* PAYOUT */}
-      <section className="py-20 border-b border-[#E5E5DF]">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-6">
@@ -177,7 +177,7 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
       </section>
 
       {/* VENUE RULES */}
-      <section className="py-20 border-b border-[#E5E5DF]">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-2">
             {isEn ? 'What partner venues agree to' : '合作場館需要配合的事'}

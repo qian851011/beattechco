@@ -115,10 +115,10 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
           <div className="relative w-full h-full bg-[#F7F7F5] rounded-[26px] overflow-hidden">
             {/* 頂部列 */}
             <div className="flex items-center justify-between px-4 pt-7 pb-2">
-              <span className="text-[11px] font-extrabold tracking-wider text-[#141413]">
+              <span className="text-xs font-extrabold tracking-wider text-[#141413]">
                 BEAT <span className="text-[#FF9F1C]">PASS</span>
               </span>
-              <span className="text-[10px] text-[#7A7A74]">{active + 1} / 5</span>
+              <span className="text-xs text-[#7A7A74]">{active + 1} / 5</span>
             </div>
 
             {/* 各步驟畫面 */}
@@ -126,8 +126,8 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
               {active === 0 && (
                 <div className="space-y-3">
                   <div className="text-sm font-bold text-[#141413]">{isEn ? 'Welcome to BEAT PASS' : '歡迎加入 BEAT PASS'}</div>
-                  <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-[11px] text-[#9A9A94]">{isEn ? 'Phone number' : '手機號碼'}</div>
-                  <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-[11px] text-[#9A9A94]">{isEn ? 'Verification code' : '驗證碼'}</div>
+                  <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-xs text-[#9A9A94]">{isEn ? 'Phone number' : '手機號碼'}</div>
+                  <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-xs text-[#9A9A94]">{isEn ? 'Verification code' : '驗證碼'}</div>
                   <div className="h-9 bg-[#FF9F1C] text-[#141413] text-xs font-bold flex items-center justify-center">{isEn ? 'Sign up' : '註冊'}</div>
                 </div>
               )}
@@ -136,11 +136,11 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                   <div className="text-sm font-bold text-[#141413]">{isEn ? 'Choose a plan' : '選擇方案'}</div>
                   <div className="p-3 bg-white border-2 border-[#FF9F1C]">
                     <div className="text-xs font-bold text-[#141413]">{isEn ? 'Member card' : '會員卡'}</div>
-                    <div className="text-[10px] text-[#6C6C66] mt-0.5">{isEn ? '30 days · venue entry' : '30 天・進場運動'}</div>
+                    <div className="text-xs text-[#6C6C66] mt-0.5">{isEn ? '30 days · venue entry' : '30 天・進場運動'}</div>
                   </div>
                   <div className="p-3 bg-white border border-[#E5E5DF]">
                     <div className="text-xs font-bold text-[#141413]">{isEn ? 'Class plan' : '上課方案'}</div>
-                    <div className="text-[10px] text-[#6C6C66] mt-0.5">{isEn ? 'Points · book classes' : '點數・預約課程'}</div>
+                    <div className="text-xs text-[#6C6C66] mt-0.5">{isEn ? 'Points · book classes' : '點數・預約課程'}</div>
                   </div>
                 </div>
               )}
@@ -154,10 +154,10 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                   ].map(([t, d], i) => (
                     <div key={t} className={`p-2.5 bg-white border flex items-center justify-between ${i === 1 ? 'border-[#FF9F1C]' : 'border-[#E5E5DF]'}`}>
                       <div>
-                        <div className="text-[11px] font-bold text-[#141413]">{t}</div>
-                        <div className="text-[9px] text-[#7A7A74]">{d}</div>
+                        <div className="text-xs font-bold text-[#141413]">{t}</div>
+                        <div className="text-xs text-[#7A7A74]">{d}</div>
                       </div>
-                      <span className={`text-[10px] font-bold px-2 py-1 ${i === 1 ? 'bg-[#FF9F1C] text-[#141413]' : 'bg-[#FAF9F6] text-[#6C6C66]'}`}>
+                      <span className={`text-xs font-bold px-2 py-1 ${i === 1 ? 'bg-[#FF9F1C] text-[#141413]' : 'bg-[#FAF9F6] text-[#6C6C66]'}`}>
                         {isEn ? 'Book' : '預約'}
                       </span>
                     </div>
@@ -179,7 +179,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                     </div>
                     <span className="bp-anim absolute left-1 right-1 h-0.5 bg-[#FF9F1C] shadow-[0_0_8px_#FF9F1C]" style={{ animation: 'bp-scan 1.8s ease-in-out infinite' }} />
                   </div>
-                  <div className="text-[10px] text-[#6C6C66] mt-3">{isEn ? 'Dynamic code · refreshes automatically' : '動態 QR Code・自動更新'}</div>
+                  <div className="text-xs text-[#6C6C66] mt-3">{isEn ? 'Dynamic code · refreshes automatically' : '動態 QR Code・自動更新'}</div>
                 </div>
               )}
               {active === 4 && (
@@ -188,8 +188,8 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                     <Coins className="w-8 h-8 text-[#FF9F1C]" />
                   </div>
                   <div className="text-lg font-extrabold text-[#141413] mt-3">{isEn ? 'Chiu Chiu Coins' : '啾啾幣'}</div>
-                  <div className="text-[11px] text-[#6C6C66] mt-1">{isEn ? 'Redeem offers in the app' : '兌換 App 公告的優惠'}</div>
-                  <div className="mt-4 h-8 px-4 bg-[#FF9F1C] text-[#141413] text-[11px] font-bold flex items-center">{isEn ? 'See offers' : '查看優惠'}</div>
+                  <div className="text-xs text-[#6C6C66] mt-1">{isEn ? 'Redeem offers in the app' : '兌換 App 公告的優惠'}</div>
+                  <div className="mt-4 h-8 px-4 bg-[#FF9F1C] text-[#141413] text-xs font-bold flex items-center">{isEn ? 'See offers' : '查看優惠'}</div>
                 </div>
               )}
             </div>

@@ -28,7 +28,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="max-w-3xl space-y-4 anim-fade-in-up">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-widest">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF9F1C] animate-soft-pulse inline-block" />
               <span>ABOUT & BUSINESS</span>
               <span className="text-[#C4C4BC]">/</span>
@@ -47,7 +47,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             </p>
             <p className="text-base sm:text-xl font-medium text-[#2E2E2A]">
               {isEn ? 'From Movement to Ecosystem.' : '從運動出發，走向更大的生態。'}
-              <span className="block text-sm sm:text-base text-[#6C6C66] font-normal mt-1 leading-relaxed">
+              <span className="block max-w-2xl text-sm sm:text-base text-[#6C6C66] font-normal mt-1 leading-relaxed">
                 {isEn
                   ? 'BEAT Technology is a tech company centered on technology, lifestyle, and industrial innovation. Starting from BEAT PASS, we continuously expand the diverse possibilities among membership services, sports venues, e-commerce, and digital technology.'
                   : '比忒科技是一家以科技、生活與產業創新為核心的科技公司。我們從 BEAT PASS 出發，持續拓展會員服務、運動場館、電子商務與數位科技之間的多元可能性。'}
@@ -61,7 +61,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
       <section className="py-14 md:py-20 border-b border-[#E5E5DF] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-3">
+            <div className="text-xs uppercase font-mono tracking-wider text-[#FF9F1C] font-semibold mb-3">
               {isEn ? 'COMPANY' : '公司簡介'}
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight leading-snug">
@@ -89,12 +89,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
       </section>
 
       {/* SECTION 1: VISION & MISSION */}
-      <section className="py-20 border-b border-[#E5E5DF] bg-white">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
           {/* Section Header */}
           <div className="max-w-3xl anim-fade-in-up">
-            <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-2">
+            <div className="text-xs uppercase font-mono tracking-wider text-[#FF9F1C] font-semibold mb-2">
               VISION & MISSION
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight">
@@ -115,7 +115,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
               {/* Top Header Block - Symmetrically Height-Matched */}
               <div className="space-y-4 mb-8 min-h-[190px] flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-3">
                     <Compass className="w-4 h-4 text-[#FF9F1C] group-hover:rotate-45 transition-transform duration-500 ease-out" />
                     <span>OUR VISION · 核心願景</span>
                   </div>
@@ -188,7 +188,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
               {/* Top Header Block - Symmetrically Height-Matched */}
               <div className="space-y-4 mb-8 min-h-[190px] flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-3">
                     <Target className="w-4 h-4 text-[#FF9F1C] group-hover:scale-125 transition-transform duration-300 ease-out" />
                     <span>OUR MISSION · 使命行動</span>
                   </div>
@@ -313,10 +313,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
       </section>
 
       {/* SECTION 2: CORE BUSINESSES */}
-      <section className="py-20 border-b border-[#E5E5DF] bg-[#F7F7F5]">
+      <section className="py-12 sm:py-20 border-b border-[#E5E5DF] bg-[#F7F7F5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="max-w-3xl anim-fade-in-up">
-            <div className="text-xs uppercase font-mono tracking-widest text-[#FF9F1C] font-semibold mb-2">
+            <div className="text-xs uppercase font-mono tracking-wider text-[#FF9F1C] font-semibold mb-2">
               CORE BUSINESSES
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight">
@@ -332,7 +332,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
                     <span className="w-2 h-2 bg-[#FF9F1C] animate-soft-pulse inline-block" />
                     <span>Flagship Sports Product</span>
                   </div>
@@ -348,7 +348,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                       : 'BEAT PASS 是比忒科技目前的主力產品：一張數位會員卡，可以使用雙北的瑜伽、抱石、皮拉提斯與體能訓練場館，不用每間都重新入會。'}
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-[15px] leading-[20px] text-[#4A4A46]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-sm leading-[20px] text-[#4A4A46]">
                     <div className="group/feat flex items-center gap-2.5 p-1 -ml-1 rounded-xs hover:bg-[#FFF9F2]/70 transition-all duration-200 cursor-default">
                       <CheckCircle2 className="w-4 h-4 text-[#FF9F1C] shrink-0 group-hover/feat:scale-120 transition-transform duration-200" />
                       <span className="group-hover/feat:text-[#141413] transition-colors">{isEn ? 'Flexible Cross-Venue Access' : '跨場域靈活運動體驗'}</span>
@@ -371,7 +371,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 <div className="pt-4">
                   <button
                     onClick={() => onNavigate('beat-pass')}
-                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-base font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
                   >
                     <span>{isEn ? 'About BEAT PASS' : '看 BEAT PASS 介紹'}</span>
                     <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -408,7 +408,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#6C6C66] group-hover:text-[#FF9F1C] transition-colors uppercase tracking-wider">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#6C6C66] group-hover:text-[#FF9F1C] transition-colors uppercase tracking-wider">
                     <span className="w-2 h-2 bg-[#8C8C85] group-hover:bg-[#FF9F1C] transition-colors inline-block" />
                     <span>Sports Lifestyle Commerce</span>
                   </div>
@@ -424,7 +424,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                       : 'BEAT 商店正在籌備，預計販售訓練用品、運動服飾與營養補給。'}
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-[15px] leading-[20px] text-[#4A4A46]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-sm leading-[20px] text-[#4A4A46]">
                     <div className="group/feat flex items-center gap-2.5 p-1 -ml-1 rounded-xs hover:bg-[#FFF9F2]/70 transition-all duration-200 cursor-default">
                       <CheckCircle2 className="w-4 h-4 text-[#8C8C85] group-hover/feat:text-[#FF9F1C] group-hover/feat:scale-120 transition-all duration-200 shrink-0" />
                       <span className="group-hover/feat:text-[#141413] transition-colors">{isEn ? 'Curated Training Equipment' : '專業訓練裝備與選品'}</span>
@@ -447,7 +447,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 <div className="pt-4">
                   <button
                     onClick={() => onNavigate('contact')}
-                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-base font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
                   >
                     <span>{isEn ? 'Inquire Commerce Partnership' : '洽詢品牌選品與電商合作'}</span>
                     <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
@@ -483,7 +483,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#6C6C66] group-hover:text-[#FF9F1C] transition-colors uppercase tracking-wider">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#6C6C66] group-hover:text-[#FF9F1C] transition-colors uppercase tracking-wider">
                     <span className="w-2 h-2 bg-[#8C8C85] group-hover:bg-[#FF9F1C] transition-colors inline-block" />
                     <span>Technology & Systems</span>
                   </div>
@@ -499,7 +499,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                       : 'BEAT 背後的系統由我們開發與維運：動態 QR Code 入場、線上預約，以及場館後台 BEAT Partner Portal。'}
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-[15px] leading-[20px] text-[#4A4A46]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-sm leading-[20px] text-[#4A4A46]">
                     <div className="group/feat flex items-center gap-2.5 p-1 -ml-1 rounded-xs hover:bg-[#FFF9F2]/70 transition-all duration-200 cursor-default">
                       <CheckCircle2 className="w-4 h-4 text-[#8C8C85] group-hover/feat:text-[#FF9F1C] group-hover/feat:scale-120 transition-all duration-200 shrink-0" />
                       <span className="group-hover/feat:text-[#141413] transition-colors">{isEn ? 'Dynamic QR check-in' : '動態 QR Code 入場'}</span>
@@ -522,7 +522,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                 <div className="pt-4">
                   <button
                     onClick={() => onNavigate('contact')}
-                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-[17px] font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
+                    className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-base font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
                   >
                     <span>{isEn ? 'Talk to us about tech' : '洽談技術合作'}</span>
                     <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
