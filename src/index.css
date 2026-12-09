@@ -148,3 +148,16 @@
 @media (max-width: 480px) {
   .font-mono > span.text-\[\#C4C4BC\] { display: none; }
 }
+
+/* 「加入 BEAT PASS 對場館有什麼好處？」卡片進場動畫（依序浮現） */
+.benefit-grid[data-anim] .benefit-card {
+  transition-property: opacity, transform, border-color, box-shadow, background-color;
+  transition-duration: 0.5s, 0.5s, 0.28s, 0.28s, 0.28s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.benefit-grid[data-anim="ready"] .benefit-card { opacity: 0; transform: translateY(14px); }
+.benefit-grid[data-anim="in"] .benefit-card { transition-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  .benefit-grid[data-anim] .benefit-card { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .benefit-card span[aria-hidden] { transition: none !important; }
+}

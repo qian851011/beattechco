@@ -107,12 +107,36 @@ export const VenueBenefits: React.FC<VenueSectionProps> = ({ isEn }) => {
       title: isEn ? 'Co-Branded Marketing' : '主題行銷合作',
       desc: isEn ? 'Take part in fitness challenges and brand events run by BEAT.' : '參與 BEAT 舉辦的運動挑戰與品牌活動。',
     },
-
+    {
+      title: isEn ? 'You Stay in Control' : '自主設定開放',
+      desc: isEn ? 'You decide which hours, classes and spots to open; your existing memberships stay as they are.' : '開放的時段、課程與名額由場館自己決定，原有會員制度不受影響。',
+    },
     {
       title: isEn ? 'Fill Off-Peak Hours' : '活化離峰時段',
       desc: isEn ? 'Bring in visitors at times that are usually quiet, so idle hours start earning.' : '帶來平常不會在離峰時段到訪的客人，讓閒置的時段也有收入。',
     },
   ];
+  // 進場動畫：只在瀏覽器執行後才先藏起來，預先輸出的 HTML（搜尋引擎、不執行 JS）一律直接顯示
+  const gridRef = React.useRef<HTMLDivElement>(null);
+  const [animReady, setAnimReady] = React.useState(false);
+  const [inView, setInView] = React.useState(false);
+  const [done, setDone] = React.useState(false);
+  React.useEffect(() => {
+    if (!inView) return;
+    const t = window.setTimeout(() => setDone(true), 1000);
+    return () => window.clearTimeout(t);
+  }, [inView]);
+  React.useEffect(() => {
+    const el = gridRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (el.getBoundingClientRect().top < window.innerHeight) { setAnimReady(true); setInView(true); return; }
+    setAnimReady(true);
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setInView(true); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <>
       {/* BENEFITS */}
@@ -121,10 +145,16 @@ export const VenueBenefits: React.FC<VenueSectionProps> = ({ isEn }) => {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
             {isEn ? 'Why venues join BEAT PASS' : '加入 BEAT PASS 對場館有什麼好處？'}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-xs text-[#4A4A46]">
-            {benefits.map((b) => (
-              <div key={b.title} className="h-full p-5 bg-white border border-[#E5E5DF] flex flex-col">
-                <div className="font-bold text-[#141413] mb-1.5 text-sm">{b.title}</div>
+          {/* 六張卡片一樣大（auto-rows-fr）；捲到時依序浮現，滑過時上浮、橘色邊框與上方橘線 */}
+          <div ref={gridRef} data-anim={animReady ? (done ? 'done' : inView ? 'in' : 'ready') : undefined} className="benefit-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6 text-xs text-[#4A4A46]">
+            {benefits.map((b, i) => (
+              <div
+                key={b.title}
+                style={{ ['--d' as string]: `${i * 70}ms` } as React.CSSProperties}
+                className="benefit-card group relative h-full p-5 bg-white border border-[#E5E5DF] flex flex-col overflow-hidden subtle-interactive-card"
+              >
+                <span aria-hidden="true" className="absolute left-0 top-0 h-0.5 w-full bg-[#FF9F1C] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                <div className="font-bold text-[#141413] mb-1.5 text-sm transition-colors duration-200 group-hover:text-[#FF9F1C]">{b.title}</div>
                 <div className="text-[#6C6C66] leading-relaxed">{b.desc}</div>
               </div>
             ))}
