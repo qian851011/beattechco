@@ -70,7 +70,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
     if (legalModalType && legalFromPath()) return;
     switch (currentPage) {
       case 'beat-pass':
-        document.title = 'BEAT PASS｜跨場域運動體驗｜比忒科技';
+        document.title = 'BEAT PASS｜跨場域運動體驗｜比忒科技';
         break;
       case 'partners':
         document.title = '合作夥伴｜運動場館・品牌・企業健康方案・技術需求合作｜比忒科技';
@@ -85,7 +85,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
         document.title = '商務合作洽詢｜BEAT Technology 比忒科技';
         break;
       case 'venue-system':
-        document.title = '場館合作方案與管理系統｜BEAT PASS 合作場館｜比忒科技';
+        document.title = '場館合作方案與管理系統｜BEAT PASS 合作場館｜比忒科技';
         break;
       default:
         document.title = 'BEAT Technology 比忒科技｜科技 × 運動生活｜Technology That Moves';
@@ -122,7 +122,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
 
       {/* Main Content Router */}
       <main className="flex-1">
-        {/* 首頁直接顯示 BEAT PASS 頁面，預設在「場館」分頁；原本的公司首頁 HomePage.tsx 保留在 pages/ 裡 */}
+        {/* 首頁直接顯示 BEAT PASS 頁面，預設在「場館」分頁；原本的公司首頁 HomePage.tsx 保留在 pages/ 裡 */}
         {currentPage === 'home' && (
           <BeatPassPage onNavigate={handleNavigate} language={language} defaultAudience="venues" />
         )}
@@ -157,7 +157,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
         onOpenChooser={() => setChooserOpen(true)}
       />
 
-      {/* 「BEAT PASS」按鈕：先問用戶或場館，再跳到對應網址 */}
+      {/* 「BEAT PASS」按鈕：先問用戶或場館，再跳到對應網址 */}
       <BeatPassChooser open={chooserOpen} onClose={() => setChooserOpen(false)} language={language} />
 
       {/* Legal & Compliance Modal */}

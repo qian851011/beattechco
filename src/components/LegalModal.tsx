@@ -50,8 +50,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language,
         {
           titleZh: '一、政策適用範圍',
           titleEn: '1. Scope of Policy',
-          textZh: '本隱私權政策適用於比忒科技有限公司（下稱「本公司」或「BEAT」）所營運之官方網站、BEAT PASS 數位服務及相關衍生產品。我們深知個人資料之重要性，並恪遵中華民國個人資料保護法及相關國際標準規範。',
-          textEn: 'This policy applies to all websites, BEAT PASS digital services, and related offerings operated by Beat Technology Co., Ltd. We are committed to safeguarding personal information in compliance with applicable data protection laws.'
+          textZh: '本隱私權政策適用於比忒科技有限公司（下稱「本公司」或「BEAT」）所營運之官方網站、BEAT PASS 數位服務及相關衍生產品。我們深知個人資料之重要性，並恪遵中華民國個人資料保護法及相關國際標準規範。',
+          textEn: 'This policy applies to all websites, BEAT PASS digital services, and related offerings operated by Beat Technology Co., Ltd. We are committed to safeguarding personal information in compliance with applicable data protection laws.'
         },
         {
           titleZh: '二、個人資料蒐集與目的',
@@ -82,19 +82,19 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language,
         {
           titleZh: '一、認知與接受條款',
           titleEn: '1. Acceptance of Terms',
-          textZh: '當您使用比忒科技之官網、BEAT PASS 或其他數位服務時，即表示您已閱讀、瞭解並同意遵守本服務條款及相關規範。',
-          textEn: 'By accessing or using our websites, BEAT PASS, or digital platforms, you agree to be bound by these Terms of Service.'
+          textZh: '當您使用比忒科技之官網、BEAT PASS 或其他數位服務時，即表示您已閱讀、瞭解並同意遵守本服務條款及相關規範。',
+          textEn: 'By accessing or using our websites, BEAT PASS, or digital platforms, you agree to be bound by these Terms of Service.'
         },
         {
           titleZh: '二、會員帳號與使用規範',
           titleEn: '2. Member Account & Fair Use',
-          textZh: '會員應妥善保管帳號與憑證，切勿將會員資格或 QR Code 轉借、租售或提供他人冒名使用。如發現異常或安全疑慮，請立即通知本公司。',
+          textZh: '會員應妥善保管帳號與憑證，切勿將會員資格或 QR Code 轉借、租售或提供他人冒名使用。如發現異常或安全疑慮，請立即通知本公司。',
           textEn: 'Members must maintain the security of credentials. Digital passes or QR codes are personal and non-transferable.'
         },
         {
           titleZh: '三、智慧財產權宣告',
           titleEn: '3. Intellectual Property Rights',
-          textZh: 'BEAT Technology、比忒科技、BEAT PASS、啾啾幣之商標、Logo、軟體程式碼、介面視覺及文字內容，皆屬比忒科技有限公司合法享有，未經書面授權不得複製或商業使用。',
+          textZh: 'BEAT Technology、比忒科技、BEAT PASS、啾啾幣之商標、Logo、軟體程式碼、介面視覺及文字內容，皆屬比忒科技有限公司合法享有，未經書面授權不得複製或商業使用。',
           textEn: 'All trademarks, service marks, user interfaces, and software designs are proprietary property of Beat Technology Co., Ltd.'
         }
       ]
@@ -128,7 +128,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, language,
         {
           titleZh: '一、靈活自主運動體驗',
           titleEn: '1. Flexible Movement Experience',
-          textZh: 'BEAT PASS 會員可於合作期間內，依個人作息靈活預約或前往合作場域運動。運動場域之空間設備與安全注意事項請配合各場合作規範。',
+          textZh: 'BEAT PASS 會員可於合作期間內，依個人作息靈活預約或前往合作場域運動。運動場域之空間設備與安全注意事項請配合各場合作規範。',
           textEn: 'Members enjoy flexible access to participating partner venues in accordance with venue safety instructions.'
         },
         {

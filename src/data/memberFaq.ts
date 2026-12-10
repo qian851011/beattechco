@@ -1,20 +1,19 @@
-// 消費者（會員）常見問答（來源：常見問題FAQ_消費者.docx）。文字照原檔；原檔缺第 13 題，題號 n 只當內部識別用，網頁上不顯示。
 // 頁面（FaqAccordion）與搜尋引擎用的 FAQ 結構化資料都讀這一份；英文版（_EN）與中文版逐題對應、順序相同。
 import type { FaqCategory, FaqInline, FaqItem } from './venueFaq';
 
-export const MEMBER_FAQ_CATEGORIES: FaqCategory[] = [{ id: "c1", label: "BEAT PASS 是什麼" }, { id: "c2", label: "會員卡怎麼用" }, { id: "c3", label: "上課服務、點數與堂課券" }, { id: "c4", label: "暫停" }, { id: "c5", label: "退費" }, { id: "c6", label: "啾啾幣" }, { id: "c7", label: "本人使用與冒用" }, { id: "c8", label: "系統服務與條款變更" }, { id: "c9", label: "個人資料" }];
-export const MEMBER_FAQ_CATEGORIES_EN: FaqCategory[] = [{ id: "c1", label: "What is BEAT PASS" }, { id: "c2", label: "Using your membership card" }, { id: "c3", label: "Class Service, points & class vouchers" }, { id: "c4", label: "Pausing" }, { id: "c5", label: "Refunds" }, { id: "c6", label: "Chiu Chiu Coin (啾啾幣)" }, { id: "c7", label: "Personal use & misuse" }, { id: "c8", label: "System service & changes to terms" }, { id: "c9", label: "Personal data" }];
+export const MEMBER_FAQ_CATEGORIES: FaqCategory[] = [{ id: "c1", label: "BEAT PASS 是什麼" }, { id: "c2", label: "會員卡怎麼用" }, { id: "c3", label: "上課服務、點數與堂課券" }, { id: "c4", label: "暫停" }, { id: "c5", label: "退費" }, { id: "c6", label: "啾啾幣" }, { id: "c7", label: "本人使用與冒用" }, { id: "c8", label: "系統服務與條款變更" }, { id: "c9", label: "個人資料" }];
+export const MEMBER_FAQ_CATEGORIES_EN: FaqCategory[] = [{ id: "c1", label: "What is BEAT PASS" }, { id: "c2", label: "Using your membership card" }, { id: "c3", label: "Class Service, points & class vouchers" }, { id: "c4", label: "Pausing" }, { id: "c5", label: "Refunds" }, { id: "c6", label: "Chiu Chiu Coin (啾啾幣)" }, { id: "c7", label: "Personal use & misuse" }, { id: "c8", label: "System service & changes to terms" }, { id: "c9", label: "Personal data" }];
 
 export const MEMBER_FAQS: FaqItem[] = [
   {
     "cat": "c1",
     "n": 1,
-    "q": "BEAT PASS 是什麼？比忒科技有限公司（BEAT Technology Co., Ltd.）有經營健身房嗎？",
+    "q": "BEAT PASS 是什麼？比忒科技有限公司（BEAT Technology Co., Ltd.）有經營健身房嗎？",
     "a": [
       {
         "t": "p",
         "c": [
-          "BEAT PASS 是比忒科技有限公司（BEAT Technology Co., Ltd.）提供的跨場館系統，您可以用一張會員卡進出多家合作場館，並透過 App 預約場地與課程。本平台不經營實體場館，也不提供健身器材；各場館的設施、器材及現場安全由該場館負責，並應依法投保公共意外責任保險。"
+          "BEAT PASS 是比忒科技有限公司（BEAT Technology Co., Ltd.）提供的跨場館系統，您可以用一張會員卡進出多家合作場館，並透過 App 預約場地與課程。本平台不經營實體場館，也不提供健身器材；各場館的設施、器材及現場安全由該場館負責，並應依法投保公共意外責任保險。"
         ]
       }
     ]
@@ -140,7 +139,7 @@ export const MEMBER_FAQS: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "出示 App 內的動態 QR Code，由場館掃描核銷即可。如果因系統問題掃不到，請依照現場場館指示，如有其他問題，請通知/訊息系統客服。"
+          "出示 App 內的動態 QR Code，由場館掃描核銷即可。如果因系統問題掃不到，請依照現場場館指示，如有其他問題，請通知/訊息系統客服。"
         ]
       }
     ]
@@ -581,7 +580,7 @@ export const MEMBER_FAQS: FaqItem[] = [
       {
         "t": "p",
         "c": [
-          "不行。會員卡、點數及堂課券限本人使用，不得出借、轉讓或提供他人使用，也不能把動態 QR Code 或核銷畫面給別人代用。如果不想用了，可以依 「會員卡可以退費嗎？怎麼算？」、「上課服務和堂課券可以退費嗎？」 申請退費，或依 「臨時有事可以暫停嗎？要附證明嗎？」、「出國、受傷、懷孕需要暫停更久怎麼辦？」 暫停。"
+          "不行。會員卡、點數及堂課券限本人使用，不得出借、轉讓或提供他人使用，也不能把動態 QR Code 或核銷畫面給別人代用。如果不想用了，可以依 「會員卡可以退費嗎？怎麼算？」、「上課服務和堂課券可以退費嗎？」 申請退費，或依 「臨時有事可以暫停嗎？要附證明嗎？」、「出國、受傷、懷孕需要暫停更久怎麼辦？」 暫停。"
         ]
       }
     ]
@@ -761,12 +760,12 @@ export const MEMBER_FAQS_EN: FaqItem[] = [
   {
     "cat": "c1",
     "n": 1,
-    "q": "What is BEAT PASS? Does BEAT Technology Co., Ltd. run gyms?",
+    "q": "What is BEAT PASS? Does BEAT Technology Co., Ltd. run gyms?",
     "a": [
       {
         "t": "p",
         "c": [
-          "BEAT PASS is a cross-venue system provided by BEAT Technology Co., Ltd. With one membership card you can enter many partner venues and book spaces and classes through the app. The Platform does not operate physical venues or provide fitness equipment. Each venue is responsible for its own facilities, equipment and on-site safety, and must carry public liability insurance as required by law."
+          "BEAT PASS is a cross-venue system provided by BEAT Technology Co., Ltd. With one membership card you can enter many partner venues and book spaces and classes through the app. The Platform does not operate physical venues or provide fitness equipment. Each venue is responsible for its own facilities, equipment and on-site safety, and must carry public liability insurance as required by law."
         ]
       }
     ]

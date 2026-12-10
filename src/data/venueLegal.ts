@@ -17,7 +17,7 @@ export const VENUE_LEGAL_DOCS: Record<'venue-policy' | 'venue-privacy', VenueLeg
     updated: '2027/01/01',
     paragraphsZh: [
       "一、適用範圍",
-      "本政策為 BEAT PASS 場館合作契約（下稱「本合約」）之附件四，適用於乙方及其授權人員使用甲方提供之 BEAT PASS 商家後台（含網頁版及 App，下稱「後台」）。乙方應使其授權人員知悉並遵守本政策；甲方依法應負之義務不因此免除。",
+      "本政策為 BEAT PASS 場館合作契約（下稱「本合約」）之附件四，適用於乙方及其授權人員使用甲方提供之 BEAT PASS 商家後台（含網頁版及 App，下稱「後台」）。乙方應使其授權人員知悉並遵守本政策；甲方依法應負之義務不因此免除。",
       "二、帳號管理",
       "1. 乙方應指定一名「主帳號管理人」，由其開設、停用員工子帳號及依職務必要範圍設定權限。員工帳號（含主帳號管理人）數量，依方案附件之上限。",
       "2. 每一帳號限一人使用，不得共用或轉借。帳號及密碼由使用人妥善保管；因可歸責於乙方之保管不當所生損害，由乙方依法負責。",
@@ -58,7 +58,7 @@ export const VENUE_LEGAL_DOCS: Record<'venue-policy' | 'venue-privacy', VenueLeg
     paragraphsEn: [
       "In this policy, “Party A” means BEAT Technology Co., Ltd. and “Party B” means the partner venue.",
       "Section 1 — Scope of Application",
-      "This Policy is Annex 4 to the BEAT PASS Venue Partnership Contract (the “Contract”) and applies to Party B and its authorized personnel when they use the BEAT PASS merchant portal provided by Party A (including the web version and the app, the “Portal”). Party B shall make sure its authorized personnel know and comply with this Policy; Party A’s obligations under the law are not released by this Policy.",
+      "This Policy is Annex 4 to the BEAT PASS Venue Partnership Contract (the “Contract”) and applies to Party B and its authorized personnel when they use the BEAT PASS merchant portal provided by Party A (including the web version and the app, the “Portal”). Party B shall make sure its authorized personnel know and comply with this Policy; Party A’s obligations under the law are not released by this Policy.",
       "Section 2 — Account Management",
       "1. Party B shall designate one “main account administrator,” who creates and disables staff sub-accounts and sets permissions within what each role requires. The number of staff accounts (including the main account administrator) is subject to the limit in the plan schedule.",
       "2. Each account may be used by one person only and may not be shared or lent. The user must keep the account and password safe; Party B is liable under the law for damage caused by improper safekeeping attributable to Party B.",

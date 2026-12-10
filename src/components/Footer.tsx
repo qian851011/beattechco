@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
               aria-haspopup="dialog"
               className="whitespace-nowrap px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-colors cursor-pointer shadow-xs"
             >
-              {language === 'zh-TW' ? '體驗 BEAT PASS' : 'Explore BEAT PASS'}
+              {language === 'zh-TW' ? '體驗 BEAT PASS' : 'Explore BEAT PASS'}
             </button>
             <a href={hrefFor('contact')} onClick={(e) => go(e, () => onNavigate('contact'))}
               className="inline-block whitespace-nowrap px-4 py-2 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#FF9F1C] hover:text-[#FF9F1C] transition-colors cursor-pointer shadow-2xs"
@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onOpenLega
                 <a href={hrefFor('beat-pass')} onClick={(e) => go(e, () => onNavigate('beat-pass'))}
                   className="w-fit hover:text-[#FF9F1C] transition-colors flex items-center gap-1 group text-left cursor-pointer"
                 >
-                  <span>BEAT PASS</span>
+                  <span>BEAT PASS</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#FF9F1C]" />
                 </a>
               </li>

@@ -161,3 +161,43 @@
   .benefit-grid[data-anim] .benefit-card { opacity: 1 !important; transform: none !important; transition: none !important; }
   .benefit-card span[aria-hidden] { transition: none !important; }
 }
+
+/* 斷行：標點不放行首；標題、按鈕、標籤與卡片短句盡量在標點或空格換行，
+   不把一句話或詞從中間切開。長段落（p）維持一般斷行，避免一行留太多空白 */
+@layer base {
+  :where(main, footer, [role="dialog"]) {
+    line-break: strict;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  :where(main, footer, [role="dialog"]) :where(p) { word-break: normal; }
+  .wrap-normal { word-break: normal; }
+  .wrap-keep { word-break: keep-all; }
+}
+/* 小標籤（英文大寫＋中文）放不下時整段換行，不超出畫面 */
+.inline-flex.font-mono, .flex.font-mono { flex-wrap: wrap; }
+
+/* 同一排的卡片，內部每一列（圖示、標題、說明框、底部）都上下對齊 */
+.align-grid > .align-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.align-grid > .align-rows-5 { grid-row: span 5; }
+.align-card > .asset-box + .asset-box { margin-top: 1rem; }
+.asset-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #141413;
+}
+.asset-label > span:first-child { width: 1.1em; text-align: center; flex: none; }
+.asset-box > .asset-label + span { display: block; }
+
+/* 新會員優惠：左邊內容撐滿，右邊按鈕置中，不留大片空白 */
+@media (min-width: 1024px) {
+  .promo-grid { grid-template-columns: minmax(0, 1fr) auto; }
+}

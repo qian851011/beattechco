@@ -40,8 +40,8 @@ export const BeatPassChooser: React.FC<BeatPassChooserProps> = ({ open, onClose,
       href: BEAT_PASS_APP_URL,
       icon: User,
       title: isEn ? 'I am a member' : '我是用戶',
-      desc: isEn ? 'Browse venues, book classes, and check in with your QR code.' : '找場館、預約課程、用 QR Code 入場。',
-      cta: isEn ? 'Open BEAT PASS' : '前往 BEAT PASS',
+      desc: isEn ? 'Browse venues, book classes, and check in with your QR code.' : '找場館、預約課程、用 QR Code 入場。',
+      cta: isEn ? 'Open BEAT PASS' : '前往 BEAT PASS',
     },
     {
       key: 'venue',
@@ -68,7 +68,7 @@ export const BeatPassChooser: React.FC<BeatPassChooserProps> = ({ open, onClose,
       >
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
-            <div className="text-xs uppercase font-mono tracking-wider text-[#FF9F1C] font-semibold mb-1">BEAT PASS</div>
+            <div className="text-xs uppercase font-mono tracking-wider text-[#FF9F1C] font-semibold mb-1">BEAT PASS</div>
             <h2 id="beat-pass-chooser-title" className="text-xl sm:text-2xl font-extrabold text-[#141413] tracking-tight">
               {isEn ? 'Are you a member or a venue?' : '你是用戶還是場館？'}
             </h2>

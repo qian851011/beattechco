@@ -64,13 +64,13 @@ export const VenueFeatures: React.FC<VenueSectionProps> = ({ isEn }) => {
       {/* FEATURES */}
       <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-3">
-            {isEn ? 'What does BEAT PASS provide for partner venues?' : 'BEAT PASS 為合作場館提供哪些系統功能？'}
+          <h2 className="wrap-normal text-2xl sm:text-3xl font-extrabold text-[#141413] mb-3">
+            {isEn ? 'What does BEAT PASS provide for partner venues?' : 'BEAT PASS 為合作場館提供哪些系統功能？'}
           </h2>
           <p className="text-sm text-[#6C6C66] leading-relaxed max-w-[42em] mb-8">
             {isEn
               ? 'Members show a dynamic QR code and the front desk scans them in; once your schedule and open seats are listed, members can book online. Partner venues run it all from the BEAT Partner Portal, with eight functions:'
-              : '會員出示手機動態 QR Code，櫃檯一秒掃描核銷入場；場館課表與剩餘名額上架後，會員可線上預約。合作場館用專屬後台 BEAT Partner Portal 處理這一切，共八項功能：'}
+              : '會員出示手機動態 QR Code，櫃檯一秒掃描核銷入場；場館課表與剩餘名額上架後，會員可線上預約。合作場館用專屬後台 BEAT Partner Portal 處理這一切，共八項功能：'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {features.map((f) => (
@@ -97,7 +97,7 @@ export const VenueBenefits: React.FC<VenueSectionProps> = ({ isEn }) => {
     },
     {
       title: isEn ? 'Frictionless Digital Tools' : '極簡數位管理',
-      desc: isEn ? 'Fast QR code verification reduces front-desk and admin workload.' : '快速 QR Code 核驗工具，降低櫃檯與行政溝通負擔。',
+      desc: isEn ? 'Fast QR code verification reduces front-desk and admin workload.' : '快速 QR Code 核驗工具，降低櫃檯與行政溝通負擔。',
     },
     {
       title: isEn ? 'Brand Exposure' : '品牌曝光',
@@ -143,7 +143,7 @@ export const VenueBenefits: React.FC<VenueSectionProps> = ({ isEn }) => {
       <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141413] mb-8">
-            {isEn ? 'Why venues join BEAT PASS' : '加入 BEAT PASS 對場館有什麼好處？'}
+            {isEn ? 'Why venues join BEAT PASS' : '加入 BEAT PASS 對場館有什麼好處？'}
           </h2>
           {/* 六張卡片一樣大（auto-rows-fr）；捲到時依序浮現，滑過時上浮、橘色邊框與上方橘線 */}
           <div ref={gridRef} data-anim={animReady ? (done ? 'done' : inView ? 'in' : 'ready') : undefined} className="benefit-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6 text-xs text-[#4A4A46]">
@@ -207,7 +207,7 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
       title: isEn ? 'Comparison 2: features & service' : '方案比較（二）：功能與服務',
       note: isEn ? 'Features are as currently offered on the platform.' : '實際功能以平台當下提供為準。',
       rows: [
-        [isEn ? 'QR code check-in' : 'QR Code 核銷', isEn ? 'Yes' : '有', isEn ? 'Yes' : '有'],
+        [isEn ? 'QR code check-in' : 'QR Code 核銷', isEn ? 'Yes' : '有', isEn ? 'Yes' : '有'],
         [isEn ? 'Live visitor count' : '即時人流顯示', isEn ? 'Yes' : '有', isEn ? 'Yes' : '有'],
         [isEn ? 'Class & pass listings' : '課程與票券上架', isEn ? 'Full ' : '完整', isEn ? 'Full' : '完整'],
         [isEn ? 'Staff accounts' : '員工帳號', isEn ? '8, with 8 permission levels' : '8 個，可分 8 種權限', isEn ? 'Unlimited, with 8 permission levels' : '不限，可分 8 種權限'],
@@ -228,8 +228,8 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
           </h2>
           <p className="text-sm text-[#6C6C66] mb-8 max-w-[42em] leading-relaxed">
             {isEn
-              ? 'With either plan, BEAT PASS members can use the same card at your venue. The difference is how much exposure and service you want. Not sure? Ask yourself one question: do you need full reports and a dedicated account manager? If yes, choose B. If not yet, start with A and upgrade any time.'
-              : '不管選哪個方案，BEAT PASS 會員都能用同一張卡來你這裡運動，差別在你要多少曝光與服務。不知道怎麼選？問自己一個問題：需要完整報表和專屬業務嗎？需要就選 B；還不需要就先選 A，之後隨時可以升級。'}
+              ? 'With either plan, BEAT PASS members can use the same card at your venue. The difference is how much exposure and service you want. Not sure? Ask yourself one question: do you need full reports and a dedicated account manager? If yes, choose B. If not yet, start with A and upgrade any time.'
+              : '不管選哪個方案，BEAT PASS 會員都能用同一張卡來你這裡運動，差別在你要多少曝光與服務。不知道怎麼選？問自己一個問題：需要完整報表和專屬業務嗎？需要就選 B；還不需要就先選 A，之後隨時可以升級。'}
           </p>
           {/* 方案摘要 */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -355,15 +355,15 @@ export const VenueInquiry: React.FC<VenueSectionProps & { onContact: () => void;
               <div className="lg:col-span-7 p-8 sm:p-12 bg-[#FFF6EA] border-l-4 border-[#FF9F1C]">
                 <p className="text-sm sm:text-base text-[#4A4A46] leading-relaxed">
                   {isEn
-                    ? 'What we really want isn’t just to bring venues one-time customers through BEAT PASS, but to give every member who discovers you through BEAT PASS the chance to become your own long-term member.'
-                    : '我們真正希望的，不只是讓 BEAT PASS 幫場館帶來一次性的消費者，而是讓每一位透過 BEAT PASS 認識你的用戶，都有機會成為場館自己的長期會員。'}
+                    ? 'What we really want isn’t just to bring venues one-time customers through BEAT PASS, but to give every member who discovers you through BEAT PASS the chance to become your own long-term member.'
+                    : '我們真正希望的，不只是讓 BEAT PASS 幫場館帶來一次性的消費者，而是讓每一位透過 BEAT PASS 認識你的用戶，都有機會成為場館自己的長期會員。'}
                 </p>
                 <p className="mt-6 text-2xl sm:text-3xl font-extrabold text-[#141413] tracking-tight">From First Visit to Forever Member.</p>
                 {!isEn && <p className="mt-1 text-base sm:text-lg font-bold text-[#FF9F1C]">從第一次體驗，到成為你的長期會員。</p>}
                 <p className="mt-6 text-sm sm:text-base text-[#4A4A46] leading-relaxed">
                   {isEn
-                    ? 'BEAT PASS doesn’t just bring venues new customers. We want to be the first bridge between venues and new visitors.'
-                    : 'BEAT PASS 不只是為場館帶來新客源，更希望成為場館與新客人之間的第一座橋梁。'}
+                    ? 'BEAT PASS doesn’t just bring venues new customers. We want to be the first bridge between venues and new visitors.'
+                    : 'BEAT PASS 不只是為場館帶來新客源，更希望成為場館與新客人之間的第一座橋梁。'}
                 </p>
                 <p className="mt-3 text-sm sm:text-base text-[#4A4A46] leading-relaxed">
                   {isEn
@@ -389,14 +389,14 @@ export const VenueInquiry: React.FC<VenueSectionProps & { onContact: () => void;
 export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
   const q1Points: [React.ElementType, string, string][] = isEn
     ? [
-        [IdCard, 'Keep your membership system', 'Venues don’t need to move existing members onto BEAT PASS.'],
+        [IdCard, 'Keep your membership system', 'Venues don’t need to move existing members onto BEAT PASS.'],
         [SlidersHorizontal, 'You choose what to open', 'Venues decide which time slots, classes and how many spots are open.'],
         [Tag, 'You keep pricing control', 'Partnership terms and prices require the venue’s agreement.'],
         [UserPlus, 'Reach additional customers', 'Focus on new customers, cross-sport users and first-time triers.'],
         [TrendingUp, 'Create new revenue', 'Help venues use idle hours and be discovered and chosen by new customers.'],
       ]
     : [
-        [IdCard, '保留原有會員制度', '場館不需要將既有會員轉移至 BEAT PASS。'],
+        [IdCard, '保留原有會員制度', '場館不需要將既有會員轉移至 BEAT PASS。'],
         [SlidersHorizontal, '自主設定開放資源', '場館可以決定開放的時段、課程與名額。'],
         [Tag, '保有價格決定權', '平台合作內容與價格須經場館同意。'],
         [UserPlus, '開發額外客源', '優先接觸新客、跨運動族群及潛在體驗者。'],
@@ -478,7 +478,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
             <div className="lg:col-span-7">
               <div className="text-xs font-mono font-semibold text-[#FF9F1C] mb-2">Q1</div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#141413] mb-4">
-                {isEn ? 'Will BEAT PASS take away a venue’s existing customers?' : 'BEAT PASS 會不會搶走場館原有的客人？'}
+                {isEn ? 'Will BEAT PASS take away a venue’s existing customers?' : 'BEAT PASS 會不會搶走場館原有的客人？'}
               </h3>
               <p className="text-base font-semibold text-[#141413] leading-relaxed">
                 {isEn
@@ -487,8 +487,8 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
               </p>
               <p className="text-sm text-[#4A4A46] leading-relaxed mt-3">
                 {isEn
-                  ? 'BEAT PASS isn’t here to change how a venue is run. Through a cross-venue platform, more people get to know your venue and try different sports, creating additional visits and spending.'
-                  : 'BEAT PASS 的核心不是改變場館原有的經營模式，而是透過跨場館運動平台，讓更多消費者認識場館、體驗不同運動，進而創造額外的到訪與消費機會。'}
+                  ? 'BEAT PASS isn’t here to change how a venue is run. Through a cross-venue platform, more people get to know your venue and try different sports, creating additional visits and spending.'
+                  : 'BEAT PASS 的核心不是改變場館原有的經營模式，而是透過跨場館運動平台，讓更多消費者認識場館、體驗不同運動，進而創造額外的到訪與消費機會。'}
               </p>
               <p className="text-sm text-[#4A4A46] leading-relaxed mt-3">
                 {isEn
@@ -544,12 +544,12 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
           {/* 創造額外需求 */}
           <div className="mt-12">
             <h4 className="text-lg font-bold text-[#141413]">
-              {isEn ? 'BEAT PASS doesn’t replace venues. It creates additional demand.' : 'BEAT PASS 的角色不是取代場館，而是創造額外需求'}
+              {isEn ? 'BEAT PASS doesn’t replace venues. It creates additional demand.' : 'BEAT PASS 的角色不是取代場館，而是創造額外需求'}
             </h4>
             <p className="text-sm text-[#4A4A46] mt-1 leading-relaxed">
               We aim to generate incremental demand, not replace existing customers.
               <br />
-              {isEn ? 'BEAT PASS helps venues reach people who might not otherwise walk in. For example:' : 'BEAT PASS 的目標是幫助場館接觸原本不一定會走進來的消費者。舉例來說：'}
+              {isEn ? 'BEAT PASS helps venues reach people who might not otherwise walk in. For example:' : 'BEAT PASS 的目標是幫助場館接觸原本不一定會走進來的消費者。舉例來說：'}
             </p>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {demand.map(([Icon, who, before, after], k) => {
@@ -570,7 +570,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
                       <ArrowDown className="w-4 h-4" />
                     </div>
                     <div className={`mt-auto px-4 py-3 text-sm font-semibold leading-normal ${existing ? 'bg-[#EDEDE8] text-[#141413]' : 'bg-[#FF9F1C] text-[#141413]'}`}>
-                      <span className={`block text-xs font-mono uppercase tracking-wider mb-0.5 ${existing ? 'text-[#7A7A74]' : 'text-white/80'}`}>{isEn ? 'Value BEAT PASS creates' : 'BEAT PASS 能創造的價值'}</span>
+                      <span className={`block text-xs font-mono uppercase tracking-wider mb-0.5 ${existing ? 'text-[#7A7A74]' : 'text-white/80'}`}>{isEn ? 'Value BEAT PASS creates' : 'BEAT PASS 能創造的價值'}</span>
                       {after}
                     </div>
                   </div>
@@ -581,8 +581,8 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
 
           <Callout
             text={isEn
-              ? 'We want BEAT PASS to be another channel for venues to grow their customer base, not a replacement for how they manage their own members.'
-              : '我們希望 BEAT PASS 成為場館拓展客源的另一個管道，而不是取代場館原本的會員經營。'}
+              ? 'We want BEAT PASS to be another channel for venues to grow their customer base, not a replacement for how they manage their own members.'
+              : '我們希望 BEAT PASS 成為場館拓展客源的另一個管道，而不是取代場館原本的會員經營。'}
             tag="Your Venue. Your Members. More Opportunities."
           />
         </div>
@@ -593,12 +593,12 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
             <div className="lg:col-span-7">
               <div className="text-xs font-mono font-semibold text-[#FF9F1C] mb-2">Q2</div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#141413] mb-4">
-                {isEn ? 'Is the BEAT PASS system rigid, with lots of requirements?' : 'BEAT PASS 系統會不會設定得很死板？要求一堆？'}
+                {isEn ? 'Is the BEAT PASS system rigid, with lots of requirements?' : 'BEAT PASS 系統會不會設定得很死板？要求一堆？'}
               </h3>
               <p className="text-base font-semibold text-[#141413] leading-relaxed">
                 {isEn
-                  ? 'No. BEAT PASS is designed for flexible partnership, not to make venues change how they operate.'
-                  : '不會。BEAT PASS 的設計理念是彈性合作，而不是要求場館改變原有的經營方式。'}
+                  ? 'No. BEAT PASS is designed for flexible partnership, not to make venues change how they operate.'
+                  : '不會。BEAT PASS 的設計理念是彈性合作，而不是要求場館改變原有的經營方式。'}
               </p>
               <p className="text-sm text-[#4A4A46] leading-relaxed mt-3">
                 {isEn
@@ -692,7 +692,7 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
-                { badge: isEn ? 'Shared platform rules' : '平台統一規範', title: isEn ? 'BEAT PASS handles' : 'BEAT PASS 負責', items: beatDuties, venue: false, Icon: ShieldCheck },
+                { badge: isEn ? 'Shared platform rules' : '平台統一規範', title: isEn ? 'BEAT PASS handles' : 'BEAT PASS 負責', items: beatDuties, venue: false, Icon: ShieldCheck },
                 { badge: isEn ? 'Set by the venue' : '場館自主設定', title: isEn ? 'The venue decides' : '場館自行決定', items: venueChoices, venue: true, Icon: Building2 },
               ].map((c) => (
                 <div key={c.title} className={`h-full p-6 border ${c.venue ? 'bg-[#FFF6EA] border-[#FF9F1C]/50' : 'bg-[#FAF9F6] border-[#E5E5DF]'}`}>
@@ -718,13 +718,13 @@ export const VenueConcerns: React.FC<VenueSectionProps> = ({ isEn }) => {
           <div className="mt-12">
             <p className="text-sm font-semibold text-[#141413] mb-1">
               {isEn
-                ? 'Every venue runs differently. BEAT PASS shouldn’t hold all partners to one set of rules.'
-                : '每間場館的營運方式都不同，BEAT PASS 不應該用同一套規則限制所有合作夥伴。'}
+                ? 'Every venue runs differently. BEAT PASS shouldn’t hold all partners to one set of rules.'
+                : '每間場館的營運方式都不同，BEAT PASS 不應該用同一套規則限制所有合作夥伴。'}
             </p>
             <p className="text-xs text-[#7A7A74] leading-relaxed">
               {isEn
-                ? '* For example, a climbing gym can open only weekday-afternoon taster sessions; a yoga studio can open only selected classes; a gym can set how many BEAT PASS visits it accepts each day.'
-                : '* 例如，攀岩館可以只開放平日下午的體驗入場；瑜伽教室可以只開放指定課程；健身房則可以設定每天可供 BEAT PASS 使用的名額。'}
+                ? '* For example, a climbing gym can open only weekday-afternoon taster sessions; a yoga studio can open only selected classes; a gym can set how many BEAT PASS visits it accepts each day.'
+                : '* 例如，攀岩館可以只開放平日下午的體驗入場；瑜伽教室可以只開放指定課程；健身房則可以設定每天可供 BEAT PASS 使用的名額。'}
             </p>
           </div>
 
@@ -745,8 +745,8 @@ export const VenueExtraIncome: React.FC<VenueSectionProps> = ({ isEn }) => {
       icon: Laptop,
       title: isEn ? 'Digital nomads' : '數位遊牧工作者',
       desc: isEn
-        ? 'People who work from different cities won’t sign a long contract with one gym. With BEAT PASS, they can find and book your venue wherever they are.'
-        : '在不同城市移動工作的人，不會綁單一場館的長約。用 BEAT PASS，他們走到哪裡都能找到並預約你的場館。',
+        ? 'People who work from different cities won’t sign a long contract with one gym. With BEAT PASS, they can find and book your venue wherever they are.'
+        : '在不同城市移動工作的人，不會綁單一場館的長約。用 BEAT PASS，他們走到哪裡都能找到並預約你的場館。',
     },
     {
       icon: Shuffle,
@@ -766,8 +766,8 @@ export const VenueExtraIncome: React.FC<VenueSectionProps> = ({ isEn }) => {
       icon: Plane,
       title: isEn ? 'Travel operators' : '旅遊業者',
       desc: isEn
-        ? 'Travellers on short stays can book a workout or class through BEAT PASS, adding visitors who would otherwise never find you.'
-        : '短期停留的旅客，也能透過 BEAT PASS 在行程中預約運動或課程，帶來原本找不到你的客人。',
+        ? 'Travellers on short stays can book a workout or class through BEAT PASS, adding visitors who would otherwise never find you.'
+        : '短期停留的旅客，也能透過 BEAT PASS 在行程中預約運動或課程，帶來原本找不到你的客人。',
     },
   ];
   return (
@@ -778,8 +778,8 @@ export const VenueExtraIncome: React.FC<VenueSectionProps> = ({ isEn }) => {
         </h2>
         <p className="text-sm text-[#6C6C66] mb-8 max-w-[42em] leading-relaxed">
           {isEn
-            ? 'These are people who usually don’t buy a single-venue membership. When they visit through BEAT PASS, your venue receives its share of the revenue each month.'
-            : '這些人通常不會買單一場館的會籍。他們透過 BEAT PASS 來你這裡運動，場館每月就能分到收入。'}
+            ? 'These are people who usually don’t buy a single-venue membership. When they visit through BEAT PASS, your venue receives its share of the revenue each month.'
+            : '這些人通常不會買單一場館的會籍。他們透過 BEAT PASS 來你這裡運動，場館每月就能分到收入。'}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {sources.map((x) => (

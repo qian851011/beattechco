@@ -16,7 +16,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
     {
       icon: UserPlus,
       title: isEn ? 'Sign up' : '註冊會員',
-      desc: isEn ? 'Open the BEAT PASS app and sign up with your phone.' : '打開 BEAT PASS App，用手機註冊。',
+      desc: isEn ? 'Open the BEAT PASS app and sign up with your phone.' : '打開 BEAT PASS App，用手機註冊。',
     },
     {
       icon: CreditCard,
@@ -34,10 +34,10 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
     },
     {
       icon: QrCode,
-      title: isEn ? 'Show your QR code' : '出示 QR Code 入場',
+      title: isEn ? 'Show your QR code' : '出示 QR Code 入場',
       desc: isEn
         ? 'Show the dynamic QR code on your phone at the front desk. Scan and go.'
-        : '到櫃檯出示手機上的動態 QR Code，掃了就進。',
+        : '到櫃檯出示手機上的動態 QR Code，掃了就進。',
     },
     {
       icon: Coins,
@@ -125,7 +125,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
             <div key={active} className="bp-anim px-4 pt-2" style={{ animation: 'bp-pop .45s ease-out' }}>
               {active === 0 && (
                 <div className="space-y-3">
-                  <div className="text-sm font-bold text-[#141413]">{isEn ? 'Welcome to BEAT PASS' : '歡迎加入 BEAT PASS'}</div>
+                  <div className="text-sm font-bold text-[#141413]">{isEn ? 'Welcome to BEAT PASS' : '歡迎加入 BEAT PASS'}</div>
                   <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-xs text-[#9A9A94]">{isEn ? 'Phone number' : '手機號碼'}</div>
                   <div className="h-9 bg-white border border-[#E5E5DF] px-3 flex items-center text-xs text-[#9A9A94]">{isEn ? 'Verification code' : '驗證碼'}</div>
                   <div className="h-9 bg-[#FF9F1C] text-[#141413] text-xs font-bold flex items-center justify-center">{isEn ? 'Sign up' : '註冊'}</div>
@@ -179,7 +179,7 @@ export const HowItWorksFlow: React.FC<HowItWorksFlowProps> = ({ isEn }) => {
                     </div>
                     <span className="bp-anim absolute left-1 right-1 h-0.5 bg-[#FF9F1C] shadow-[0_0_8px_#FF9F1C]" style={{ animation: 'bp-scan 1.8s ease-in-out infinite' }} />
                   </div>
-                  <div className="text-xs text-[#6C6C66] mt-3">{isEn ? 'Dynamic code · refreshes automatically' : '動態 QR Code・自動更新'}</div>
+                  <div className="text-xs text-[#6C6C66] mt-3">{isEn ? 'Dynamic code · refreshes automatically' : '動態 QR Code・自動更新'}</div>
                 </div>
               )}
               {active === 4 && (

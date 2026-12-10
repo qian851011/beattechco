@@ -63,8 +63,8 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
     : ['每月結算一次：當月結束的會員卡效期、當月完成的課程，次月 1 日結算。', '次月 10 日左右撥款到場館指定帳戶，遇假日順延。', '當月金額未滿 500 元，累積到下個月一起撥。', '匯款手續費從撥款金額扣除，明細會列出來。', '已撥款後才發生的會員退款由 BEAT 吸收，不向場館扣回。', '場館依每次撥款金額開立發票；免用統一發票的商號提供收據。'];
 
   const rules = isEn
-    ? ['The member card covers the areas you open to members, not classes or private coaching. Coaching-only areas can stay closed.', 'Treat BEAT PASS members the same as your own members and walk-in customers.', 'Give members a discount on classes paid in cash (we suggest 10% off), or let them book with points.', 'Scan the member’s dynamic QR code at check-in. One check-in per member per venue per day; members can visit up to 3 venues a day.', 'Check that the name and photo in the app match the person. If someone else is using the card, refuse entry and report it in the portal within 24 hours.', 'During opening hours, set member capacity to at least 55% of your venue’s maximum occupancy. You can lower it for repairs, private events or emergencies.', 'Carry public liability insurance and provide a copy of the policy when signing.', 'Give 30 days’ notice before leaving the platform or closing.']
-    : ['會員卡只包含場館開放給會員的空間，不含團體課與私人教練課；教練教學專用區可以不開放。', '對 BEAT PASS 會員的服務，要和自家會員、單次顧客一樣。', '會員用現金上課時給課程折扣（建議九折），或讓會員用點數預約。', '入場時掃會員手機上的動態 QR Code。同一會員每天在同一場館限核銷 1 次，每天最多去 3 家場館。', '核對 App 上的姓名、照片是否為本人。發現冒用時拒絕入場，並在 24 小時內從後台通報。', '營業時間內，開放給會員的名額不低於場館最大容留人數的 55%；設備維修、包場或緊急狀況可以暫時調降。', '投保公共意外責任險，簽約時提供保單影本。', '退出平台或停止營業，要在 30 天前通知。'];
+    ? ['The member card covers the areas you open to members, not classes or private coaching. Coaching-only areas can stay closed.', 'Treat BEAT PASS members the same as your own members and walk-in customers.', 'Give members a discount on classes paid in cash (we suggest 10% off), or let them book with points.', 'Scan the member’s dynamic QR code at check-in. One check-in per member per venue per day; members can visit up to 3 venues a day.', 'Check that the name and photo in the app match the person. If someone else is using the card, refuse entry and report it in the portal within 24 hours.', 'During opening hours, set member capacity to at least 55% of your venue’s maximum occupancy. You can lower it for repairs, private events or emergencies.', 'Carry public liability insurance and provide a copy of the policy when signing.', 'Give 30 days’ notice before leaving the platform or closing.']
+    : ['會員卡只包含場館開放給會員的空間，不含團體課與私人教練課；教練教學專用區可以不開放。', '對 BEAT PASS 會員的服務，要和自家會員、單次顧客一樣。', '會員用現金上課時給課程折扣（建議九折），或讓會員用點數預約。', '入場時掃會員手機上的動態 QR Code。同一會員每天在同一場館限核銷 1 次，每天最多去 3 家場館。', '核對 App 上的姓名、照片是否為本人。發現冒用時拒絕入場，並在 24 小時內從後台通報。', '營業時間內，開放給會員的名額不低於場館最大容留人數的 55%；設備維修、包場或緊急狀況可以暫時調降。', '投保公共意外責任險，簽約時提供保單影本。', '退出平台或停止營業，要在 30 天前通知。'];
 
   const contractTerms = isEn
     ? ['Plan A is month-to-month and can be upgraded to Plan B at any time. Plan B can be billed monthly or annually and can be terminated at any time, except during the honeymoon period. Venues that choose annual billing and receive the founding-venue honeymoon period (first annual contract year only) cannot terminate at any time during it; they can only request termination from 15 days before it ends, and a refund is made under the contract terms. We email 15 days before the honeymoon period ends. If the venue does not request termination, billing starts under the contract terms.', 'Contracts renew automatically on the same terms unless either side says otherwise within 30 days of the end.', 'Plan B is billed to a credit card linked in the portal, monthly or annually as you chose. If a payment fails, you have 7 days to update your card before portal access is paused.', 'The portal only shows the member data needed for booking and check-in: name, photo, membership validity and booking status. It may not be used for marketing or kept elsewhere.', 'All terms are set out in the signed contract, including settlement and payout dates.']
@@ -82,15 +82,15 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
               <span>{isEn ? 'Venue Management System' : '場館管理系統'}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#141413] tracking-tight leading-tight">
-              {isEn ? 'BEAT PASS Venue Management System' : 'BEAT PASS 場館管理系統'}
+              {isEn ? 'BEAT PASS Venue Management System' : 'BEAT PASS 場館管理系統'}
               <span className="block text-2xl sm:text-3xl font-medium text-[#5C5C58] mt-2">
-                {isEn ? 'QR check-in, online booking, and new visitors for your venue.' : 'QR Code 入場、線上預約，也幫場館帶來新客人。'}
+                {isEn ? 'QR check-in, online booking, and new visitors for your venue.' : 'QR Code 入場、線上預約，也幫場館帶來新客人。'}
               </span>
             </h1>
             <p className="text-sm sm:text-base text-[#6C6C66] leading-relaxed pt-2">
               {isEn
-                ? 'BEAT PASS is the cross-venue fitness membership service built by BEAT Technology Co., Ltd. For gyms, yoga studios, bouldering gyms, pilates and performance training venues, it brings new active customers and provides digital check-in and management tools that lighten front-desk and admin work.'
-                : 'BEAT PASS 是比忒科技有限公司（BEAT Technology Co., Ltd.）打造的跨場域運動會員服務。對健身房、瑜伽教室、抱石攀岩館、皮拉提斯與專業體能訓練場館來說，BEAT PASS 一方面帶來新的運動客源，一方面提供數位核驗與管理工具，降低櫃檯與行政負擔。'}
+                ? 'BEAT PASS is the cross-venue fitness membership service built by BEAT Technology Co., Ltd. For gyms, yoga studios, bouldering gyms, pilates and performance training venues, it brings new active customers and provides digital check-in and management tools that lighten front-desk and admin work.'
+                : 'BEAT PASS 是比忒科技有限公司（BEAT Technology Co., Ltd.）打造的跨場域運動會員服務。對健身房、瑜伽教室、抱石攀岩館、皮拉提斯與專業體能訓練場館來說，BEAT PASS 一方面帶來新的運動客源，一方面提供數位核驗與管理工具，降低櫃檯與行政負擔。'}
             </p>
           </div>
         </div>
@@ -201,7 +201,7 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
       <VenueSteps isEn={isEn} />
 
 
-      {/* 場館常見問答（Q／A，與 BEAT PASS 頁「場館」分頁共用） */}
+      {/* 場館常見問答（Q／A，與 BEAT PASS 頁「場館」分頁共用） */}
       <VenueFaqAccordion isEn={isEn} />
 
       <VenueInquiry isEn={isEn} onContact={() => onNavigate('contact', '系統服務')} />

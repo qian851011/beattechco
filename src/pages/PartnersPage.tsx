@@ -60,8 +60,8 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
             </h2>
             <p className="text-xs sm:text-sm text-[#6C6C66] max-w-2xl leading-relaxed mb-8">
               {isEn
-                ? 'When BEAT PASS members find your venue, it is the start of changing how people move. Join us and let’s get better together.'
-                : 'BEAT PASS 會員找到你的場館，這將是改變運動生態的開始，加入我們，一起變得更好。'}
+                ? 'When BEAT PASS members find your venue, it is the start of changing how people move. Join us and let’s get better together.'
+                : 'BEAT PASS 會員找到你的場館，這將是改變運動生態的開始，加入我們，一起變得更好。'}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 mb-8 text-xs text-[#4A4A46]">
@@ -75,10 +75,10 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
               </div>
               <div className="p-4 bg-[#FAF9F6] border border-[#E5E5DF]">
                 <div className="font-bold text-[#141413] mb-1">
-                  {isEn ? 'QR check-in' : 'QR Code 入場'}
+                  {isEn ? 'QR check-in' : 'QR Code 入場'}
                 </div>
                 <div className="text-[#6C6C66]">
-                  {isEn ? 'Scan the member’s phone at the front desk. No paper sign-in.' : '櫃檯掃會員手機上的 QR Code，不用紙本簽到。'}
+                  {isEn ? 'Scan the member’s phone at the front desk. No paper sign-in.' : '櫃檯掃會員手機上的 QR Code，不用紙本簽到。'}
                 </div>
               </div>
               <div className="p-4 bg-[#FAF9F6] border border-[#E5E5DF]">
@@ -86,7 +86,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
                   {isEn ? 'Venue listing' : '場館介紹'}
                 </div>
                 <div className="text-[#6C6C66]">
-                  {isEn ? 'Your venue gets a listing in BEAT PASS and on our websites.' : '場館會有自己的介紹，出現在 BEAT PASS 和我們的網站上。'}
+                  {isEn ? 'Your venue gets a listing in BEAT PASS and on our websites.' : '場館會有自己的介紹，出現在 BEAT PASS 和我們的網站上。'}
                 </div>
               </div>
               <div className="p-4 bg-[#FAF9F6] border border-[#E5E5DF]">
@@ -94,7 +94,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
                   {isEn ? 'Venue backend' : '場館後台'}
                 </div>
                 <div className="text-[#6C6C66]">
-                  {isEn ? 'See BEAT PASS check-ins and bookings in BEAT Partner Portal.' : '在 BEAT Partner Portal 查看 BEAT PASS 會員的入場與預約紀錄。'}
+                  {isEn ? 'See BEAT PASS check-ins and bookings in BEAT Partner Portal.' : '在 BEAT Partner Portal 查看 BEAT PASS 會員的入場與預約紀錄。'}
                 </div>
               </div>
               <div className="p-4 bg-[#FAF9F6] border border-[#E5E5DF]">
@@ -223,8 +223,8 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
             </h2>
             <p className="text-xs sm:text-sm text-[#6C6C66] max-w-2xl leading-relaxed mb-8">
               {isEn
-                ? 'If your company wants to get employees moving, BEAT PASS can serve as an employee fitness benefit. Let’s talk.'
-                : '如果你的公司想讓員工動起來，可以用 BEAT PASS 作為員工運動福利，歡迎跟我們聊。'}
+                ? 'If your company wants to get employees moving, BEAT PASS can serve as an employee fitness benefit. Let’s talk.'
+                : '如果你的公司想讓員工動起來，可以用 BEAT PASS 作為員工運動福利，歡迎跟我們聊。'}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 mb-8 text-xs text-[#4A4A46]">
@@ -233,7 +233,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
                   {isEn ? 'Employee fitness benefit' : '員工運動福利'}
                 </div>
                 <div className="text-[#6C6C66]">
-                  {isEn ? 'BEAT PASS memberships as an employee fitness benefit.' : '以 BEAT PASS 會員作為員工運動福利。'}
+                  {isEn ? 'BEAT PASS memberships as an employee fitness benefit.' : '以 BEAT PASS 會員作為員工運動福利。'}
                 </div>
               </div>
               <div className="p-4 bg-[#FAF9F6] border border-[#E5E5DF]">
@@ -319,7 +319,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
                   {isEn ? 'App development' : 'App 開發'}
                 </div>
                 <div className="text-[#6C6C66]">
-                  {isEn ? 'Mobile and cross-platform apps. Our own BEAT PASS member app is built and run this way.' : '手機與跨平台 App。我們自己的 BEAT PASS 會員 App，就是這樣開發與維運的。'}
+                  {isEn ? 'Mobile and cross-platform apps. Our own BEAT PASS member app is built and run this way.' : '手機與跨平台 App。我們自己的 BEAT PASS 會員 App，就是這樣開發與維運的。'}
                 </div>
               </div>
 
@@ -362,8 +362,8 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigate, language
 
             <p className="text-xs text-[#6C6C66] leading-relaxed mb-8">
               {isEn
-                ? 'For reference: the BEAT PASS member app, the BEAT Partner Portal venue backend and our websites are all built and run by us.'
-                : '參考：BEAT PASS 會員 App、場館後台 BEAT Partner Portal 與官方網站，都是我們自己開發與維運。'}
+                ? 'For reference: the BEAT PASS member app, the BEAT Partner Portal venue backend and our websites are all built and run by us.'
+                : '參考：BEAT PASS 會員 App、場館後台 BEAT Partner Portal 與官方網站，都是我們自己開發與維運。'}
             </p>
 
             <button

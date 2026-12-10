@@ -68,7 +68,7 @@ export const NewsPage: React.FC<NewsPageProps> = ({ language, initialArticles, i
   const categories: { id: NewsCategory; labelZh: string; labelEn: string }[] = [
     { id: 'All', labelZh: '全部消息', labelEn: 'All' },
     { id: 'Company', labelZh: '公司動態', labelEn: 'Company' },
-    { id: 'BEAT PASS', labelZh: 'BEAT PASS', labelEn: 'BEAT PASS' },
+    { id: 'BEAT PASS', labelZh: 'BEAT PASS', labelEn: 'BEAT PASS' },
     { id: 'Partnership', labelZh: '合作夥伴', labelEn: 'Partnership' },
     { id: 'Commerce', labelZh: '運動生活電商', labelEn: 'Commerce' },
     { id: 'Technology', labelZh: '科技創新', labelEn: 'Technology' }

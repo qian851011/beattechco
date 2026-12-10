@@ -86,7 +86,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
                   <span className="w-2 h-2 bg-[#FF9F1C]" />
-                  <span>BEAT PASS OFFICIAL</span>
+                  <span>BEAT PASS OFFICIAL</span>
                   <span className="text-[#C4C4BC]">/</span>
                   <span>{isEn ? 'A BEAT Technology Product' : '比忒科技產品'}</span>
                 </div>
@@ -103,8 +103,8 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
             </h1>
             <p className="text-base sm:text-lg text-[#6C6C66] leading-relaxed">
               {isEn
-                ? 'BEAT PASS is BEAT Technology’s cross-venue membership. One digital member card gets you into different kinds of sports venues, so you can pick by your schedule and what you feel like doing.'
-                : 'BEAT PASS 是比忒科技的跨場館會員服務。一張數位會員卡，可以去不同類型的運動場館，依自己的時間和興趣選。'}
+                ? 'BEAT PASS is BEAT Technology’s cross-venue membership. One digital member card gets you into different kinds of sports venues, so you can pick by your schedule and what you feel like doing.'
+                : 'BEAT PASS 是比忒科技的跨場館會員服務。一張數位會員卡，可以去不同類型的運動場館，依自己的時間和興趣選。'}
             </p>
           </div>
         </div>
@@ -113,7 +113,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
       {/* 分頁：用戶／場館 */}
       <div id="audience-tabs" className="sticky top-[68px] z-30 bg-[#F7F7F5]/95 backdrop-blur-sm border-b border-[#E5E5DF] scroll-mt-[68px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div role="tablist" aria-label={isEn ? 'BEAT PASS for' : 'BEAT PASS 給誰'} className="flex justify-center">
+          <div role="tablist" aria-label={isEn ? 'BEAT PASS for' : 'BEAT PASS 給誰'} className="flex justify-center">
             {([
               ['members', isEn ? 'For Members' : '用戶'],
               ['venues', isEn ? 'For Venues' : '場館'],
@@ -139,13 +139,13 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
 
       {/* ===== 用戶 ===== */}
       <div role="tabpanel" hidden={audience !== 'members'}>
-      {/* 2. WHAT IS BEAT PASS & 3. WHY BEAT PASS */}
+      {/* 2. WHAT IS BEAT PASS & 3. WHY BEAT PASS */}
       <section className="py-12 sm:py-20 border-b border-[#E5E5DF] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
-                01 / WHAT IS BEAT PASS?
+                01 / WHAT IS BEAT PASS?
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413]">
                 {isEn ? 'One Membership, More Than One Venue' : '一個會員，不只一間場館'}
@@ -157,18 +157,18 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               </p>
               <p className="text-sm text-[#6C6C66] leading-relaxed">
                 {isEn
-                  ? 'That is why we made BEAT PASS: one account for many venues, so you can work out wherever fits your day.'
-                  : '所以我們做了 BEAT PASS：一個帳號就能去不同場館，在哪裡方便就在哪裡運動。'}
+                  ? 'That is why we made BEAT PASS: one account for many venues, so you can work out wherever fits your day.'
+                  : '所以我們做了 BEAT PASS：一個帳號就能去不同場館，在哪裡方便就在哪裡運動。'}
               </p>
             </div>
 
             <div className="lg:col-span-6">
               <div className="p-8 bg-[#FAF9F6] border border-[#E5E5DF] space-y-6">
                 <div className="text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider">
-                  02 / WHY BEAT PASS?
+                  02 / WHY BEAT PASS?
                 </div>
                 <h3 className="text-xl font-bold text-[#141413]">
-                  {isEn ? 'Why Choose BEAT PASS?' : '為什麼選擇 BEAT PASS？'}
+                  {isEn ? 'Why Choose BEAT PASS?' : '為什麼選擇 BEAT PASS？'}
                 </h3>
 
                 <div className="space-y-4">
@@ -200,10 +200,10 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     <CheckCircle2 className="w-5 h-5 text-[#FF9F1C] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-sm font-bold text-[#141413]">
-                        {isEn ? 'QR Code Entry' : 'QR Code 入場'}
+                        {isEn ? 'QR Code Entry' : 'QR Code 入場'}
                       </div>
                       <div className="text-xs text-[#6C6C66] mt-0.5">
-                        {isEn ? 'Show the QR code on your phone at the front desk to get in.' : '在櫃檯出示手機 QR Code 就能入場。'}
+                        {isEn ? 'Show the QR code on your phone at the front desk to get in.' : '在櫃檯出示手機 QR Code 就能入場。'}
                       </div>
                     </div>
                   </div>
@@ -225,7 +225,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               {isEn ? 'Venue Types' : '場館類型'}
             </h2>
             <p className="text-sm text-[#6C6C66] mt-2">
-              {isEn ? 'Pick a type to see which venues are on BEAT PASS:' : '點選類型，看看 BEAT PASS 有哪些場館：'}
+              {isEn ? 'Pick a type to see which venues are on BEAT PASS:' : '點選類型，看看 BEAT PASS 有哪些場館：'}
             </p>
           </div>
 
@@ -307,68 +307,68 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
 
           <HowItWorksFlow isEn={isEn} />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="align-grid grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Feature 1: Digital Membership */}
-            <div className="p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
-              <div>
+            <div className="align-card align-rows-5 p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all">
                 <div className="w-10 h-10 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-4 shadow-2xs">
                   <Smartphone className="w-5 h-5" />
                 </div>
                 <div className="text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-1">
                   05 / MEMBERSHIP
                 </div>
-                <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Digital Pass' : '數位會員憑證'}</h3>
+                <div>
+                  <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Digital Pass' : '數位會員憑證'}</h3>
+                </div>
                 <p className="text-xs text-[#6C6C66] leading-relaxed">
                   {isEn
                     ? 'No physical card. Your membership, expiry date and rewards are all in the app.'
                     : '不用實體卡。會員資格、到期日和回饋，都在 App 裡查得到。'}
                 </p>
-              </div>
               <div className="mt-4 pt-4 border-t border-[#E5E5DF]/60 text-xs font-medium text-[#FF9F1C]">
                 {isEn ? '✓ Your phone is your member card' : '✓ 手機就是會員卡'}
               </div>
             </div>
 
-            {/* Feature 2: QR Code Entry */}
-            <div className="p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
-              <div>
+            {/* Feature 2: QR Code Entry */}
+            <div className="align-card align-rows-5 p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all">
                 <div className="w-10 h-10 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-4 shadow-2xs">
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div className="text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-1">
                   06 / INSTANT ENTRY
                 </div>
-                <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Seamless QR Entry' : '即時 QR Code 入場'}</h3>
+                <div>
+                  <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Seamless QR Entry' : '即時 QR Code 入場'}</h3>
+                </div>
                 <p className="text-xs text-[#6C6C66] leading-relaxed">
                   {isEn
                     ? 'At the venue, show the dynamic QR code on your phone and the front desk scans you in.'
-                    : '到了場館，出示手機上的動態 QR Code，櫃檯掃一下就能進場。'}
+                    : '到了場館，出示手機上的動態 QR Code，櫃檯掃一下就能進場。'}
                 </p>
-              </div>
               <div className="mt-4 pt-4 border-t border-[#E5E5DF]/60 text-xs font-medium text-[#FF9F1C]">
                 {isEn ? '✓ Scan and go' : '✓ 掃了就進'}
               </div>
             </div>
 
             {/* Feature 3: Online Class Booking */}
-            <div className="p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
-              <div>
+            <div className="align-card align-rows-5 p-6 bg-[#FAF9F6] border border-[#E5E5DF] hover:border-[#FF9F1C] transition-all">
                 <div className="w-10 h-10 bg-white border border-[#E5E5DF] flex items-center justify-center text-[#FF9F1C] mb-4 shadow-2xs">
                   <CalendarCheck className="w-5 h-5" />
                 </div>
                 <div className="text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider mb-1">
                   07 / CLASS BOOKING
                 </div>
-                <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Class Booking' : '預約課程'}</h3>
-                <div className="text-xs font-semibold text-[#FF9F1C] mb-2">
-                  {isEn ? 'Online Schedules at a Glance' : '線上預約一目了然'}
+                <div>
+                  <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Class Booking' : '預約課程'}</h3>
+                  <div className="text-xs font-semibold text-[#FF9F1C] mb-2">
+                    {isEn ? 'Online Schedules at a Glance' : '線上預約一目了然'}
+                  </div>
                 </div>
                 <p className="text-xs text-[#6C6C66] leading-relaxed">
                   {isEn
                     ? 'See class schedules, instructors and open spots across venues, and book right in the app.'
                     : '不同場館的課表、老師和剩餘名額都看得到，直接在 App 預約。'}
                 </p>
-              </div>
               <div className="mt-4 pt-4 border-t border-[#E5E5DF]/60 text-xs font-medium text-[#FF9F1C]">
                 {isEn ? '✓ Open spots & schedules' : '✓ 名額與課表'}
               </div>
@@ -398,10 +398,9 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
           </div>
 
           {/* 3 Pillars Deep-Dive Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="align-grid grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
             {/* Asset 1: 會員卡 */}
-            <div className="bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
-              <div>
+            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all">
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
                   <div className="w-20 h-10 bg-white border border-[#E5E5DF] p-1 shadow-2xs flex items-center justify-center">
                     <BeatLogo variant="icon" className="w-full h-full border-0" />
@@ -411,35 +410,36 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-[#141413] mb-1">
-                  {isEn ? '01. Digital Member Pass' : '01. 數位會員卡'}
-                </h3>
-                <div className="text-xs text-[#7A7A74] mb-6">BEAT PASS Universal Member Pass</div>
+                <div>
+                  <h3 className="text-xl font-bold text-[#141413] mb-1">
+                    {isEn ? '01. Digital Member Pass' : '01. 數位會員卡'}
+                  </h3>
+                  <div className="text-xs text-[#7A7A74] mb-6">BEAT PASS Universal Member Pass</div>
+                </div>
 
-                <div className="space-y-4 text-xs text-[#4A4A46] leading-relaxed">
-                  <div className="p-3.5 bg-[#FAF9F6] border border-[#E5E5DF]">
-                    <span className="font-bold text-[#141413] block mb-1 text-xs">
-                      🎯 {isEn ? 'What is it for? (Core Purpose)' : '幹嘛用？（核心用途）'}
+                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">🎯</span>
+                      <span>{isEn ? 'What is it for?' : '幹嘛用？'}</span>
                     </span>
                     <span className="text-[#5C5C58]">
                       {isEn
                         ? 'Your membership. Use the dynamic QR code to enter partner venues.'
-                        : '你的會員資格。用動態 QR Code 進出合作場館。'}
+                        : '你的會員資格。用動態 QR Code 進出合作場館。'}
                     </span>
                   </div>
 
-                  <div className="p-3.5 bg-[#FAF9F6] border border-[#E5E5DF]">
-                    <span className="font-bold text-[#141413] block mb-1 text-xs">
-                      📍 {isEn ? 'Where is it used? (Applicable Spaces)' : '在哪裡使用？（適用場景）'}
+                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">📍</span>
+                      <span>{isEn ? 'Where is it used?' : '在哪裡使用？'}</span>
                     </span>
                     <span className="text-[#5C5C58]">
                       {isEn
-                        ? 'At BEAT PASS partner venues. Show the QR code on your phone at the front desk.'
-                        : '在 BEAT PASS 合作場館，到櫃檯出示手機 QR Code。'}
+                        ? 'At BEAT PASS partner venues. Show the QR code on your phone at the front desk.'
+                        : '在 BEAT PASS 合作場館，到櫃檯出示手機 QR Code。'}
                     </span>
                   </div>
-                </div>
-              </div>
 
               <div className="mt-6 pt-4 border-t border-[#F0F0EB] text-xs text-[#7A7A74]">
                 <strong>{isEn ? 'When to use: ' : '使用時機：'}</strong>
@@ -448,8 +448,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
             </div>
 
             {/* Asset 2: 點數 */}
-            <div className="bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
-              <div>
+            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all">
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
                   <div className="w-10 h-10 bg-[#FAF9F6] border border-[#E5E5DF] flex items-center justify-center text-[#141413]">
                     <Zap className="w-5 h-5 text-[#FF9F1C]" />
@@ -459,15 +458,17 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-[#141413] mb-1">
-                  {isEn ? '02. Pass Points / Credits' : '02. 運動點數'}
-                </h3>
-                <div className="text-xs text-[#7A7A74] mb-6">Pass Points / Credits</div>
+                <div>
+                  <h3 className="text-xl font-bold text-[#141413] mb-1">
+                    {isEn ? '02. Pass Points / Credits' : '02. 運動點數'}
+                  </h3>
+                  <div className="text-xs text-[#7A7A74] mb-6">Pass Points / Credits</div>
+                </div>
 
-                <div className="space-y-4 text-xs text-[#4A4A46] leading-relaxed">
-                  <div className="p-3.5 bg-[#FAF9F6] border border-[#E5E5DF]">
-                    <span className="font-bold text-[#141413] block mb-1 text-xs">
-                      🎯 {isEn ? 'What is it for? (Core Purpose)' : '幹嘛用？（核心用途）'}
+                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">🎯</span>
+                      <span>{isEn ? 'What is it for?' : '幹嘛用？'}</span>
                     </span>
                     <span className="text-[#5C5C58]">
                       {isEn
@@ -476,18 +477,17 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     </span>
                   </div>
 
-                  <div className="p-3.5 bg-[#FAF9F6] border border-[#E5E5DF]">
-                    <span className="font-bold text-[#141413] block mb-1 text-xs">
-                      📍 {isEn ? 'Where is it used? (Applicable Spaces)' : '在哪裡使用？（適用場景）'}
+                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">📍</span>
+                      <span>{isEn ? 'Where is it used?' : '在哪裡使用？'}</span>
                     </span>
                     <span className="text-[#5C5C58]">
                       {isEn
-                        ? 'Used when booking classes on BEAT PASS, such as group classes, reformer Pilates or bouldering sessions.'
-                        : '在 BEAT PASS 預約課程時使用，例如團體課、器械皮拉提斯、抱石體驗等。'}
+                        ? 'Used when booking classes on BEAT PASS, such as group classes, reformer Pilates or bouldering sessions.'
+                        : '在 BEAT PASS 預約課程時使用，例如團體課、器械皮拉提斯、抱石體驗等。'}
                     </span>
                   </div>
-                </div>
-              </div>
 
               <div className="mt-6 pt-4 border-t border-[#F0F0EB] text-xs text-[#7A7A74]">
                 <strong>{isEn ? 'When to use: ' : '使用時機：'}</strong>
@@ -496,8 +496,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
             </div>
 
             {/* Asset 3: 啾啾幣 */}
-            <div className="bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all flex flex-col justify-between">
-              <div>
+            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all">
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
                   <div className="w-10 h-10 bg-[#FFF8EE] border border-[#FFD9A8] flex items-center justify-center text-[#FF9F1C]">
                     <Coins className="w-5 h-5" />
@@ -507,15 +506,17 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-[#141413] mb-1">
-                  {isEn ? '03. Chiu Chiu Coin' : '03. 啾啾幣'}
-                </h3>
-                <div className="text-xs text-[#7A7A74] mb-6">Chiu Chiu Coin (Proprietary Reward)</div>
+                <div>
+                  <h3 className="text-xl font-bold text-[#141413] mb-1">
+                    {isEn ? '03. Chiu Chiu Coin' : '03. 啾啾幣'}
+                  </h3>
+                  <div className="text-xs text-[#7A7A74] mb-6">Chiu Chiu Coin (Proprietary Reward)</div>
+                </div>
 
-                <div className="space-y-4 text-xs text-[#4A4A46] leading-relaxed">
-                  <div className="p-3.5 bg-[#FAF9F6] border border-[#E5E5DF]">
-                    <span className="font-bold text-[#141413] block mb-1 text-xs">
-                      🎯 {isEn ? 'What is it for? (Core Purpose)' : '幹嘛用？（核心用途）'}
+                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">🎯</span>
+                      <span>{isEn ? 'What is it for?' : '幹嘛用？'}</span>
                     </span>
                     <span className="text-[#5C5C58]">
                       {isEn
@@ -524,9 +525,10 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     </span>
                   </div>
 
-                  <div className="p-3.5 bg-[#FAF9F6] border border-[#E5E5DF]">
-                    <span className="font-bold text-[#141413] block mb-1 text-xs">
-                      📍 {isEn ? 'Where is it used? (Applicable Spaces)' : '在哪裡使用？（適用場景）'}
+                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">📍</span>
+                      <span>{isEn ? 'Where is it used?' : '在哪裡使用？'}</span>
                     </span>
                     <span className="text-[#5C5C58]">
                       {isEn
@@ -534,8 +536,6 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                         : '可兌換 App 公告的優惠券與活動；BEAT 商店開幕後，也能在商店使用。'}
                     </span>
                   </div>
-                </div>
-              </div>
 
               <div className="mt-6 pt-4 border-t border-[#F0F0EB] text-xs text-[#7A7A74]">
                 <strong>{isEn ? 'When to use: ' : '使用時機：'}</strong>
@@ -548,8 +548,8 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
           <div className="bg-gradient-to-br from-white via-[#FFFDF9] to-[#FFF8EE] border-2 border-[#FFD9A8] p-8 sm:p-10 shadow-sm relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF9F1C]/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="space-y-4 max-w-2xl">
+            <div className="relative z-10 promo-grid grid grid-cols-1 lg:items-center gap-8 lg:gap-12">
+              <div className="space-y-4 min-w-0">
                 <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FF9F1C] font-semibold uppercase tracking-wider bg-[#FFF4E5] border border-[#FF9F1C]/30 px-3 py-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{isEn ? 'New Member Offer' : '新會員優惠'}</span>
@@ -558,13 +558,13 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                 <h3 className="text-2xl sm:text-4xl font-extrabold text-[#141413] tracking-tight leading-snug">
                   {isEn
                     ? 'Join Us Today: Get 100 Chiu Chiu Coins + Chance to Win 100 Pass Points!'
-                    : '加入我們送「100 啾啾幣」，再享「抽 100 點」！'}
+                    : '加入我們送「100 啾啾幣」，再享「抽 100 點」！'}
                 </h3>
 
-                <p className="text-sm text-[#5C5C58] leading-relaxed">
+                <p className="wrap-keep text-sm text-[#5C5C58] leading-relaxed">
                   {isEn
-                    ? 'New BEAT PASS members can claim the offers below. Full terms are in the app.'
-                    : '新加入 BEAT PASS 的會員可以領取以下優惠，詳細規則以 App 公告為準。'}
+                    ? 'New BEAT PASS members can claim the offers below. Full terms are in the app.'
+                    : '新加入 BEAT PASS 的會員可以領取以下優惠，詳細規則以 App 公告為準。'}
                 </p>
 
                 {/* 2 Reward Callouts */}
@@ -589,7 +589,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     </div>
                     <div>
                       <div className="text-sm font-bold text-[#141413]">{isEn ? 'Draw: 100 Pass Points' : '加碼抽 100 運動點數'}</div>
-                      <div className="text-xs text-[#7A7A74] mt-0.5">
+                      <div className="wrap-normal text-xs text-[#7A7A74] mt-0.5">
                         {isEn
                           ? 'Points can be used to book classes at partner venues, such as Pilates or bouldering.'
                           : '點數可用來預約合作場館的課程，例如皮拉提斯、抱石體驗。'}
@@ -600,7 +600,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               </div>
 
               {/* Action Column */}
-              <div className="shrink-0 flex flex-col items-start lg:items-end gap-3">
+              <div className="flex flex-col items-start lg:items-center lg:justify-center lg:self-stretch gap-3 lg:pl-12 lg:border-l lg:border-[#FFD9A8]">
                 <a
                   href={BEAT_PASS_APP_URL}
                   target="_blank"
@@ -630,8 +630,8 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
           </h2>
           <p className="text-xs sm:text-sm text-[#6C6C66] max-w-xl mx-auto">
             {isEn
-              ? 'Join BEAT PASS and book your first session.'
-              : '加入 BEAT PASS，預約你的第一次。'}
+              ? 'Join BEAT PASS and book your first session.'
+              : '加入 BEAT PASS，預約你的第一次。'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button

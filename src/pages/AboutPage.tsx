@@ -49,8 +49,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
               {isEn ? 'From Movement to Ecosystem.' : '從運動出發，走向更大的生態。'}
               <span className="block max-w-2xl text-sm sm:text-base text-[#6C6C66] font-normal mt-1 leading-relaxed">
                 {isEn
-                  ? 'BEAT Technology is a tech company centered on technology, lifestyle, and industrial innovation. Starting from BEAT PASS, we continuously expand the diverse possibilities among membership services, sports venues, e-commerce, and digital technology.'
-                  : '比忒科技是一家以科技、生活與產業創新為核心的科技公司。我們從 BEAT PASS 出發，持續拓展會員服務、運動場館、電子商務與數位科技之間的多元可能性。'}
+                  ? 'BEAT Technology is a tech company centered on technology, lifestyle, and industrial innovation. Starting from BEAT PASS, we continuously expand the diverse possibilities among membership services, sports venues, e-commerce, and digital technology.'
+                  : '比忒科技是一家以科技、生活與產業創新為核心的科技公司。我們從 BEAT PASS 出發，持續拓展會員服務、運動場館、電子商務與數位科技之間的多元可能性。'}
               </span>
             </p>
           </div>
@@ -70,8 +70,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             <div className="mt-8 space-y-5 text-[#42423E] text-base leading-relaxed border-l-2 border-[#FF9F1C] pl-6 bg-[#FAF9F6] py-4 pr-4">
               <p>
                 {isEn
-                  ? 'BEAT Technology Co., Ltd. is a Taipei company. Our main product today is BEAT PASS: one membership for many fitness venues, with no long contracts and no signing up again at every gym.'
-                  : '比忒科技有限公司是一家台北的公司，目前主力產品是 BEAT PASS：一張跨場館的會員卡，不用綁約，也不用每到一間就重新入會。'}
+                  ? 'BEAT Technology Co., Ltd. is a Taipei company. Our main product today is BEAT PASS: one membership for many fitness venues, with no long contracts and no signing up again at every gym.'
+                  : '比忒科技有限公司是一家台北的公司，目前主力產品是 BEAT PASS：一張跨場館的會員卡，不用綁約，也不用每到一間就重新入會。'}
               </p>
               <p>
                 {isEn
@@ -223,7 +223,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                     <span className="text-[#6C6C66] leading-relaxed block">
                       {isEn
                         ? 'Book online, show a QR code, walk in.'
-                        : '線上預約、出示 QR Code、直接入場。'}
+                        : '線上預約、出示 QR Code、直接入場。'}
                     </span>
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                     <span className="text-[#6C6C66] leading-relaxed block">
                       {isEn
                         ? 'QR check-in and a venue backend, so the front desk spends less time on admin.'
-                        : '用 QR Code 入場和場館後台，讓櫃檯少一點行政工作。'}
+                        : '用 QR Code 入場和場館後台，讓櫃檯少一點行政工作。'}
                     </span>
                   </div>
                 </div>
@@ -275,8 +275,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
               </h4>
               <p className="text-xs sm:text-sm text-[#6C6C66] leading-relaxed">
                 {isEn
-                  ? 'We do not run gyms. We build the software that connects members and venues: the BEAT PASS app, the venue backend, and our websites.'
-                  : '我們不經營健身房，我們做的是連接會員和場館的軟體：BEAT PASS App、場館後台，以及這些網站。'}
+                  ? 'We do not run gyms. We build the software that connects members and venues: the BEAT PASS app, the venue backend, and our websites.'
+                  : '我們不經營健身房，我們做的是連接會員和場館的軟體：BEAT PASS App、場館後台，以及這些網站。'}
               </p>
             </div>
 
@@ -327,7 +327,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             </p>
           </div>
 
-          {/* Business 1: BEAT PASS */}
+          {/* Business 1: BEAT PASS */}
           <div className="subtle-interactive-card-lg p-8 sm:p-12 bg-white border border-[#E5E5DF] shadow-sm relative group">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
@@ -337,15 +337,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                     <span>Flagship Sports Product</span>
                   </div>
                   <h3 className="text-[35px] leading-[45px] font-extrabold text-[#141413] group-hover:text-[#FF9F1C] transition-colors duration-200">
-                    BEAT PASS
+                    BEAT PASS
                   </h3>
                   <div className="text-sm font-medium text-[#4A4A46]">
                     {isEn ? 'Cross-Venue Sports Membership & Digital Experience' : '跨場域運動體驗與數位會員服務'}
                   </div>
                   <p className="text-xs sm:text-sm text-[#6C6C66] leading-relaxed pt-2">
                     {isEn
-                      ? 'BEAT PASS is our main product: one digital membership for yoga, bouldering, Pilates, and performance training venues in the Taipei area.'
-                      : 'BEAT PASS 是比忒科技目前的主力產品：一張數位會員卡，可以使用合作的瑜伽、抱石、皮拉提斯與體能訓練場館，不用每間都重新入會。'}
+                      ? 'BEAT PASS is our main product: one digital membership for yoga, bouldering, Pilates, and performance training venues in the Taipei area.'
+                      : 'BEAT PASS 是比忒科技目前的主力產品：一張數位會員卡，可以使用合作的瑜伽、抱石、皮拉提斯與體能訓練場館，不用每間都重新入會。'}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-sm leading-[20px] text-[#4A4A46]">
@@ -355,7 +355,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                     </div>
                     <div className="group/feat flex items-center gap-2.5 p-1 -ml-1 rounded-xs hover:bg-[#FFF9F2]/70 transition-all duration-200 cursor-default">
                       <CheckCircle2 className="w-4 h-4 text-[#FF9F1C] shrink-0 group-hover/feat:scale-120 transition-transform duration-200" />
-                      <span className="group-hover/feat:text-[#141413] transition-colors">{isEn ? 'Instant QR Code Entry' : '即時 QR Code 快速核驗'}</span>
+                      <span className="group-hover/feat:text-[#141413] transition-colors">{isEn ? 'Instant QR Code Entry' : '即時 QR Code 快速核驗'}</span>
                     </div>
                     <div className="group/feat flex items-center gap-2.5 p-1 -ml-1 rounded-xs hover:bg-[#FFF9F2]/70 transition-all duration-200 cursor-default">
                       <CheckCircle2 className="w-4 h-4 text-[#FF9F1C] shrink-0 group-hover/feat:scale-120 transition-transform duration-200" />
@@ -373,7 +373,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                     onClick={() => onNavigate('beat-pass')}
                     className="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 text-base font-bold uppercase tracking-wider text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] active:scale-[0.97] hover:-translate-y-0.5 transition-all duration-200 ease-out cursor-pointer shadow-xs hover:shadow-lg hover:shadow-[#FF9F1C]/35 select-none touch-manipulation"
                   >
-                    <span>{isEn ? 'About BEAT PASS' : '看 BEAT PASS 介紹'}</span>
+                    <span>{isEn ? 'About BEAT PASS' : '看 BEAT PASS 介紹'}</span>
                     <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform duration-200 ease-out group-hover:translate-x-1.5" />
                   </button>
                 </div>
@@ -496,13 +496,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                   <p className="text-xs sm:text-sm text-[#6C6C66] leading-relaxed pt-2">
                     {isEn
                       ? 'We build and run the systems behind BEAT: dynamic QR check-in, online booking, and the venue backend BEAT Partner Portal.'
-                      : 'BEAT 背後的系統由我們開發與維運：動態 QR Code 入場、線上預約，以及場館後台 BEAT Partner Portal。'}
+                      : 'BEAT 背後的系統由我們開發與維運：動態 QR Code 入場、線上預約，以及場館後台 BEAT Partner Portal。'}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-sm leading-[20px] text-[#4A4A46]">
                     <div className="group/feat flex items-center gap-2.5 p-1 -ml-1 rounded-xs hover:bg-[#FFF9F2]/70 transition-all duration-200 cursor-default">
                       <CheckCircle2 className="w-4 h-4 text-[#8C8C85] group-hover/feat:text-[#FF9F1C] group-hover/feat:scale-120 transition-all duration-200 shrink-0" />
-                      <span className="group-hover/feat:text-[#141413] transition-colors">{isEn ? 'Dynamic QR check-in' : '動態 QR Code 入場'}</span>
+                      <span className="group-hover/feat:text-[#141413] transition-colors">{isEn ? 'Dynamic QR check-in' : '動態 QR Code 入場'}</span>
                     </div>
                     <div className="group/feat flex items-center gap-2.5 p-1 -ml-1 rounded-xs hover:bg-[#FFF9F2]/70 transition-all duration-200 cursor-default">
                       <CheckCircle2 className="w-4 h-4 text-[#8C8C85] group-hover/feat:text-[#FF9F1C] group-hover/feat:scale-120 transition-all duration-200 shrink-0" />
@@ -564,8 +564,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
             </h3>
             <p className="text-xs sm:text-sm text-[#6C6C66] max-w-xl mx-auto leading-relaxed">
               {isEn
-                ? 'BEAT Technology is a technology company driven by continuous innovation. In response to the maturing sports ecosystem, we created "BEAT PASS." Moving forward, we will continue to plan and incubate new digital products, smart sports hardware integrations, and corporate wellness services.'
-                : '比忒科技是一家持續創新的科技公司。隨著運動生態的成熟，我們創造了"BEAT PASS"後續也將持續規劃並孵化新的數位產品、智慧運動硬體整合與企業健康活力服務。'}
+                ? 'BEAT Technology is a technology company driven by continuous innovation. In response to the maturing sports ecosystem, we created "BEAT PASS." Moving forward, we will continue to plan and incubate new digital products, smart sports hardware integrations, and corporate wellness services.'
+                : '比忒科技是一家持續創新的科技公司。隨著運動生態的成熟，我們創造了"BEAT PASS"後續也將持續規劃並孵化新的數位產品、智慧運動硬體整合與企業健康活力服務。'}
             </p>
           </div>
         </div>
@@ -579,8 +579,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
           </h3>
           <p className="text-xs sm:text-sm text-[#6C6C66]">
             {isEn
-              ? 'Whether you want to learn about BEAT PASS, explore lifestyle brand partnerships, or collaborate on tech architecture, we look forward to connecting.'
-              : '無論您想了解 BEAT PASS、探索生活電商選品，或是探討技術架構整合，歡迎與我們團隊聯繫。'}
+              ? 'Whether you want to learn about BEAT PASS, explore lifestyle brand partnerships, or collaborate on tech architecture, we look forward to connecting.'
+              : '無論您想了解 BEAT PASS、探索生活電商選品，或是探討技術架構整合，歡迎與我們團隊聯繫。'}
           </p>
           <div className="pt-2 flex justify-center gap-4">
             <button
@@ -593,7 +593,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
               onClick={() => onNavigate('beat-pass')}
               className="px-7 py-3 text-sm font-medium uppercase tracking-wider text-[#141413] bg-white border border-[#DCDCD6] hover:border-[#141413] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer shadow-2xs select-none"
             >
-              {isEn ? 'Explore BEAT PASS' : '探索 BEAT PASS'}
+              {isEn ? 'Explore BEAT PASS' : '探索 BEAT PASS'}
             </button>
           </div>
         </div>

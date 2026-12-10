@@ -11,7 +11,7 @@ const EMPTY_FORM: ContactFormData = {
   title: '',
   email: '',
   phone: '',
-  collaborationType: 'BEAT PASS 場館合作',
+  collaborationType: 'BEAT PASS 場館合作',
   requirements: '',
   notes: ''
 };
@@ -44,7 +44,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   }, [defaultCollaborationType]);
 
   const collaborationTypes: { id: CollaborationType; labelZh: string; labelEn: string }[] = [
-    { id: 'BEAT PASS 場館合作', labelZh: 'BEAT PASS 場館合作', labelEn: 'Venue Partnership' },
+    { id: 'BEAT PASS 場館合作', labelZh: 'BEAT PASS 場館合作', labelEn: 'Venue Partnership' },
     { id: '品牌合作', labelZh: '品牌合作', labelEn: 'Brand Partnership' },
     { id: '企業合作', labelZh: '企業合作', labelEn: 'Corporate Wellness' },
     { id: '電商合作', labelZh: '電商合作', labelEn: 'Commerce Channel' },

@@ -38,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   // Contact lives in the right-side button, not in the center links
   const navLinks: { id: PageId; labelZh: string; labelEn: string }[] = [
-    { id: 'home', labelZh: 'BEAT PASS', labelEn: 'BEAT PASS' },
+    { id: 'home', labelZh: 'BEAT PASS', labelEn: 'BEAT PASS' },
     { id: 'about', labelZh: '關於比忒', labelEn: 'ABOUT' },
     { id: 'partners', labelZh: '合作夥伴', labelEn: 'PARTNERS' },
     { id: 'news', labelZh: '最新消息', labelEn: 'NEWS' },
@@ -119,11 +119,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               {language === 'zh-TW' ? '聯絡我們' : 'Contact Us'}
             </a>
 
-            {/* Primary CTA: BEAT PASS */}
+            {/* Primary CTA: BEAT PASS */}
             <button type="button" onClick={onOpenChooser} aria-haspopup="dialog"
               className="flex items-center gap-1.5 px-4 py-1.5 text-sm tracking-wider uppercase font-semibold text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] transition-all cursor-pointer shadow-sm shadow-[#FF9F1C]/25"
             >
-              <span>BEAT PASS</span>
+              <span>BEAT PASS</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -169,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button type="button" onClick={() => { setMobileMenuOpen(false); onOpenChooser(); }} aria-haspopup="dialog"
                 className="inline-block w-full py-2.5 text-center text-sm tracking-wider uppercase font-semibold text-[#141413] bg-[#FF9F1C] hover:bg-[#F08C00] cursor-pointer"
               >
-                {language === 'zh-TW' ? '探索 BEAT PASS' : 'Explore BEAT PASS'}
+                {language === 'zh-TW' ? '探索 BEAT PASS' : 'Explore BEAT PASS'}
               </button>
               <a href={hrefFor('contact')} onClick={(e) => go(e, () => handleNavClick('contact'))}
                 className={`inline-block w-full py-2.5 text-center text-xs tracking-wider uppercase font-medium border ${
