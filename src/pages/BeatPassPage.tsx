@@ -270,7 +270,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               <p className="text-xs text-[#6C6C66] mt-2 max-w-xl leading-relaxed">
                 {isEn
                   ? 'Partner venues are currently in Taipei and New Taipei, with more being added. Each venue’s open areas and time slots are listed in the app.'
-                  : '目前合作場館在雙北，持續增加中。每間場館開放的空間與時段，會標示在 App 裡。'}
+                  : '目前合作場館在全台，持續增加中。每間場館開放的空間與時段，會標示在 App 裡。'}
               </p>
             </div>
             <div className="flex items-center gap-3">
