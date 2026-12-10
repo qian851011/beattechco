@@ -345,7 +345,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                   <p className="text-xs sm:text-sm text-[#6C6C66] leading-relaxed pt-2">
                     {isEn
                       ? 'BEAT PASS is our main product: one digital membership for yoga, bouldering, Pilates, and performance training venues in the Taipei area.'
-                      : 'BEAT PASS 是比忒科技目前的主力產品：一張數位會員卡，可以使用雙北的瑜伽、抱石、皮拉提斯與體能訓練場館，不用每間都重新入會。'}
+                      : 'BEAT PASS 是比忒科技目前的主力產品：一張數位會員卡，可以使用合作的瑜伽、抱石、皮拉提斯與體能訓練場館，不用每間都重新入會。'}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 text-sm leading-[20px] text-[#4A4A46]">
@@ -386,7 +386,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, language }) =>
                     <span className="w-2 h-2 rounded-full bg-[#FF9F1C] animate-soft-pulse" />
                   </div>
                   <div className="group/metric border-b border-[#E5E5DF] pb-5 p-2 -mx-2 rounded-xs hover:bg-white transition-all duration-200 cursor-default">
-                    <div className="text-3xl font-bold text-[#141413] font-mono group-hover/metric:text-[#FF9F1C] group-hover/metric:translate-x-1 transition-all duration-200">雙北</div>
+                    <div className="text-3xl font-bold text-[#141413] font-mono group-hover/metric:text-[#FF9F1C] group-hover/metric:translate-x-1 transition-all duration-200">全台</div>
                     <div className="text-xs text-[#6C6C66] mt-1">{isEn ? 'Where partner venues are today (expanding)' : '目前合作場館所在地區（持續增加中）'}</div>
                   </div>
                   <div className="group/metric border-b border-[#E5E5DF] pb-5 p-2 -mx-2 rounded-xs hover:bg-white transition-all duration-200 cursor-default">
