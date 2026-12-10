@@ -137,7 +137,7 @@ export const VENUE_FAQS: FaqItem[] = [
           {
             "b": "B 方案選擇年繳"
           },
-          "的場館，在首個年繳年度內可享蜜月期，且限定前 150 間（北、中、南各前 50 間）；A 方案及 B 方案月繳不適用（蜜月期僅限首年採年繳）。蜜月期內平台免收平台服務費：會員卡分潤以未稅實收淨額 100% 取代 80%（金流手續費由平台負擔）；點數及堂課券抽成以 0% 計算（金流及轉帳手續費由平台負擔）。蜜月期長度由業務於簽約時填寫，且不超過首個年繳年度。（合約附件二第四點）"
+          "的場館，在首個年繳年度內可享蜜月期，且限定前 150 間（北、中、南各前 50 間）；A 方案及 B 方案月繳不適用（蜜月期僅限首年採年繳）。蜜月期內平台免收平台服務費：會員卡收入不扣平台服務費，全數依動態分潤分給場館（金流手續費由平台負擔）；點數及堂課券抽成以 0% 計算（金流及轉帳手續費由平台負擔）。蜜月期長度由業務於簽約時填寫，且不超過首個年繳年度。（合約附件二第四點）"
         ]
       },
       {
@@ -549,7 +549,7 @@ export const VENUE_FAQS_EN: FaqItem[] = [
           {
             "b": "annual billing on Plan B"
           },
-          " can get the honeymoon period, during the first annual contract year, and it is limited to the first 150 venues (the first 50 each in northern, central and southern Taiwan). Plan A and monthly-billed Plan B are not eligible (the honeymoon period is only for a first year on annual billing). During the honeymoon period the Platform waives its platform service fee: membership-card revenue share is calculated at 100% of net received revenue before tax instead of 80% (payment-processing fees are paid by the Platform), and commission on points and class vouchers is 0% (payment and transfer fees are paid by the Platform). The length of the honeymoon period is filled in by our sales representative when you sign and does not exceed the first annual contract year. (Contract Schedule 2 item 4)"
+          " can get the honeymoon period, during the first annual contract year, and it is limited to the first 150 venues (the first 50 each in northern, central and southern Taiwan). Plan A and monthly-billed Plan B are not eligible (the honeymoon period is only for a first year on annual billing). During the honeymoon period the Platform waives its platform service fee: membership-card revenue is shared with venues in full under the dynamic revenue share, with no platform service fee deducted (payment-processing fees are paid by the Platform), and commission on points and class vouchers is 0% (payment and transfer fees are paid by the Platform). The length of the honeymoon period is filled in by our sales representative when you sign and does not exceed the first annual contract year. (Contract Schedule 2 item 4)"
         ]
       },
       {

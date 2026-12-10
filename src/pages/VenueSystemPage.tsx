@@ -14,10 +14,10 @@ export const VenueSystemPage: React.FC<VenueSystemPageProps> = ({ onNavigate, la
   const revenue = [
     {
       title: isEn ? 'Member card (both plans)' : '會員卡（A、B 都一樣）',
-      share: isEn ? 'Venues get 80%' : '場館分 80%',
+      share: isEn ? 'Dynamic revenue share' : '動態分潤',
       desc: isEn
-        ? 'BEAT keeps 20% (excl. tax). The other 80% is split among the venues a member visited, by how many times they checked in at each venue during the card’s 30 days.'
-        : '平台留 20%（未稅），其餘 80% 依這張卡 30 天內在各館的入場次數分配。會員越常來你這裡，你分得越多。',
+        ? 'Membership-card revenue is shared dynamically among the venues a member visited, by how many times they checked in at each venue during the card’s 30 days. The more often members come to you, the bigger your share.'
+        : '會員卡收入依這張卡 30 天內在各合作場館的入場次數動態分配。會員越常來你這裡，你分得越多。',
       example: isEn
         ? 'Example: a member checks in 10 times in 30 days, 3 of them at your venue → you get 30% of that card’s venue share.'
         : '例：一位會員 30 天內入場 10 次，其中 3 次在你的場館 → 你分到這張卡場館收入的 30%。',

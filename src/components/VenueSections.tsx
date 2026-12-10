@@ -857,10 +857,32 @@ const FaqAccordion: React.FC<{ isEn: boolean; cats: FaqCategory[]; items: FaqIte
   const [cat, setCat] = React.useState<string>(cats[0].id);
   const [open, setOpen] = React.useState<number | null>(items.find((f) => f.cat === cats[0].id)?.n ?? null);
 
+  // 使用者點開問題或切換大類後，把那一題（含答案）捲到畫面中間；剛載入頁面時不捲
+  const userPicked = React.useRef(false);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const toggle = (n: number, isOpen: boolean) => {
+    userPicked.current = !isOpen;
+    setOpen(isOpen ? null : n);
+  };
   const pickCat = (id: string) => {
+    userPicked.current = true;
     setCat(id);
     setOpen(items.find((f) => f.cat === id)?.n ?? null);
   };
+  React.useEffect(() => {
+    if (!userPicked.current || open === null) return;
+    userPicked.current = false;
+    const el = rootRef.current?.querySelector<HTMLElement>(`[data-faq="${cat}-${open}"]`);
+    if (!el) return;
+    const header = document.querySelector('header');
+    const top = Math.max(header ? header.getBoundingClientRect().bottom : 0, 0) + 12;
+    const room = window.innerHeight - top - 12;
+    const r = el.getBoundingClientRect();
+    // 整題放得下就置中；太長就把問題對齊到頂端，從問題開始讀
+    const offset = r.height <= room ? top + (room - r.height) / 2 : top;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: window.scrollY + r.top - offset, behavior: reduce ? 'auto' : 'smooth' });
+  }, [open, cat]);
 
   return (
     <section className="py-12 sm:py-20 border-b border-[#E5E5DF]">
@@ -897,16 +919,16 @@ const FaqAccordion: React.FC<{ isEn: boolean; cats: FaqCategory[]; items: FaqIte
           </nav>
 
           {/* 右：目前大類的 Q／A。每個大類的內容都留在 HTML 裡（沒選到的隱藏），搜尋引擎也讀得到 */}
-          <div className="min-w-0 lg:col-span-3">
+          <div ref={rootRef} className="min-w-0 lg:col-span-3">
             {cats.map((c) => (
               <div key={c.id} hidden={c.id !== cat} className="space-y-3">
                 {items.filter((f) => f.cat === c.id).map((f) => {
                   const isOpen = open === f.n;
                   return (
-                    <div key={f.n} className="border border-[#E5E5DF] bg-[#FAF9F6] overflow-hidden">
+                    <div key={f.n} data-faq={`${c.id}-${f.n}`} className="border border-[#E5E5DF] bg-[#FAF9F6] overflow-hidden">
                       <button
                         type="button"
-                        onClick={() => setOpen(isOpen ? null : f.n)}
+                        onClick={() => toggle(f.n, isOpen)}
                         aria-expanded={isOpen}
                         className="w-full p-4 sm:p-5 text-left flex items-center gap-3 cursor-pointer hover:bg-white transition-colors"
                       >
