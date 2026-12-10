@@ -73,7 +73,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
         document.title = 'BEAT PASS｜跨場域運動體驗｜比忒科技';
         break;
       case 'partners':
-        document.title = 'BEAT Technology 合作夥伴｜場館・品牌・企業合作';
+        document.title = '合作夥伴｜運動場館・品牌・企業健康方案・技術需求合作｜比忒科技';
         break;
       case 'about':
         document.title = '關於比忒科技與核心業務｜Technology That Moves｜BEAT Technology';
@@ -85,7 +85,7 @@ export default function App({ initialPage, initialNews, initialArticleId, initia
         document.title = '商務合作洽詢｜BEAT Technology 比忒科技';
         break;
       case 'venue-system':
-        document.title = '場館管理系統｜BEAT PASS 合作場館數位工具｜比忒科技';
+        document.title = '場館合作方案與管理系統｜BEAT PASS 合作場館｜比忒科技';
         break;
       default:
         document.title = 'BEAT Technology 比忒科技｜科技 × 運動生活｜Technology That Moves';

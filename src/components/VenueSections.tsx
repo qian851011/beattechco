@@ -182,7 +182,7 @@ export const VenuePlans: React.FC<VenueSectionProps> = ({ isEn }) => {
       price: 'NT$499',
       unit: isEn ? '/ month (monthly or annual billing)' : '/ 月（月繳或年繳）',
       note: isEn ? 'Less than NT$17 a day' : '一天不到 17 元',
-      fit: isEn ? 'Best for: venues that want full reports, member messaging and a dedicated account manager' : '適合：想要完整報表、會員私訊和專屬業務的場館',
+      fit: isEn ? 'Best for: venues that want full reports, booking cancellation protection and a dedicated account manager' : '適合：想要完整報表、預約取消收益保障和專屬業務的場館',
     },
   ];
 

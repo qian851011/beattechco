@@ -38,9 +38,35 @@ const ROUTES = [
     page: 'partners',
     file: 'partners.html',
     url: `${SITE}/partners`,
-    title: 'BEAT Technology 合作夥伴｜場館・品牌・企業合作',
+    title: '合作夥伴｜運動場館・品牌・企業健康方案・技術需求合作｜比忒科技',
     description:
-      '比忒科技深信永續的商業價值源自緊密而互信的生態合作。我們誠摯邀請運動場館、生活品牌、企業雇主與科技先鋒，一同開創健康運動生活的嶄新篇章。',
+      '比忒科技的四種合作：運動場館加入 BEAT PASS、運動與生活品牌合作、企業員工運動福利（企業健康方案），以及替任何公司或個人開發網站、App 與系統的技術需求合作。',
+    // 結構化資料：四種合作（文字與頁面上顯示的一致）
+    ld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: '比忒科技合作方式',
+        itemListElement: [
+          ['運動場館合作', 'BEAT PASS 會員找到你的場館：QR Code 入場、線上預約、場館後台 BEAT Partner Portal。', '#venue', '運動場館合作'],
+          ['品牌合作', '運動服飾、裝備、營養補給或生活用品品牌：接觸會員、活動合作、聯名商品、上架 BEAT 線上商店、內容合作與品牌曝光。', '#brand', '品牌合作'],
+          ['企業健康方案', '以 BEAT PASS 作為員工運動福利，員工用同一張數位會員卡到不同場館運動；方案依公司人數與需求規劃。', '#wellness', '企業員工運動福利'],
+          ['技術需求合作', '不限產業、不限規模：網站與網頁系統、App 開發、後台與內部系統、系統串接、流程數位化，從想法到上線並持續維運。', '#tech', '軟體與系統開發'],
+        ].map(([name, description, hash, serviceType], i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'Service',
+            name,
+            serviceType,
+            description,
+            url: `${SITE}/partners${hash}`,
+            provider: { '@id': `${SITE}/#organization` },
+            areaServed: { '@type': 'Country', name: 'Taiwan' },
+          },
+        })),
+      },
+    ],
   },
   {
     page: 'news',
@@ -63,7 +89,7 @@ const ROUTES = [
     url: `${SITE}/venue-system`,
     title: '場館合作方案與管理系統｜BEAT PASS 合作場館｜比忒科技',
     description:
-      'BEAT PASS 場館合作方案：A 流量合作免月費、月約；B 系統營運合作每月 499 元、年約，前 150 間加贈 1 年試用期。會員卡收入場館分 80%，點數抽成 A 6%、B 1～5%，每月結算、次月 10 日撥款。',
+      'BEAT PASS 場館合作方案：A 流量合作免月費、月約；B 系統營運合作每月 499 元，月繳或年繳，選擇年繳的前 150 間享首個年繳年度創始場館蜜月期。會員卡收入場館分 80%，點數抽成 A 6%、B 1～5%，每月結算、次月 10 日撥款。',
     // 結構化資料：服務、價格與常見問題（文字與頁面上顯示的一致）
     ld: [
       {
@@ -88,7 +114,7 @@ const ROUTES = [
           {
             '@type': 'Offer',
             name: 'B 方案｜系統營運合作',
-            description: '每月 499 元、年約；北中南各前 50 間（共 150 間）加贈 1 年試用期，試用期間隨時退費。完整財務報表、會員私訊、預約取消收益保障、專屬業務、熱門曝光 300 天。會員卡抽成 20%、點數抽成 1～5%（未稅）。',
+            description: '每月 499 元，月繳或年繳，可隨時終止；選擇年繳的北中南各前 50 間（共 150 間）享創始場館蜜月期（限首個年繳年度），蜜月期間不能隨時終止，到期前 15 天可提出終止並依規定退費。完整財務報表、預約取消收益保障、不限員工帳號、專屬業務、熱門曝光 300 天。會員卡抽成 20%、點數抽成 1～5%（未稅）。',
             price: 499,
             priceCurrency: 'TWD',
             priceSpecification: { '@type': 'UnitPriceSpecification', price: 499, priceCurrency: 'TWD', unitText: 'MONTH' },

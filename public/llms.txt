@@ -1,0 +1,35 @@
+# BEAT Technology 比忒科技
+
+> 比忒科技有限公司（BEAT Technology Co., Ltd.，統一編號 62046656）是位於台灣台北的科技公司。主力產品是 BEAT PASS：一張數位會員卡，可以到不同類型的合作運動場館運動。公司也替任何公司或個人開發網站、App 與系統。
+
+- 官方網站：https://beattechco.com/
+- BEAT PASS 網站與線上商店：https://beatpasstw.com/
+- 會員 Web App：https://app.beatpasstw.com/
+- 場館後台 BEAT Partner Portal：https://merchant.beatpasstw.com/
+- Instagram：https://www.instagram.com/beat.tech.co/
+- Threads：https://www.threads.com/@beat.tech.co
+- 商務合作 Email：beat.tech.co@beatpasstw.com
+
+## BEAT PASS（給運動的人）
+
+- [BEAT PASS 介紹與會員常見問題](https://beattechco.com/beat-pass)：不用綁約，一張數位會員卡就能到不同的合作場館運動；入場出示手機動態 QR Code。
+- 目前合作場館在雙北，類型有體能訓練、瑜伽、抱石、皮拉提斯；拳擊、游泳等場館，以及潛水店、衝浪店等器材租借店家也在招募中。
+
+## 給運動場館
+
+- [場館合作方案與管理系統](https://beattechco.com/venue-system)：A 方案「流量合作」免月費、月約；B 方案「系統營運合作」每月 499 元，月繳或年繳。
+- B 方案選擇年繳的前 150 間場館（北、中、南各 50 間），享首個年繳年度的創始場館蜜月期。
+- 場館用 BEAT Partner Portal 管理 QR Code 入場核驗、課程與票券、預約、員工帳號與報表；開放的時段、課程與名額由場館自己決定，原有會員制度不受影響。
+- [場館常見問題](https://beattechco.com/)（首頁「場館」分頁）
+- [商家後台使用政策](https://beattechco.com/venue-policy)、[合作夥伴個人資料告知事項](https://beattechco.com/venue-privacy)
+
+## 合作方式
+
+- [四種合作](https://beattechco.com/partners)：運動場館合作、品牌合作、企業健康方案（員工運動福利）、技術需求合作（網站、App、後台與內部系統、系統串接、流程數位化）。
+- [合作洽詢表單](https://beattechco.com/contact)
+
+## 其他
+
+- [關於比忒科技](https://beattechco.com/about)
+- [最新消息](https://beattechco.com/news)
+- [隱私權保護政策](https://beattechco.com/privacy)、[平台服務條款](https://beattechco.com/terms)
