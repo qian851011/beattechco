@@ -28,7 +28,8 @@ import {
   Waves,
   CalendarCheck,
   Zap,
-  ArrowRight
+  ArrowRight,
+  Ticket,
 } from 'lucide-react';
 
 interface BeatPassPageProps {
@@ -318,6 +319,9 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Digital Pass' : '數位會員憑證'}</h3>
+                  <div className="text-xs font-semibold text-[#FF9F1C] mb-2">
+                    {isEn ? 'One Pass for Every Partner Venue' : '一張卡走遍合作場館'}
+                  </div>
                 </div>
                 <p className="text-xs text-[#6C6C66] leading-relaxed">
                   {isEn
@@ -339,6 +343,9 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-[#141413] mb-2">{isEn ? 'Seamless QR Entry' : '即時 QR Code 入場'}</h3>
+                  <div className="text-xs font-semibold text-[#FF9F1C] mb-2">
+                    {isEn ? 'Scan and You’re In' : '掃一下就進場'}
+                  </div>
                 </div>
                 <p className="text-xs text-[#6C6C66] leading-relaxed">
                   {isEn
@@ -388,19 +395,19 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               <span>{isEn ? 'Pass, Credits & Rewards' : '核心憑證與回饋機制'}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#141413]">
-              {isEn ? 'Member Pass, Pass Points & Chiu Chiu Coins' : '「會員卡」、「點數」與「啾啾幣」'}
+              {isEn ? 'Member Pass, Pass Points, Class Tickets & Chiu Chiu Coins' : '「會員卡」、「點數」、「堂課券」與「啾啾幣」'}
             </h2>
             <p className="text-sm sm:text-base text-[#5C5C58] mt-2 font-medium">
               {isEn
                 ? 'What each one is and where you use it.'
-                : '三種各是什麼、在哪裡用。'}
+                : '四種各是什麼、在哪裡用。'}
             </p>
           </div>
 
           {/* 3 Pillars Deep-Dive Grid */}
-          <div className="align-grid grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+          <div className="align-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-12">
             {/* Asset 1: 會員卡 */}
-            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all">
+            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 xl:p-5 shadow-sm hover:border-[#FF9F1C] transition-all">
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
                   <div className="w-20 h-10 bg-white border border-[#E5E5DF] p-1 shadow-2xs flex items-center justify-center">
                     <BeatLogo variant="icon" className="w-full h-full border-0" />
@@ -417,7 +424,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   <div className="text-xs text-[#7A7A74] mb-6">BEAT PASS Universal Member Pass</div>
                 </div>
 
-                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
                     <span className="asset-label">
                       <span aria-hidden="true">🎯</span>
                       <span>{isEn ? 'What is it for?' : '幹嘛用？'}</span>
@@ -429,7 +436,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     </span>
                   </div>
 
-                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
                     <span className="asset-label">
                       <span aria-hidden="true">📍</span>
                       <span>{isEn ? 'Where is it used?' : '在哪裡使用？'}</span>
@@ -448,7 +455,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
             </div>
 
             {/* Asset 2: 點數 */}
-            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all">
+            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 xl:p-5 shadow-sm hover:border-[#FF9F1C] transition-all">
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
                   <div className="w-10 h-10 bg-[#FAF9F6] border border-[#E5E5DF] flex items-center justify-center text-[#141413]">
                     <Zap className="w-5 h-5 text-[#FF9F1C]" />
@@ -465,7 +472,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                   <div className="text-xs text-[#7A7A74] mb-6">Pass Points / Credits</div>
                 </div>
 
-                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
                     <span className="asset-label">
                       <span aria-hidden="true">🎯</span>
                       <span>{isEn ? 'What is it for?' : '幹嘛用？'}</span>
@@ -477,7 +484,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     </span>
                   </div>
 
-                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
                     <span className="asset-label">
                       <span aria-hidden="true">📍</span>
                       <span>{isEn ? 'Where is it used?' : '在哪裡使用？'}</span>
@@ -495,8 +502,56 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
               </div>
             </div>
 
-            {/* Asset 3: 啾啾幣 */}
-            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 shadow-sm hover:border-[#FF9F1C] transition-all">
+            {/* Asset 3: 堂課券 */}
+            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 xl:p-5 shadow-sm hover:border-[#FF9F1C] transition-all">
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
+                  <div className="w-10 h-10 bg-[#FAF9F6] border border-[#E5E5DF] flex items-center justify-center text-[#141413]">
+                    <Ticket className="w-5 h-5 text-[#FF9F1C]" />
+                  </div>
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#5C5C58] font-semibold bg-[#FAF9F6] px-2 py-0.5 border border-[#E5E5DF]">
+                    CLASS TICKETS
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-bold text-[#141413] mb-1">
+                    {isEn ? '03. Class Tickets' : '03. 堂課券'}
+                  </h3>
+                  <div className="text-xs text-[#7A7A74] mb-6">Class Tickets</div>
+                </div>
+
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">🎯</span>
+                      <span>{isEn ? 'What is it for?' : '幹嘛用？'}</span>
+                    </span>
+                    <span className="text-[#5C5C58]">
+                      {isEn
+                        ? 'One ticket books or redeems one designated class. Buy tickets on their own, or with a membership card as a bundle.'
+                        : '一張堂課券可任意預約或兌換一堂合作課程(不受運動點數限制)。無法單獨購買，只限定組合方案。'}
+                    </span>
+                  </div>
+
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                    <span className="asset-label">
+                      <span aria-hidden="true">📍</span>
+                      <span>{isEn ? 'Where is it used?' : '在哪裡使用？'}</span>
+                    </span>
+                    <span className="text-[#5C5C58]">
+                      {isEn
+                        ? 'Used when booking or redeeming designated classes on BEAT PASS.'
+                        : '在 BEAT PASS 預約或兌換指定課程時使用。'}
+                    </span>
+                  </div>
+
+              <div className="mt-6 pt-4 border-t border-[#F0F0EB] text-xs text-[#7A7A74]">
+                <strong>{isEn ? 'When to use: ' : '使用時機：'}</strong>
+                {isEn ? 'When you book a designated class.' : '預約指定課程的時候。'}
+              </div>
+            </div>
+
+            {/* Asset 4: 啾啾幣 */}
+            <div className="align-card align-rows-5 bg-white border border-[#E5E5DF] p-8 xl:p-5 shadow-sm hover:border-[#FF9F1C] transition-all">
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#F0F0EB]">
                   <div className="w-10 h-10 bg-[#FFF8EE] border border-[#FFD9A8] flex items-center justify-center text-[#FF9F1C]">
                     <Coins className="w-5 h-5" />
@@ -508,12 +563,12 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
 
                 <div>
                   <h3 className="text-xl font-bold text-[#141413] mb-1">
-                    {isEn ? '03. Chiu Chiu Coin' : '03. 啾啾幣'}
+                    {isEn ? '04. Chiu Chiu Coin' : '04. 啾啾幣'}
                   </h3>
                   <div className="text-xs text-[#7A7A74] mb-6">Chiu Chiu Coin (Proprietary Reward)</div>
                 </div>
 
-                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
                     <span className="asset-label">
                       <span aria-hidden="true">🎯</span>
                       <span>{isEn ? 'What is it for?' : '幹嘛用？'}</span>
@@ -525,7 +580,7 @@ export const BeatPassPage: React.FC<BeatPassPageProps> = ({ onNavigate, language
                     </span>
                   </div>
 
-                  <div className="asset-box p-3.5 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
+                  <div className="asset-box p-3.5 xl:p-3 bg-[#FAF9F6] border border-[#E5E5DF] text-xs text-[#4A4A46] leading-relaxed">
                     <span className="asset-label">
                       <span aria-hidden="true">📍</span>
                       <span>{isEn ? 'Where is it used?' : '在哪裡使用？'}</span>

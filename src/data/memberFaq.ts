@@ -1,4 +1,3 @@
-// 頁面（FaqAccordion）與搜尋引擎用的 FAQ 結構化資料都讀這一份；英文版（_EN）與中文版逐題對應、順序相同。
 import type { FaqCategory, FaqInline, FaqItem } from './venueFaq';
 
 export const MEMBER_FAQ_CATEGORIES: FaqCategory[] = [{ id: "c1", label: "BEAT PASS 是什麼" }, { id: "c2", label: "會員卡怎麼用" }, { id: "c3", label: "上課服務、點數與堂課券" }, { id: "c4", label: "暫停" }, { id: "c5", label: "退費" }, { id: "c6", label: "啾啾幣" }, { id: "c7", label: "本人使用與冒用" }, { id: "c8", label: "系統服務與條款變更" }, { id: "c9", label: "個人資料" }];
@@ -11,6 +10,8 @@ export const MEMBER_FAQS: FaqItem[] = [
     "q": "BEAT PASS 是什麼？比忒科技有限公司（BEAT Technology Co., Ltd.）有經營健身房嗎？",
     "a": [
       {
+
+
         "t": "p",
         "c": [
           "BEAT PASS 是比忒科技有限公司（BEAT Technology Co., Ltd.）提供的跨場館系統，您可以用一張會員卡進出多家合作場館，並透過 App 預約場地與課程。本平台不經營實體場館，也不提供健身器材；各場館的設施、器材及現場安全由該場館負責，並應依法投保公共意外責任保險。"
