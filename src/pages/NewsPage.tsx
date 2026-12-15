@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Language, NewsCategory, NewsItem } from '../types';
 import { ArrowRight, X } from 'lucide-react';
+import { relatedLinksFor } from '../data/relatedLinks';
 
 interface NewsPageProps {
   language: Language;
@@ -39,6 +40,88 @@ function getArticleIdFromPath(): string | null {
   const m = window.location.pathname.match(/^\/news\/([^/]+)\/?$/);
   return m ? decodeURIComponent(m[1]) : null;
 }
+
+// 文章內文：把 Notion「內文」的每一行轉成有結構的 HTML，方便搜尋引擎與 AI 讀懂
+//   「## 」→ H2、「### 」→ H3（明確標記，會去掉符號）
+//   「• 」→ 項目清單；「1. 」→ 編號清單
+//   「Q：」→ 問題（H3），下一行「A：」是答案
+//   短句、句尾沒有句號 → 段落標題（H2）；「做法 1｜」「1｜」「Week 1 |」這類短標 → H3
+//   其他 → 一般段落
+type Block =
+  | { t: 'h2' | 'h3' | 'p'; text: string }
+  | { t: 'ul' | 'ol'; items: string[] };
+
+const END_PUNCT = /[。．.!！：:；;,，、」）)]$/;
+const SUB_HEAD = /^(做法|方法|步驟|重點|第)?\s*\d+\s*[｜|]|^(Idea|Step|Tip|Week|Part)\s*\d+\s*\|/i;
+
+function isShortHeading(line: string): boolean {
+  const cjk = /[\u4e00-\u9fff]/.test(line);
+  const max = cjk ? 32 : 72;
+  if (line.length > max || END_PUNCT.test(line)) return false;
+  // 「標題：說明」這種一行兩段的寫法不是標題
+  if (/[：:]\s*\S/.test(line) && !/[？?]$/.test(line)) return false;
+  return true;
+}
+
+export function parseArticle(lines: string[]): Block[] {
+  const out: Block[] = [];
+  const push = (kind: 'ul' | 'ol', item: string) => {
+    const last = out[out.length - 1];
+    if (last && last.t === kind) last.items.push(item);
+    else out.push({ t: kind, items: [item] });
+  };
+  for (const raw of lines) {
+    const line = String(raw).trim();
+    if (!line) continue;
+    let m: RegExpMatchArray | null;
+    if ((m = line.match(/^###\s+(.+)$/))) out.push({ t: 'h3', text: m[1] });
+    else if ((m = line.match(/^##\s+(.+)$/))) out.push({ t: 'h2', text: m[1] });
+    else if ((m = line.match(/^[•・●]\s*(.+)$/))) push('ul', m[1]);
+    else if ((m = line.match(/^\d+\.\s+(.+)$/))) push('ol', m[1]);
+    else if ((m = line.match(/^Q\s*[：:]\s*(.+)$/i))) out.push({ t: 'h3', text: line });
+    else if (SUB_HEAD.test(line) && isShortHeading(line)) out.push({ t: 'h3', text: line });
+    else if (isShortHeading(line)) out.push({ t: 'h2', text: line });
+    else out.push({ t: 'p', text: line });
+  }
+  return out;
+}
+
+// 內文裡的網址變成可以點的連結（站內外互相連結，搜尋引擎也看得到）
+const URL_RE = /(https?:\/\/[^\s，。、；（）()「」]+[^\s，。、；（）()「」.,])/g;
+function linkify(text: string): React.ReactNode {
+  const parts = text.split(URL_RE);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <a key={i} href={part} className="text-[#C2540A] underline underline-offset-2 break-all hover:text-[#141413]"
+        {...(/^https?:\/\/(www\.)?beattechco\.com/.test(part) ? {} : { target: '_blank', rel: 'noopener' })}>
+        {part}
+      </a>
+    ) : (
+      part
+    )
+  );
+}
+
+const ArticleBody: React.FC<{ lines: string[] }> = ({ lines }) => (
+  <>
+    {parseArticle(lines).map((b, idx) => {
+      if (b.t === 'h2') return <h2 key={idx} className="pt-3 text-base sm:text-lg font-bold text-[#141413] leading-snug">{linkify(b.text)}</h2>;
+      if (b.t === 'h3') return <h3 key={idx} className="pt-1 text-sm sm:text-base font-semibold text-[#141413] leading-snug">{linkify(b.text)}</h3>;
+      if (b.t === 'ul') return (
+        <ul key={idx} className="list-disc pl-5 space-y-1.5 marker:text-[#FF9F1C]">
+          {b.items.map((it, i) => <li key={i} className="leading-relaxed">{linkify(it)}</li>)}
+        </ul>
+      );
+      if (b.t === 'ol') return (
+        <ol key={idx} className="list-decimal pl-5 space-y-1.5 marker:text-[#7A7A74]">
+          {b.items.map((it, i) => <li key={i} className="leading-relaxed">{linkify(it)}</li>)}
+        </ol>
+      );
+      return <p key={idx} className="leading-relaxed">{linkify(b.text)}</p>;
+    })}
+  </>
+);
 
 export const NewsPage: React.FC<NewsPageProps> = ({ language, initialArticles, initialArticleId }) => {
   const rawSeed =
@@ -322,11 +405,23 @@ export const NewsPage: React.FC<NewsPageProps> = ({ language, initialArticles, i
                 {isEn ? activeArticle.summaryEn : activeArticle.summary}
               </div>
 
-              {((isEn && activeArticle.contentEn) ? activeArticle.contentEn : activeArticle.content).map((paragraph, idx) => (
-                <p key={idx} className="leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
+              <ArticleBody lines={(isEn && activeArticle.contentEn) ? activeArticle.contentEn : activeArticle.content} />
+              {relatedLinksFor(activeArticle.title).length > 0 && (
+                <nav aria-labelledby="related-beatpass" className="mt-8 pt-5 border-t border-[#E5E5DF]">
+                  <h2 id="related-beatpass" className="text-base font-bold text-[#141413] mb-3">
+                    {isEn ? 'Further reading on BEAT PASS (beatpasstw.com)' : '延伸閱讀：BEAT PASS 官網文章'}
+                  </h2>
+                  <ul className="space-y-2">
+                    {relatedLinksFor(activeArticle.title).map((l) => (
+                      <li key={l.url}>
+                        <a href={l.url} target="_blank" rel="noopener" className="text-[#C2540A] underline underline-offset-2 hover:text-[#141413]">
+                          {isEn ? l.en : l.zh}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </div>
 
             <div className="p-4 border-t border-[#E5E5DF] bg-[#F7F7F5] flex justify-end">
