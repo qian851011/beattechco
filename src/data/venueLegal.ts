@@ -1,7 +1,7 @@
 // 場館（合作夥伴）端的法律與聲明。來源：01商家後台使用政策.pdf（合約附件四）、02合作夥伴個人資料告知事項.pdf。
 // 文字照原檔（文件編號、版本這類內部資料不顯示）。段落格式同法律視窗：「一、」開頭是標題，「1. 」是編號項目，「• 」是條列，「> 」是引言。
 // 英文版（paragraphsEn）與中文逐段對應；英文版的「Party A／Party B」對應中文的「甲方／乙方」（甲方＝比忒科技，乙方＝合作場館）。
-// 「利用地區」：已依你的確認（只在台灣）刪除原檔的【待確認】那句。
+// 「利用地區」、雲端服務商、金流業者與登入紀錄保存期間：依附件五 A/1（2026-12-21）更新。
 export interface VenueLegalDoc {
   titleZh: string;
   titleEn: string;
@@ -121,15 +121,15 @@ export const VENUE_LEGAL_DOCS: Record<'venue-policy' | 'venue-privacy', VenueLeg
       "1. 合作申請及合作契約存續期間，以及履行相關權利義務所必要之期間。",
       "2. 合作契約終止後，一般聯絡及帳號資料原則保存二年；線上簽約、授權及契約同意紀錄自契約終止後原則保存五年。",
       "3. 會計憑證依法自年度決算程序辦理終了後至少保存五年，會計帳簿及財務報表至少保存十年；扣繳及其他稅務資料依適用法令保存。",
-      "4. 一般登入及操作紀錄原則保存一年；依法應保存之必要個人資料蒐集、處理或利用紀錄、設備軌跡、安全維護及終止後處理紀錄至少保存五年，或依其他適用法令所定期限保存。線上簽約相關紀錄不受一般登入紀錄保存一年之限制。",
+      "4. 一般登入及操作紀錄原則保存二年；依法應保存之必要個人資料蒐集、處理或利用紀錄、設備軌跡、安全維護及終止後處理紀錄至少保存五年，或依其他適用法令所定期限保存。線上簽約相關紀錄不受一般登入紀錄保存二年之限制。",
       "5. 個人資料於特定目的消失或保存期限屆滿後，依法刪除、停止處理或利用，或進行不具個人識別性之處理。但依法令規定、尚有未結清款項、爭議處理或其他依法得繼續保存之必要者，不在此限。",
       "四、利用地區",
-      "中華民國境內。本公司依法檢視國際傳輸限制並採取適當安全及監督措施。",
+      "主要於中華民國境內。因本公司使用 Supabase, Inc.、Vercel Inc.、Google LLC（均為美國公司）之雲端及系統服務，您的資料可能儲存或傳輸至中華民國境外，包括美國及各該服務商資料中心所在之國家或地區；本公司不傳輸至主管機關依個資法第 21 條限制傳輸之國家或地區，並採取適當安全及監督措施。",
       "五、利用對象及方式",
       "1. 本公司內部因履行合作契約所需之人員。",
-      "2. 本公司委託或合作之金融機構及金流服務業者（收付款、定期扣款及撥款）。",
+      "2. 本公司委託或合作之金融機構及金流服務業者（收付款、定期扣款及撥款；金流服務業者目前為綠界科技股份有限公司，如有變更將於本公司網站公告）。",
       "3. 稅捐稽徵機關、衛生福利部中央健康保險署及其他依法有權取得資料之主管機關或司法機關（依法申報或提供）。",
-      "4. 本公司委託之雲端、系統、電子郵件等服務商，以及於必要範圍內提供會計、稅務或法律服務之專業人員；依法採取適當之委外監督及安全管理措施。",
+      "4. 本公司委託之雲端及系統服務商（Supabase, Inc.、Vercel Inc.、Google LLC；資料儲存、系統維運及登入驗證）、電子郵件等服務商，以及於必要範圍內提供會計、稅務或法律服務之專業人員；依法採取適當之委外監督及安全管理措施。",
       "5. 您的姓名及場館聯絡資訊，於您同意之範圍內顯示於本平台場館頁面，供平台使用者查閱。",
       "利用方式：本公司於前述特定目的及必要範圍內，以紙本、電子文件、電腦系統、網際網路、自動化或非自動化方式進行記錄、儲存、查詢、核對、處理、傳輸及利用，以辦理合作契約、帳號管理、身分驗證、交易結算、撥款、客服、資訊安全及法定申報等事項。",
       "六、您的權利",
@@ -161,15 +161,15 @@ export const VENUE_LEGAL_DOCS: Record<'venue-policy' | 'venue-privacy', VenueLeg
       "1. The period of the partnership application and the partnership contract, and the period necessary to perform the related rights and obligations.",
       "2. After the partnership contract ends, general contact and account data is in principle kept for two years; online signing, authorization and contract-consent records are in principle kept for five years after the contract ends.",
       "3. Accounting vouchers are kept for at least five years after the annual closing procedure is completed, and accounting books and financial statements for at least ten years, as required by law; withholding and other tax data is kept as required by applicable laws.",
-      "4. General login and operation records are in principle kept for one year; records of necessary personal data collection, processing or use that must be kept by law, device logs, security-maintenance records and post-termination handling records are kept for at least five years, or for the period set by other applicable laws. Online-signing records are not subject to the general one-year limit for login records.",
+      "4. General login and operation records are in principle kept for two years; records of necessary personal data collection, processing or use that must be kept by law, device logs, security-maintenance records and post-termination handling records are kept for at least five years, or for the period set by other applicable laws. Online-signing records are not subject to the general two-year limit for login records.",
       "5. When the specific purpose no longer exists or the retention period ends, the data is deleted, its processing or use is stopped, or it is processed so that it can no longer identify a person, as required by law. This does not apply where laws require otherwise, amounts remain unsettled, a dispute is being handled, or retention is otherwise lawfully necessary.",
       "Section 4 — Place of Use",
-      "Within the Republic of China (Taiwan). The Company reviews restrictions on international transfers as required by law and takes appropriate security and supervision measures.",
+      "Mainly within the Republic of China (Taiwan). Because the Company uses cloud and system services provided by Supabase, Inc., Vercel Inc. and Google LLC (all U.S. companies), your data may be stored in or transferred to places outside Taiwan, including the United States and the countries or regions where those providers’ data centers are located. The Company does not transfer data to countries or regions to which the competent authority restricts transfers under Article 21 of the Personal Data Protection Act, and takes appropriate security and supervision measures.",
       "Section 5 — Recipients and Methods of Use",
       "1. The Company’s internal personnel who need the data to perform the partnership contract.",
-      "2. Financial institutions and payment service providers the Company has engaged or works with (collecting and making payments, recurring charges and payouts).",
+      "2. Financial institutions and payment service providers the Company has engaged or works with (collecting and making payments, recurring charges and payouts; the current payment service provider is ECPay (綠界科技股份有限公司), and any change will be announced on the Company’s website).",
       "3. Tax authorities, the Central Health Insurance Administration of the Ministry of Health and Welfare, and other competent or judicial authorities entitled by law to obtain the data (for filings or provision required by law).",
-      "4. Cloud, system, email and other service providers engaged by the Company, and professionals who provide accounting, tax or legal services to the extent necessary; appropriate outsourcing supervision and security management measures are taken as required by law.",
+      "4. Cloud and system service providers engaged by the Company (Supabase, Inc., Vercel Inc. and Google LLC; data storage, system operation and sign-in verification), email and other service providers, and professionals who provide accounting, tax or legal services to the extent necessary; appropriate outsourcing supervision and security management measures are taken as required by law.",
       "5. Your name and the venue’s contact information, within the scope you agree to, are shown on the Platform’s venue page for Platform users to view.",
       "Methods of use: within the specific purposes above and to the extent necessary, the Company records, stores, searches, checks, processes, transmits and uses the data on paper, in electronic documents, in computer systems, over the internet, and by automated or non-automated means, in order to handle the partnership contract, account management, identity verification, transaction settlement, payouts, customer service, information security and statutory filings.",
       "Section 6 — Your Rights",
